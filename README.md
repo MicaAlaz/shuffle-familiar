@@ -1,3 +1,7 @@
+# Random Media 1.1 — Trasnoche
+
+Rediseño visual sobre 1.0. Conserva los cinco temas anteriores y añade Trasnoche. Los temas guardados se conservan; elegí Trasnoche en Mi espacio → Apariencia. No requiere variables nuevas. Se eliminó el aviso redundante «Idea aplicada»; el selector muestra la elección y las notas solo explican limitaciones relevantes. Subí el contenido del ZIP a la raíz del repositorio y desplegá en Render. Verificá `/api/status` (1.1.0).
+
 # Random Media 1.0.0
 
 Ver [ACTUALIZAR.md](ACTUALIZAR.md) para la instalación y las novedades.
