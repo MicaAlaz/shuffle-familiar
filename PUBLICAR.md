@@ -1,3 +1,5 @@
+> **Shuffle 9.1:** ver [NUEVO-9.md](NUEVO-9.md) para los cambios, PostgreSQL opcional y límites vigentes. Esta guía conserva instrucciones de versiones anteriores.
+
 # Publicar Shuffle para tu familia
 
 Si ya está publicado, no repitas estos pasos: seguí `ACTUALIZAR.md`.

@@ -1,5 +1,8 @@
 (function(g){
 const raw=[
+['it-universe','IT','saga','Universo mixto · continuidad de las películas de 2017 y 2019; orden de estreno','linear-gradient(120deg,#361d29,#171520)',[['movie','It',2017,346364],['movie','It Chapter Two',2019,474350],['show','IT: Welcome to Derry',2025,200875]]],
+['star-wars-universe','Star Wars','saga','Selección editorial de películas y series · orden de estreno','linear-gradient(120deg,#262735,#171520)',[['movie','Star Wars',1977,11],['movie','The Empire Strikes Back',1980,1891],['movie','Return of the Jedi',1983,1892],['show','The Mandalorian',2019,82856],['show','Andor',2022,83867]]],
+['dc-peacemaker','The Suicide Squad + Peacemaker','saga','Universo mixto · selección editorial · orden de estreno','linear-gradient(120deg,#41432d,#171520)',[['movie','The Suicide Squad',2021,436969],['show','Peacemaker',2022,110492]]],
 ['avengers','Avengers','saga','Orden de estreno · 4 películas','linear-gradient(120deg,#1e3560,#422b65)',[['movie','The Avengers',2012,24428],['movie','Avengers: Age of Ultron',2015,99861],['movie','Avengers: Infinity War',2018,299536],['movie','Avengers: Endgame',2019,299534]]],
 ['lotr','El Señor de los Anillos','saga','Trilogía original · orden de estreno','linear-gradient(120deg,#354950,#63583a)',[['movie','The Lord of the Rings: The Fellowship of the Ring',2001,120],['movie','The Lord of the Rings: The Two Towers',2002,121],['movie','The Lord of the Rings: The Return of the King',2003,122]]],
 ['haunting','The Haunting','saga','Antología · orden de estreno, historias independientes','linear-gradient(120deg,#27384d,#58364d)',[['show','The Haunting of Hill House',2018,72844],['show','The Haunting of Bly Manor',2020,109958]]],
