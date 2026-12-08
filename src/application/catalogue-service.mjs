@@ -121,6 +121,8 @@ async function nationalCatalogue(u, rand = Math.random) {
     const country = u.searchParams.get('country') || 'AR', decade = u.searchParams.get('decade') || '', rawPage = u.searchParams.get('page');
     if (!/^[A-Z]{2}$/.test(country))
         throw fail('País inválido.');
+    const mode = u.searchParams.get('mode') || 'national';
+    if (!['national','coproduction'].includes(mode)) throw fail('Tipo de producción inválido.');
     const today = new Date().toISOString().slice(0, 10), params = { language: 'es-AR', include_adult: 'false', with_origin_country: country, sort_by: 'popularity.desc', 'primary_release_date.lte': today };
     if (decade === 'early')
         params['primary_release_date.lte'] = '1929-12-31';
@@ -136,12 +138,19 @@ async function nationalCatalogue(u, rand = Math.random) {
     let page = rawPage === null ? 1 : Number(rawPage), d = await tmdb('/discover/movie', { ...params, page: String(page) });
     if (rawPage === null) {
         const max = Math.min(500, Math.max(1, Number(d.total_pages) || 1));
-        page = 1 + Math.floor(rand() * max);
+        page = 1 + Math.floor(Math.pow(rand(), 2) * max);
         if (page !== 1)
             d = await tmdb('/discover/movie', { ...params, page: String(page) });
     }
     const totalPages = Math.max(0, Number(d.total_pages) || 0);
-    return { items: (d.results || []).filter(released).map(x => tmdbRow(x, 'movie')), page, more: page < Math.min(500, totalPages), total: Number.isSafeInteger(d.total_results) && d.total_results >= 0 ? d.total_results : null, pageLimit: totalPages > 500 };
+    const raw = (d.results || []).filter(released);
+    const verified = await Promise.allSettled(raw.map(async x => {
+        const detail = await tmdb('/movie/' + x.id, { language: 'es-AR' });
+        const countries = (detail.production_countries || []).map(c => c.iso_3166_1);
+        if (!countries.includes(country) || (mode === 'national' ? countries.length !== 1 : countries.length < 2)) return null;
+        return tmdbRow({ ...x, ...detail }, 'movie');
+    }));
+    return { items: verified.flatMap(r => r.status === 'fulfilled' && r.value ? [r.value] : []), partial: verified.some(r => r.status === 'rejected'), mode, page, more: page < Math.min(500, totalPages), total: Number.isSafeInteger(d.total_results) && d.total_results >= 0 ? d.total_results : null, pageLimit: totalPages > 500 };
 }
 async function discoverSagas(req) {
     const b = await body(req), mode = b.mode || 'any', ids = b.seeds || [];

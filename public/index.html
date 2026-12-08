@@ -9,7 +9,7 @@
 <link href="style.css" rel="stylesheet"/><link href="editorial.css" rel="stylesheet"/><link href="sections.css" rel="stylesheet"/>
 <script defer="" src="logic.js"></script>
 <script defer="" src="groups.js"></script>
-<script defer="" src="presentation.js"></script><script defer="" src="seasonal.js"></script><script defer="" src="cinema.js"></script><script defer="" src="api.js"></script><script defer="" src="app.js"></script>
+<script defer="" src="presentation.js"></script><script defer="" src="seasonal.js"></script><script defer="" src="cinema.js"></script><script defer="" src="api.js"></script><script defer="" src="components.js"></script><script defer="" src="app.js"></script>
 </head>
   <body>
     <header>
@@ -180,7 +180,7 @@
             <span class="eyebrow">CINE SIN FRONTERAS</span>
             <h2 id="nationalTitle">Orgullo argentino</h2>
             <p class="national-tagline">Nuestras historias. Nuestro cine.</p>
-            <div class="national-controls"><label id="nationalCountryLabel" for="nationalCountry">Explorá el cine de otro país</label><select id="nationalCountry"></select></div>
+            <div class="national-controls"><label id="nationalCountryLabel" for="nationalCountry">Explorá el cine de otro país</label><select id="nationalCountry"></select><label for="nationalMode">Tipo de producción</label><select id="nationalMode"><option value="national">Producción nacional</option><option value="coproduction">Coproducciones</option></select></div>
             <div class="national-actionbar"><button class="primary" id="nationalDraw">Descubrir una película</button><label class="national-unseen"><input checked="" id="nationalUnseen" type="checkbox"/> No repetir vistas</label></div>
           </div>
           <div class="national-progress">
@@ -196,7 +196,7 @@
         </div>
         <p class="small muted" id="nationalStatus" role="status"></p>
         <div class="national-result" hidden="" id="nationalResult"></div>
-        <div class="national-preview" hidden="" id="nationalPreview">
+        <section class="national-preview" id="nationalWatched" hidden><div class="national-preview-heading"><h3>Mis películas vistas</h3><span class="small" id="nationalWatchedCount"></span></div><div class="national-preview-row" id="nationalWatchedRow"></div><button class="secondary" id="nationalWatchedMore" hidden>Ver más vistas</button></section><div class="national-preview" hidden="" id="nationalPreview">
           <div class="national-preview-heading"><h3>Un cine por descubrir</h3></div>
           <div class="national-preview-row" id="nationalPreviewRow"></div>
         </div>
@@ -307,7 +307,7 @@
           </div>
           <p class="small muted" id="sagaDiscoverStatus" role="status"></p>
           <div class="saga-suggestion" hidden="" id="sagaSuggestion"></div>
-          <button class="secondary more-collections" id="refreshSagaPool" type="button">Más colecciones →</button>
+          <button class="secondary" id="continueSagas" type="button">Continuar mis sagas</button><button class="secondary more-collections" id="refreshSagaPool" type="button">Ampliar búsqueda →</button>
         </section>
         <div class="panel explore-hub">
           <div class="browse-toolbar">
@@ -473,7 +473,7 @@
     </main>
     <dialog aria-describedby="collectionResultSource" aria-labelledby="collectionResultTitle" class="collection-dialog" id="collectionResult">
       <div class="collection-dialog-head">
-        <div><span class="eyebrow">EL AZAR DECIDIÓ</span><h2 id="collectionResultTitle">Tu elección</h2><p class="small muted" id="collectionResultSource"></p></div>
+        <div><span class="eyebrow" id="collectionResultKicker">EL AZAR DECIDIÓ</span><h2 id="collectionResultTitle">Tu elección</h2><p class="small muted" id="collectionResultSource"></p></div>
         <button aria-label="Cerrar resultado" autofocus="" class="icon-close secondary" id="closeCollectionResult">×</button>
       </div>
       <div aria-busy="false" class="collection-result-body" id="collectionResultBody"></div>

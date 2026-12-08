@@ -26,7 +26,7 @@ function familyAllowed(req) { if (!familyCode)
     return true; const raw = req.headers.authorization || ''; if (!raw.startsWith('Basic '))
     return false; const a = createHash('sha256').update(Buffer.from(raw.slice(6), 'base64')).digest(), b = createHash('sha256').update('shuffle:' + familyCode).digest(); return timingSafeEqual(a, b); }
 const client = (process.env.TRAKT_CLIENT_ID || '').trim();
-const traktUserAgent = 'Shuffle/1.8.0';
+const traktUserAgent = 'Shuffle/1.9.0';
 const api = 'https://api.trakt.tv', auth = 'https://auth.trakt.tv';
 const awards = JSON.parse(await readFile(new URL('../../data/awards.json', import.meta.url), 'utf8'));
 const sessionKeyRaw = process.env.SESSION_ENCRYPTION_KEY || '', sessionKey = /^[a-fA-F0-9]{64}$/.test(sessionKeyRaw) ? Buffer.from(sessionKeyRaw, 'hex') : null;
@@ -484,7 +484,7 @@ async function cloudPreferences(s, req) { const u = await accountIdentity(s), ac
     throw fail('Preferencias inválidas.'); const d = b.data; const safe = { avoidWarnings: Array.isArray(d.avoidWarnings) ? d.avoidWarnings.filter(x => typeof x === 'string' && x.length <= 100).slice(0, 14) : [], avoidUnknown: !!d.avoidUnknown, nationalCountry: /^[A-Z]{2}$/.test(d.nationalCountry || '') ? d.nationalCountry : 'AR', nationalGoal: Number.isInteger(d.nationalGoal) && d.nationalGoal >= 1 && d.nationalGoal <= 10000 ? d.nationalGoal : 50, subs: Array.isArray(d.subs) ? d.subs.filter(x => /^\d{1,10}$/.test(String(x))).slice(0, 20).map(String) : [], countries: Array.isArray(d.countries) ? d.countries.filter(x => /^[A-Z]{2}$/.test(x)).slice(0, 250) : [], theme: ['tinto', 'midnight-show', 'video-90', 'club', 'after-hours', 'violet', 'cinema-noir'].includes(d.theme) ? d.theme : 'tinto', complete: !!d.complete, only: !!d.only, blocked: cleanMedia(d.blocked, 200), history: cleanMedia(d.history, 50) }; const r = b.revision === 0 ? await db.query('INSERT INTO shuffle_preferences(account,data) VALUES($1,$2) ON CONFLICT DO NOTHING RETURNING revision', [account, JSON.stringify(safe)]) : await db.query('UPDATE shuffle_preferences SET data=$2,revision=revision+1,updated_at=now() WHERE account=$1 AND revision=$3 RETURNING revision', [account, JSON.stringify(safe), b.revision]); if (!r.rowCount)
     throw fail('Otra sesión modificó las preferencias. Volvé a sincronizar antes de guardar.', 409); return { revision: r.rows[0].revision }; }
 function cleanMedia(rows, max) { return (Array.isArray(rows) ? rows : []).filter(x => x && ['movie', 'show'].includes(x.type) && (/^(?:tmdb-)?\d{1,10}$/.test(String(x.id)) || /^\d{1,10}$/.test(String(x.tmdb)))).slice(0, max).map(x => ({ type: x.type, id: String(x.id || 'tmdb-' + x.tmdb), tmdb: /^\d{1,10}$/.test(String(x.tmdb)) ? Number(x.tmdb) : null, title: String(x.title || '').slice(0, 160), year: Number(x.year) || null })); }
-async function insights(s) { const rows = await pages(s, '/sync/watched/movies?extended=full', { privateData: true }); const shows = await pages(s, '/sync/watched/shows', { privateData: true }); const genres = {}, decades = {}, countries = {}; let minutes = 0, knownRuntime = 0; for (const r of rows) {
+async function insights(s) { const rows = await pages(s, '/sync/watched/movies?extended=full', { privateData: true }); const shows = await pages(s, '/sync/watched/shows', { privateData: true }); const genres = {}, decades = {}, countries = {}, countryFilms = {}; let minutes = 0, knownRuntime = 0; for (const r of rows) {
     const x = r.movie || {};
     if (x.runtime > 0) {
         minutes += x.runtime;
@@ -496,9 +496,12 @@ async function insights(s) { const rows = await pages(s, '/sync/watched/movies?e
         const d = Math.floor(x.year / 10) * 10;
         decades[d] = (decades[d] || 0) + 1;
     }
-    if (x.country)
-        countries[x.country.toUpperCase()] = (countries[x.country.toUpperCase()] || 0) + 1;
-} return { movies: rows.length, shows: shows.length, minutes, knownRuntime, genres, decades, countries }; }
+    if (x.country) {
+        const code = x.country.toUpperCase();
+        countries[code] = (countries[code] || 0) + 1;
+        (countryFilms[code] ||= []).push({type:'movie', id:String(x.ids?.trakt || 'tmdb-' + x.ids?.tmdb), tmdb:x.ids?.tmdb, title:x.title, year:x.year});
+    }
+} return { movies: rows.length, shows: shows.length, minutes, knownRuntime, genres, decades, countries, countryFilms }; }
 async function agenda(s) { const date = new Date().toISOString().slice(0, 10); const jobs = await Promise.allSettled(['movies', 'shows'].map(async (kind) => { const { data } = await get(s, `/calendars/my/${kind}/${date}/30`, { privateData: true, allowEmptyList: true }); if (!Array.isArray(data))
     throw fail('Calendario inválido.', 502); return data.map(x => ({ title: x.movie?.title || x.show?.title, date: x.released || x.first_aired, episode: x.episode ? `T${x.episode.season} E${x.episode.number}` : '', type: kind === 'movies' ? 'movie' : 'show', tmdb: x.movie?.ids?.tmdb || x.show?.ids?.tmdb, year: x.movie?.year || x.show?.year, poster: undefined })).filter(x => x.title && x.date); })); if (jobs.every(x => x.status === 'rejected'))
     throw jobs[0].reason; return { items: jobs.flatMap(x => x.status === 'fulfilled' ? x.value : []).sort((a, b) => a.date.localeCompare(b.date)).slice(0, 200), partial: jobs.some(x => x.status === 'rejected') }; }
@@ -652,7 +655,7 @@ const server = http.createServer(async (req, res) => {
         if (p === '/api/match' && req.method === 'POST')
             return json(res, await matchAction(s, req));
         if (p === '/api/status')
-            return json(res, { configured: !!client, tmdbConfigured: !!tmdbToken, connected: !!s.token, databaseConfigured: !!process.env.DATABASE_URL, persistentSessions, version: '1.8.0' });
+            return json(res, { configured: !!client, tmdbConfigured: !!tmdbToken, connected: !!s.token, databaseConfigured: !!process.env.DATABASE_URL, persistentSessions, version: '1.9.0' });
         if (p === '/api/logout' && req.method === 'POST') {
             await revokeSession(s);
             removeRoomMember(s);

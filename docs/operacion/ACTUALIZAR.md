@@ -1,6 +1,6 @@
-# Actualización a 1.8.0
+# Actualización a 1.9.0
 
-Reemplazá los archivos versionados del repositorio con el contenido completo del ZIP, eliminando los archivos antiguos que se movieron. Conservá `.git`, las variables de entorno de Render y tu base Neon; no subas `.env`. Ejecutá `npm install`, `npm test` y `npm start`. Desplegá en Render con la configuración existente y verificá `/healthz` y `/api/status` (1.8.0). Probá OAuth, sincronización y Club con tu cuenta. No se requiere migración de base.
+Reemplazá los archivos versionados del repositorio con el contenido completo del ZIP, eliminando los archivos antiguos que se movieron. Conservá `.git`, las variables de entorno de Render y tu base Neon; no subas `.env`. Ejecutá `npm install`, `npm test` y `npm start`. Desplegá en Render con la configuración existente y verificá `/healthz` y `/api/status` (1.9.0). Probá OAuth, sincronización y Club con tu cuenta. No se requiere migración de base.
 
 ## Historial de instrucciones de 1.7 y anteriores
 

@@ -217,3 +217,54 @@ button, input, select, textarea, summary { font-family: var(--shuffle-font); }
 @media(max-width:600px) { .season-result { grid-template-columns: minmax(70px,95px) minmax(0,1fr); gap:10px; } #collections .saga-local-actions > button { flex:1 1 120px; } }
 .settings .genre-picker > summary { font: 600 13px/1.4 var(--shuffle-font); min-height:44px; }
 .season-result .title-search-art img { width:100%; height:100%; object-fit:cover; }
+
+/* Matiné 1.9: shared compact discovery layout and modal shell */
+:root { --discovery-gap: 12px; --discovery-pad: 16px; --modal-width: 760px; --modal-height: 640px; }
+#nationalCinema .national-hero { position:relative; isolation:isolate; overflow:hidden; border-radius:14px; padding:var(--discovery-pad); }
+#nationalCinema .national-intro::before { inset:0; border-radius:0; }
+#nationalCinema .national-result, #seasonCinema .national-result { position:relative; z-index:1; margin:var(--discovery-gap) 0; padding:var(--discovery-pad); background:var(--season-dark,#17232f); border-radius:12px; align-items:start; }
+#nationalCinema .national-controls select { width:100%; margin-bottom:8px; }
+#nationalCinema .national-controls label { margin-top:8px; }
+#nationalWatched .national-film { border-color:#90c4ad; }
+#nationalWatchedMore { margin-top:10px; }
+.media-state { color:#a9d9bc; font-weight:700; }
+.media-state.pending { color:var(--muted); font-weight:500; }
+#collections .saga-discover { padding:var(--discovery-pad); gap:var(--discovery-gap); margin-bottom:12px; }
+#collections .saga-suggestion { padding:12px; gap:12px; margin:0; }
+#collections .saga-preview-copy p, #collections .saga-preview-copy h3 { margin:5px 0; }
+#collections .saga-local-actions > button,.season-result-actions > button { flex:0 1 auto; width:auto; }
+#collections #groupPanel { padding:16px; margin-top:12px; }
+#collections .more-collections, #collections #continueSagas { justify-self:end; width:auto; }
+#seasonCinema { padding:0; background:var(--season-dark); }
+#seasonCinema::before { display:none; }
+#seasonCinema .season-header { position:relative; isolation:isolate; overflow:hidden; padding:22px; border-radius:14px 14px 0 0; background:linear-gradient(100deg,var(--season-bg),var(--season-dark)); }
+#seasonCinema .season-header::before { content:var(--season-art); position:absolute; z-index:-1; right:24%; top:0; font-size:clamp(50px,12vw,160px); opacity:.16; transform:rotate(-12deg); pointer-events:none; }
+#seasonCinema[data-season=christmas] { --season-art:'🎄 ✦ ❄'; }
+#seasonCinema[data-season=halloween] { --season-art:'☾ 🎃 🦇'; }
+#seasonCinema[data-season=romance] { --season-art:'♡ ♥ ♡'; }
+#seasonCinema[data-season=summer] { --season-art:'☀ 🌊'; }
+#seasonCinema[data-season=autumn] { --season-art:'🍂 🍁'; }
+#seasonCinema[data-season=winter] { --season-art:'❄ ❅ ❆'; }
+#seasonCinema[data-season=spring] { --season-art:'✿ ❀ 🌷'; }
+#seasonCinema > :not(.season-header) { margin-left:16px; margin-right:16px; }
+#seasonCinema .season-footer { padding-bottom:14px; }
+dialog.title-details, dialog.collection-dialog { width:min(var(--modal-width),calc(100% - 24px)); height:min(var(--modal-height),calc(100dvh - 24px)); max-height:calc(100dvh - 24px); max-width:none; padding:0; overflow:hidden; }
+dialog.title-details[open],dialog.collection-dialog[open] { display:flex; flex-direction:column; }
+.title-detail-head,.collection-dialog-head,.collection-dialog-actions,.season-detail-actions { flex-shrink:0; padding:16px; }
+.title-detail-body,.collection-result-body { flex:1 1 0; min-height:0; overflow:auto; overscroll-behavior:contain; }
+.collection-result-status { flex-shrink:0; margin:0; }
+.loading-skeleton { width:100%; min-height:180px; border-radius:12px; background:linear-gradient(100deg,#ffffff08 20%,#ffffff18 50%,#ffffff08 80%); background-size:200% 100%; animation:matine-shimmer 1.4s linear infinite; }
+@keyframes matine-shimmer { to {background-position:-200% 0;} }
+#nationalResult:not([hidden]),#seasonResult:not([hidden]),#sagaSuggestion:not([hidden]) { animation:matine-reveal .2s ease-out; }
+@keyframes matine-reveal { from {opacity:.4;transform:translateY(3px);} to {opacity:1;transform:none;} }
+@media(max-width:600px) { #seasonCinema .season-header { padding:16px; } #seasonCinema .season-tools { width:100%; } .collection-dialog-actions { gap:6px; } .collection-dialog-actions button { min-width:0; font-size:12px; padding:10px 7px; } #collections .saga-suggestion { grid-template-columns:1fr; } }
+@media(prefers-reduced-motion:reduce) { .loading-skeleton,#nationalResult,#seasonResult,#sagaSuggestion { animation:none!important; } }
+#nationalResult { display:grid; grid-template-columns:minmax(70px,100px) minmax(0,1fr); gap:12px; }
+#nationalResult .national-film { width:100%; min-width:0; }
+#nationalResult .title-search-copy { display:none; }
+#nationalResult .title-search-art { aspect-ratio:2/3; }
+#nationalResult .title-search-art img { width:100%; height:100%; object-fit:cover; }
+#collections .saga-preview-copy progress { width:100%; }
+#collections #continueSagas { grid-column:1/-1; justify-self:start; }
+#collections #refreshSagaPool[hidden] { display:none; }
+#seasonCinema .season-header { background-image:radial-gradient(ellipse at 80% 15%,color-mix(in srgb,var(--season-accent) 23%,transparent),transparent 55%),linear-gradient(100deg,var(--season-bg),var(--season-dark)); }

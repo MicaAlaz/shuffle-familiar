@@ -1,4 +1,4 @@
-# Matiné 1.8.0
+# Matiné 1.9.0
 
 Aplicación de descubrimiento de películas y series.
 
@@ -9,11 +9,12 @@ npm start
 ```
 
 - [Arquitectura y dependencias](docs/ARQUITECTURA.md)
-- [Actualización a 1.8](docs/operacion/ACTUALIZAR.md)
+- [Cambios de la versión 1.9](docs/changelog/CAMBIOS-1.9.md)
+- [Actualización a 1.9](docs/operacion/ACTUALIZAR.md)
 - [Publicación](docs/operacion/PUBLICAR.md)
 - [Neon](docs/operacion/CONECTAR-NEON.md)
 - [Usuarios y base de datos](docs/operacion/USUARIOS-Y-BDD.md)
 - [Documentación anterior](docs/changelog/README-1.7.md)
-- Demo estática histórica: `examples/demo.html` (no refleja necesariamente los cambios recientes).
+- Demo estática actualizada: `examples/demo.html` (datos de ejemplo).
 
 El punto de entrada, las rutas HTTP, los nombres de variables y el esquema de PostgreSQL se conservan.

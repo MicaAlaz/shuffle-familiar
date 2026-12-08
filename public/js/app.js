@@ -18,6 +18,7 @@ let nationalAutoAccount = '', nationalAuthState = null;
 const nationalTotals = new Map();
 const nationalCatalogueErrors = new Set();
 let previousMain = [], previousModal = [];
+const nationalDrawn = new Set(), mainDrawn = new Set();
 let nationalCountry = 'AR', nationalGoal = 50, nationalData = null, nationalRun = 0, nationalBusy = false, nationalLast = null;
 let preset = '', prefKey = '', onlyPreferred = false, subscriptionIds = new Set(), savedHistoryKey = '', room = null, roomBusy = false;
 let personalScan = null, partialProviderPage = false;
@@ -30,7 +31,7 @@ let sources = [], watched = new Set(), excluded = new Set(), history = [], curre
 for (const x of demoItems)
     x.countries = ({ 1: ['US', 'GB'], 2: ['US'], 3: ['US'], 4: ['US', 'DE'], 5: ['US'], 6: ['US', 'KR'], 7: ['KR'], 8: ['DE'], 9: ['US', 'CA'], 10: ['GB', 'US'], 11: ['GB'], 12: ['US'] })[x.id] || [];
 const demoWatched = ['movie:1', 'show:8', 'show:5', 'show:3', 'movie:7'];
-function initDemo() { previousMain = []; previousModal = []; if (typeof closeGroup === 'function')
+function initDemo() { previousMain = []; previousModal = []; mainDrawn.clear(); if (typeof closeGroup === 'function')
     closeGroup(); discoveryMode = 'lists'; collections = {}; resumeItems = [{ ...demoItems[4], resume: { watched: 12, aired: 38, lastWatched: new Date(Date.now() - 110 * 86400000).toISOString(), next: { season: 2, number: 5 } } }, { ...demoItems[2], resume: { watched: 4, aired: 19, lastWatched: new Date(Date.now() - 78 * 86400000).toISOString(), next: { season: 1, number: 5 } } }]; demo = true; connected = false; historyReady = true; sources = [{ id: 'demo-w', name: 'Mi watchlist', kind: 'demo', selected: true, items: demoItems.slice(0, 9) }, { id: 'demo-m', name: 'Cine pendiente', kind: 'demo', selected: true, items: [demoItems[1], demoItems[3], ...demoItems.slice(9)] }, { id: 'demo-s', name: 'Series para maratonear', kind: 'demo', selected: false, items: demoItems.filter(x => x.type === 'show') }]; watched = new Set([...demoWatched, 'movie:tmdb-24428']); excluded.clear(); history = []; current = null; $('unseen').checked = true; }
 const elem = (tag, cls, txt) => { const e = document.createElement(tag); if (cls)
     e.className = cls; if (txt != null)
@@ -166,6 +167,7 @@ function render() {
     renderGenreOptions();
     f = filters();
     const p = pool();
+    const remainingDraws = p.filter(x=>!mainDrawn.has(L.identity(x))).length;
     $('eligible').textContent = broadMode() ? (p.length ? '¡Un montón!' : busy ? 'Buscando…' : 'Por descubrir') : String(p.length).padStart(2, '0');
     $('eligible').classList.toggle('playful-count', !!broadMode());
     $('eligible').title = broadMode() ? `${p.length} elegibles en la muestra actual; se renueva al sortear.` : '';
@@ -179,7 +181,7 @@ function render() {
     $('draw').disabled = busy || loadCount > 0 || blocked || (!broadMode() && p.length === 0);
     $('skip').disabled = busy || loadCount > 0;
     $('previousTitle').disabled = busy || loadCount > 0 || !previousMain.length;
-    $('drawLabel').textContent = busy ? 'Cargando…' : loadCount ? 'Cargando listas…' : blocked ? 'Historial pendiente' : !p.length && !broadMode() ? 'Sin títulos disponibles' : current ? 'Otro título' : discoveryMode === 'resume' ? 'Elegir serie para retomar' : 'Sorprendeme';
+    $('drawLabel').textContent = !busy && !broadMode() && p.length && !remainingDraws ? 'Reiniciar sorteos' : busy ? 'Cargando…' : loadCount ? 'Cargando listas…' : blocked ? 'Historial pendiente' : !p.length && !broadMode() ? 'Sin títulos disponibles' : current ? 'Otro título' : discoveryMode === 'resume' ? 'Elegir serie para retomar' : 'Sorprendeme';
     $('expand').hidden = p.length <= 6;
     $('expand').textContent = expanded ? 'Ver menos' : 'Ver todos';
     $('mode').replaceChildren(elem('i'), document.createTextNode(connected ? (profile ? ' @' + profile.username : ' Trakt · cuenta sin identificar') : demo ? ' Modo demo' : ' Sin cuenta'));
@@ -399,7 +401,7 @@ async function draw(forced = null) { if (!forced && broadMode() && !busy && !loa
         for (let i = 0; i < 3; i++) {
             const d = await api(samplePath());
             collections[mode] = d.items;
-            const p = pool().filter(x => !previous || L.identity(x) !== L.identity(previous));
+            const p = pool().filter(x => !mainDrawn.has(L.identity(x)));
             if (p.length) {
                 forced = L.pick(p);
                 found = true;
@@ -421,8 +423,7 @@ async function draw(forced = null) { if (!forced && broadMode() && !busy && !loa
         return;
 } return drawFromPool(forced); }
 async function drawFromPool(forced = null) { if (busy || loadCount)
-    return; let p = pool(); if (!p.length)
-    return; const alternatives = p.filter(x => !current || L.key(x) !== L.key(current)); if (alternatives.length)
+    return; let p = pool().filter(x => !mainDrawn.has(L.identity(x))); if (!p.length) { if(!broadMode() && pool().length) {mainDrawn.clear();p=pool();} else {notice('No hay más títulos elegibles en esta muestra. Probá con otros filtros.');return;} } const alternatives = p.filter(x => !current || L.key(x) !== L.key(current)); if (alternatives.length)
     p = alternatives; let x, preExtra; const constraints = currentConstraints(); if (constraints.runtime || constraints.countries.length || constraints.warnings.length || constraints.avoidUnknown) {
     busy = true;
     render();
@@ -449,7 +450,7 @@ async function drawFromPool(forced = null) { if (busy || loadCount)
 else {
     x = forced && p.some(v => L.key(v) === L.key(forced)) ? forced : L.pick(p);
 } if (current)
-    previousMain = L.pushPrevious(previousMain, current); current = x; blindRevealed = false; history.unshift(x); const version = ++drawVersion; resultRender(); render(); if (!demo) {
+    previousMain = L.pushPrevious(previousMain, current); current = x; mainDrawn.add(L.identity(x)); blindRevealed = false; history.unshift(x); const version = ++drawVersion; resultRender(); render(); if (!demo) {
     busy = true;
     render();
     try {
@@ -564,7 +565,7 @@ $('skip').addEventListener('click', () => { if (!current)
     return; excluded.add(L.key(current)); previousMain = L.pushPrevious(previousMain, current); current = null; drawVersion++; resultRender(); render(); draw(); });
 $('expand').addEventListener('click', () => { expanded = !expanded; render(); });
 $('clearHistory').addEventListener('click', () => { history = []; historyRender(); });
-$('reset').addEventListener('click', () => { preset = ''; $('quickPreset').value = ''; $('completeOnly').checked = false; onlyPreferred = false; $('subOnly').checked = false; savePrefs(); const resetYear = externalModes.has(discoveryMode) && $('catalogYear').value; $('catalogYear').value = ''; excluded.clear(); type = 'all'; unseenTouched = false; $('unseen').checked = demo || connected; $('genreQuery').value = ''; $('genre').value = ''; $('runtime').value = '0'; $('rating').value = '0'; savePrefs(); renderCountries(); document.querySelectorAll('[data-type]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.type === type))); render(); if (resetYear)
+$('reset').addEventListener('click', () => { mainDrawn.clear(); preset = ''; $('quickPreset').value = ''; $('completeOnly').checked = false; onlyPreferred = false; $('subOnly').checked = false; savePrefs(); const resetYear = externalModes.has(discoveryMode) && $('catalogYear').value; $('catalogYear').value = ''; excluded.clear(); type = 'all'; unseenTouched = false; $('unseen').checked = demo || connected; $('genreQuery').value = ''; $('genre').value = ''; $('runtime').value = '0'; $('rating').value = '0'; savePrefs(); renderCountries(); document.querySelectorAll('[data-type]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.type === type))); render(); if (resetYear)
     chooseMode(discoveryMode, true); });
 document.querySelectorAll('[data-type]').forEach(b => b.addEventListener('click', () => { type = b.dataset.type; if (type !== 'movie')
     $('runtime').value = '0'; document.querySelectorAll('[data-type]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); render(); }));
@@ -711,6 +712,7 @@ finally {
     render();
 } });
 let activeGroup = null, groupItems = [], groupLoading = false, groupRequest = 0;
+let collectionSequential = false; const collectionDrawn = new Set();
 let collectionResult = null, collectionBusy = false, collectionRun = 0, collectionInvoker = null;
 const demoGroupPosters = { 24428: 'RYMX2wcKCBAr24UyPD7xwmjaTn.jpg', 299536: '7WsyChQLEftFiDOVTGkv3hFpyyt.jpg', 299534: 'or06FN3Dka5tukK1e9sl16pB3iy.jpg', 120: '6oom5QYQ2yQTMJIbnvbkBL9cHo6.jpg', 121: '5VTN0pR8gcqV3EPUHHfMGnJYN9L.jpg', 122: 'rCzpDGLbOoPwLjy3OAm5NUPOTrC.jpg', 157336: demoPosterPaths[1], 329865: demoPosterPaths[2], 693134: demoPosterPaths[9] };
 function closeGroup() { personalScan = null; partialProviderPage = false; $('platformProgress').hidden = true; $('pauseScan').hidden = true; $('retryScan').hidden = true; if ($('collectionResult').open)
@@ -737,7 +739,7 @@ function updateGroupButtons() {
         $('groupEligibility').textContent += ' No hay coincidencias con el filtro actual.';
     if ($('collectionResult').open) {
         $('previousCollection').disabled = collectionBusy || !previousModal.length;
-        $('rerollCollection').disabled = !can || blocked || (!isGeneralPlatform() && !p.some(x => !collectionResult || L.identity(x) !== L.identity(collectionResult)));
+        $('rerollCollection').disabled = !can || (collectionSequential ? !L.sequentialNext(groupItems, collectionResult, groupCandidates(groupItems,true)) : blocked || (!isGeneralPlatform() && !p.some(x => !collectionDrawn.has(L.identity(x)))));
     }
 }
 function demoGroup(g) { return g.items.map(x => { const match = demoItems.find(d => d.title === x.title && d.year === x.year); return { ...x, ...match, id: match?.id || 'tmdb-' + x.tmdb, poster: match?.poster || (demoGroupPosters[x.tmdb] ? 'https://image.tmdb.org/t/p/w342/' + demoGroupPosters[x.tmdb] : null), overview: match?.overview || 'Título de ejemplo de esta colección.' }; }); }
@@ -763,7 +765,7 @@ async function openGroup(g, trigger = groupTrigger, force = false) { if (busy ||
     const shelf = trigger.closest('.shelf, .group-matches, .saga-discover');
     if (shelf)
         shelf.after($('groupPanel'));
-} const request = ++groupRequest; personalScan = null; partialProviderPage = false; $('platformProgress').hidden = true; $('pauseScan').hidden = true; $('retryScan').hidden = true; activeGroup = g; groupItems = []; $('groupUnseen').checked = (demo || connected) && $('unseen').checked; groupPage = 1; groupMore = false; groupLoading = true; $('groupPanel').hidden = false; $('groupTitle').textContent = g.name; $('groupTag').textContent = g.kind === 'saga' ? 'MARATÓN' : g.kind === 'director' ? 'FILMOGRAFÍA' : 'STREAMING'; $('groupSummary').textContent = g.description; $('groupList').replaceChildren(elem('p', 'small', 'Cargando colección…')); updateGroupButtons(); $('groupPanel').scrollIntoView({ block: 'start', behavior: 'smooth' }); try {
+} const request = ++groupRequest; personalScan = null; partialProviderPage = false; $('platformProgress').hidden = true; $('pauseScan').hidden = true; $('retryScan').hidden = true; activeGroup = g; groupItems = []; $('groupUnseen').checked = (demo || connected) && $('unseen').checked; groupPage = 1; groupMore = false; groupLoading = true; $('groupPanel').hidden = false; $('groupTitle').textContent = g.name; $('groupTag').textContent = g.kind === 'saga' ? 'MARATÓN' : g.kind === 'director' ? 'FILMOGRAFÍA' : 'STREAMING'; $('groupSummary').textContent = g.description; $('groupList').replaceChildren(); MatineUI.skeleton($('groupList')); updateGroupButtons(); $('groupPanel').scrollIntoView({ block: 'start', behavior: 'smooth' }); try {
     let data;
     if (!configured && !tmdbConfigured) {
         if (g.dynamic)
@@ -801,7 +803,7 @@ async function openGroup(g, trigger = groupTrigger, force = false) { if (busy ||
     }
     if (request !== groupRequest)
         return;
-    groupItems = data.items;
+    groupItems = g.kind === 'saga' ? [...data.items].sort((a,b) => (a.releaseDate || String(a.year || 9999)).localeCompare(b.releaseDate || String(b.year || 9999))) : data.items;
     $('groupSummary').textContent = g.description + (data.warning ? ' · ' + data.warning : '');
     groupRender();
     if (!groupItems.length)
@@ -898,7 +900,7 @@ function renderCollectionResult(x) {
     const body = $('collectionResultBody');
     body.replaceChildren();
     if (!x) {
-        body.append(elem('p', 'small muted', 'Todavía no hay un resultado.'));
+        MatineUI.skeleton(body);
         return;
     }
     const art = elem('div', 'collection-result-poster');
@@ -928,6 +930,8 @@ function renderCollectionResult(x) {
 async function useGroup(next = false, again = false) {
     if (!activeGroup || groupLoading || busy || loadCount || collectionBusy)
         return;
+    if (!$(`collectionResult`).open) { collectionSequential = next; collectionDrawn.clear(); }
+    next = collectionSequential;
     const unseen = next || $('groupUnseen').checked;
     if (unseen && !groupHistoryReady())
         return;
@@ -937,7 +941,9 @@ async function useGroup(next = false, again = false) {
         previousModal = [];
         collectionResult = null;
         collectionInvoker = document.activeElement;
-        $('collectionResultTitle').textContent = 'Tu elección';
+        $('collectionResultTitle').textContent = next ? 'Siguiente pendiente' : 'Tu elección';
+        $('collectionResultKicker').textContent = next ? 'EN ORDEN DE ESTRENO' : 'EL AZAR DECIDIÓ';
+        $('rerollCollection').textContent = next ? 'Siguiente →' : 'Otro título';
         $('collectionResultSource').textContent = g.name + (g.kind === 'platform' ? ($('generalPlatform').checked ? ' · Catálogo general' : ' · Mis guardados') : '');
         renderCollectionResult(null);
         dialog.showModal();
@@ -966,14 +972,14 @@ async function useGroup(next = false, again = false) {
         if (!valid())
             return;
         const p = groupCandidates(items, unseen);
-        const x = next ? p[0] : L.collectionPick(p, again ? collectionResult : null);
+        const x = next ? L.sequentialNext(groupItems, collectionResult, p) : L.collectionPick(p.filter(x => !collectionDrawn.has(L.identity(x))), again ? collectionResult : null);
         if (!x) {
             $('collectionResultStatus').textContent = unseen && !groupHistoryReady() ? 'Historial no disponible. Cerrá y revisá el filtro.' : 'No hay otro título elegible. Podés cerrar y ajustar el filtro o cargar más títulos.';
             return;
         }
         if (collectionResult)
             previousModal = L.pushPrevious(previousModal, collectionResult);
-        collectionResult = x;
+        collectionResult = x; collectionDrawn.add(L.identity(x));
         history.unshift(x);
         historyRender();
         renderCollectionResult(x);
@@ -1023,7 +1029,7 @@ function themedProgress(bar, item) {
     const wrapper = elem('div', 'themed-progress'); wrapper.style.setProperty('--progress-color', color);
     const icon = elem('span', 'progress-symbol', symbol); icon.setAttribute('aria-hidden','true');
     icon.style.left = Math.max(0, Math.min(100, bar.max ? 100 * bar.value / bar.max : 0)) + '%';
-    wrapper.append(bar, icon); return wrapper;
+    wrapper.append(bar, icon); if (item.image || item.poster) MatineUI.applyPalette(wrapper, item.image || item.poster); return wrapper;
 }
 function shelfCard(g, id, dynamic = false) { const b = elem('button', 'shelf-card ' + g.kind); b.style.background = g.gradient || 'linear-gradient(130deg,#29385d,#453d72)'; const art = elem('div', 'shelf-art'); if (g.image) {
     const img = elem('img', g.kind === 'platform' ? 'provider-logo' : 'featured-art');
@@ -1105,8 +1111,8 @@ function updateSagaDiscovery() {
     $('sagaDiscoverHint').textContent = demo ? 'Probá con el historial de ejemplo.' : verified ? 'Empezá o retomá una saga.' : 'Conectá y sincronizá Trakt para distinguir sagas nuevas y pendientes.';
     $('discoverSaga').disabled = sagaBusy || busy || loadCount > 0 || !demo && !tmdbConfigured;
     $('discoverSaga').textContent = sagaBusy ? 'Buscando una saga…' : sagaPrevious ? 'Otra colección' : 'Descubrir colección';
-    select.disabled = sagaBusy; const again = $('sagaSuggestion').querySelector('.saga-local-actions .primary'); if (again) again.disabled = $('discoverSaga').disabled;
-    $('refreshSagaPool').disabled = sagaBusy || !demo && !tmdbConfigured;
+    $('continueSagas').disabled = sagaBusy || !verified; select.disabled = sagaBusy; const again = $('sagaSuggestion').querySelector('.saga-local-actions .primary'); if (again) again.disabled = $('discoverSaga').disabled;
+    $('refreshSagaPool').disabled = sagaBusy || !demo && !tmdbConfigured; $('refreshSagaPool').hidden = !sagaPrevious || eligibleSagas(select.value).length > 0;
 }
 function showSagaSuggestion(g) { const box = $('sagaSuggestion'); box.replaceChildren(); box.hidden = false; const art = elem('div', 'saga-preview-art', '🎬'); if (g.image) {
     const img = elem('img');
@@ -1122,7 +1128,7 @@ function showSagaSuggestion(g) { const box = $('sagaSuggestion'); box.replaceChi
     text.append(themedProgress(progress, g));
     if (p.next)
         text.append(elem('p', 'small', `Siguiente: ${p.next.title}`));
-} const btn = elem('button', 'secondary', 'Ver títulos de la colección'); btn.type = 'button'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'groupPanel'); btn.onclick = () => openGroup(g, btn); const again = elem('button', 'primary', '↻ Otra colección'); again.type = 'button'; again.onclick = () => selectSaga(); const actions = elem('div', 'saga-local-actions'); actions.append(btn, again); text.append(actions); box.append(art, text); }
+} const btn = elem('button', 'secondary', 'Ver títulos de la colección'); btn.type = 'button'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'groupPanel'); btn.onclick = () => openGroup(g, btn); const actions = elem('div', 'saga-local-actions'); actions.append(btn); text.append(actions); box.append(art, text); }
 async function selectSaga(force = false) { if (sagaBusy || busy || loadCount)
     return; const mode = $('sagaPreference').value, account = syncGeneration, run = sagaRun, valid = () => account === syncGeneration && run === sagaRun; const status = $('sagaDiscoverStatus'); sagaBusy = true; updateSagaDiscovery(); try {
     let candidates = eligibleSagas(mode);
@@ -1166,8 +1172,8 @@ finally {
     }
 } }
 $('discoverSaga').onclick = () => selectSaga();
-$('refreshSagaPool').onclick = () => { sagaShown.clear(); if (sagaPrevious)
-    sagaShown.add(String(sagaPrevious)); selectSaga(true); };
+$('continueSagas').onclick = () => { if ($('sagaPreference').querySelector('[value=continue]').disabled) return; if ($('sagaPreference').value !== 'continue') { $('sagaPreference').value = 'continue'; $('sagaPreference').dispatchEvent(new Event('change')); } selectSaga(); }; 
+$('refreshSagaPool').onclick = () => { sagaShown.clear(); if (sagaPrevious) sagaShown.add(String(sagaPrevious)); selectSaga(true); };
 if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => { if (entries.some(e => e.isIntersecting))
         warmSagas(); }, { rootMargin: '400px' });
@@ -1684,8 +1690,8 @@ finally {
         queueCloud();
 } }
 $('cloudRetry').onclick = () => loadCloud(true);
-function clearExtras() { RandomSeasonal.resetAccount(); setWarningPrefs({}); clearNewAccount(); if (typeof clearTitleSearch === 'function')
-    clearTitleSearch(); $('passport').hidden = true; $('passportStamps').replaceChildren(); nationalAutoAccount = ''; nationalRun++; nationalBusy = false; nationalData = null; resetNationalLibrary(); nationalLast = null; setNationalPrefs({}); $('nationalStatus').textContent = ''; $('nationalResult').hidden = true; $('nationalResult').replaceChildren(); for (const id of ['insights', 'challengeList', 'agendaList', 'matchList'])
+function clearExtras() { mainDrawn.clear(); $('nationalMode').value='national'; RandomSeasonal.resetAccount(); setWarningPrefs({}); clearNewAccount(); if (typeof clearTitleSearch === 'function')
+    clearTitleSearch(); $('passport').hidden = true; $('passportStamps').replaceChildren(); nationalAutoAccount = ''; nationalRun++; nationalBusy = false; nationalData = null; resetNationalLibrary(); nationalLast = null; nationalDrawn.clear(); setNationalPrefs({}); $('nationalStatus').textContent = ''; $('nationalResult').hidden = true; $('nationalResult').replaceChildren(); for (const id of ['insights', 'challengeList', 'agendaList', 'matchList'])
     $(id).replaceChildren(); for (const id of ['insightsStatus', 'agendaStatus', 'matchStatus'])
     $(id).textContent = ''; $('matchDraw').hidden = true; }
 function metric(box, label, value) { RandomPresentation.metric(box, label, value); }
@@ -1694,7 +1700,7 @@ function setNationalPrefs(p) { const n = L.nationalPreferences(p, countryCodes),
     resetNationalLibrary();
     nationalRun++;
     nationalBusy = false;
-    nationalLast = null;
+    nationalLast = null; nationalDrawn.clear();
     $('nationalResult').hidden = true;
     $('nationalResult').replaceChildren();
     $('nationalStatus').textContent = '';
@@ -1724,20 +1730,22 @@ function renderNational() {
     $('nationalDirectorsTab').hidden = !ar;
     const bar = $('nationalProgress');
     const hint = $('nationalHint');
-    const hasComparison = progress.remaining !== null;
+    const hasComparison = progress.remaining !== null && $('nationalMode').value === 'national';
     $('nationalCount').textContent = hasComparison ? '≈ ' + format(progress.remaining) : total !== null ? format(total) : count !== null ? format(count) : 'Cine por descubrir';
-    $('nationalRemainingLabel').textContent = hasComparison ? 'películas te quedan por descubrir' : total !== null ? 'películas en el catálogo' : count !== null ? 'películas vistas' : '';
+    $('nationalRemainingLabel').textContent = hasComparison ? 'candidatos por descubrir (estimación)' : total !== null ? 'candidatos antes de verificar' : count !== null ? 'películas vistas' : '';
     bar.hidden = !hasComparison || total === 0;
     bar.max = total > 0 ? total : 1;
     bar.value = hasComparison ? Math.min(count, total) : 0;
     $('nationalSeen').textContent = count === null ? '' : format(count) + ' vistas';
-    $('nationalTotal').textContent = total === null ? '' : format(total) + ' en TMDB';
+    $('nationalTotal').textContent = total === null ? '' : format(total) + ' candidatos TMDB';
     $('nationalMilestone').textContent = localExample ? 'Demo · cifras ficticias' : !connected ? 'Conectá Trakt para conocer tu avance.' : count === null ? 'Tu historial todavía no está disponible.' : total === null ? (nationalCatalogueErrors.has(nationalCountry) ? 'No pudimos consultar el catálogo. Reintentá.' : 'Consultando el catálogo…') : progress.remaining === 0 ? 'El catálogo sigue creciendo.' : '';
     hint.hidden = !hasComparison;
-    hint.textContent = 'Estimación · TMDB + Trakt';
+    hint.textContent = 'Estimación · catálogo TMDB sin verificar + país de Trakt';
     hint.title = 'Los catálogos pueden diferir por coproducciones o datos faltantes.';
     $('nationalRefresh').disabled = nationalBusy || (!connected && !tmdbConfigured);
     $('nationalRefresh').textContent = 'Actualizar';
+    $('nationalDraw').textContent = nationalBusy ? 'Buscando…' : nationalLast ? 'Otra película' : 'Descubrir una película';
+    renderNationalWatched();
     $('nationalDraw').disabled = nationalBusy || !demo && !tmdbConfigured;
     if (connected && prefKey && !syncing && !nationalBusy && !nationalData && nationalAutoAccount !== prefKey && !$('nationalCinema').hidden && $('nationalCinema').getBoundingClientRect().top < innerHeight + 200) {
         nationalAutoAccount = prefKey;
@@ -1748,7 +1756,8 @@ for (const c of [...countryCodes].sort((a, b) => countryName(a).localeCompare(co
     $('nationalCountry').append(new Option(countryName(c), c));
 setNationalPrefs({});
 enhanceSearchSelect('nationalCountry', 'Buscar país');
-$('nationalCountry').onchange = () => { nationalCountry = $('nationalCountry').value; nationalRun++; nationalBusy = false; nationalLast = null; $('nationalResult').hidden = true; $('nationalResult').replaceChildren(); $('nationalStatus').textContent = ''; savePrefs(); renderNational(); resetNationalLibrary(); };
+$('nationalMode').onchange = () => { nationalTotals.delete(nationalCountry); $('nationalCountry').dispatchEvent(new Event('change')); };
+$('nationalCountry').onchange = () => { nationalCountry = $('nationalCountry').value; nationalRun++; nationalBusy = false; nationalLast = null; nationalDrawn.clear(); $('nationalResult').hidden = true; $('nationalResult').replaceChildren(); $('nationalStatus').textContent = ''; savePrefs(); renderNational(); resetNationalLibrary(); };
 $('nationalRefresh').onclick = async () => {
     if (nationalBusy) return;
     natPreviewCountry = '';
@@ -1783,35 +1792,17 @@ $('nationalDraw').onclick = async () => { if (nationalBusy)
 } const run = ++nationalRun, account = syncGeneration, country = nationalCountry, valid = () => run === nationalRun && account === syncGeneration && country === nationalCountry; nationalBusy = true; renderNational(); $('nationalStatus').textContent = 'Buscando cine de ' + countryName(country) + '…'; try {
     let x = null;
     for (let i = 0; i < 3 && !x; i++) {
-        const d = demo && !tmdbConfigured ? { items: country === 'AR' ? [{ type: 'movie', id: 'demo-ar1', title: 'El secreto de sus ojos', year: 2009, overview: 'Una investigación del pasado vuelve a abrirse.', countries: ['AR'] }, { type: 'movie', id: 'demo-ar2', title: 'Relatos salvajes', year: 2014, overview: 'Seis historias de situaciones extremas.', countries: ['AR'] }] : [] } : await api('/api/national?country=' + country);
+        const d = demo && !tmdbConfigured ? { items: country === 'AR' && $('nationalMode').value === 'national' ? [{ type: 'movie', id: 'demo-ar1', title: 'El secreto de sus ojos', year: 2009, overview: 'Una investigación del pasado vuelve a abrirse.', countries: ['AR'] }, { type: 'movie', id: 'demo-ar2', title: 'Relatos salvajes', year: 2014, overview: 'Seis historias de situaciones extremas.', countries: ['AR'] }] : [] } : await api('/api/national?' + new URLSearchParams({country, mode:$('nationalMode').value}));
         if (!valid())
             return;
-        x = L.pick(d.items.filter(y => !isBlocked(y) && (!unseen || !L.hasSeen(y, watched)) && L.identity(y) !== nationalLast));
+        x = L.pick(d.items.filter(y => !isBlocked(y) && (!unseen || !L.hasSeen(y, watched)) && !nationalDrawn.has(L.identity(y))));
     }
     if (!x) {
-        $('nationalStatus').textContent = 'No encontramos otro título compatible en esta selección. Probá nuevamente o revisá el filtro.';
+        $('nationalStatus').textContent = 'No encontramos otro título verificado en estas páginas. Probá otra vez o cambiá el tipo de producción.';
         return;
     }
-    nationalLast = L.identity(x);
-    const box = $('nationalResult');
-    box.replaceChildren();
-    box.hidden = false;
-    if (x.poster) {
-        const img = elem('img');
-        img.src = x.poster;
-        img.alt = 'Póster de ' + x.title;
-        img.onerror = () => img.remove();
-        box.append(img);
-    }
-    const copy = elem('div', 'national-copy');
-    copy.append(elem('strong', '', x.title), elem('p', 'small muted', String(x.year || '')), elem('p', 'small', x.overview || 'Sin sinopsis disponible.'));
-    if (!demo && x.tmdb) {
-        const link = elem('button', 'secondary', 'Ver ficha completa');
-        link.onclick = () => openTitleDetail(x, link);
-        copy.append(link);
-    }
-    appendContentWarnings(copy, x);
-    box.append(copy);
+    nationalLast = L.identity(x); nationalDrawn.add(nationalLast);
+    MatineUI.discoveryCard($('nationalResult'),x,{card:nationalCard,open:(item,trigger)=>openTitleDetail(item,trigger),after:appendContentWarnings});
     history.unshift(x);
     historyRender();
     $('nationalStatus').textContent = '';
@@ -1996,7 +1987,7 @@ function renderTitleDetail(x, loading = false) { const box = $('titleDetailBody'
     copy.append(elem('p', 'small', 'Dirección: ' + x.directors.join(', '))); if (x.cast?.length)
     copy.append(elem('p', 'small', 'Reparto: ' + x.cast.join(', '))); if (connected && !demo && historyReady && L.hasSeen(x, watched))
     copy.append(elem('p', 'small', '✓ ' + (x.type === 'movie' ? 'Ya la viste' : 'Serie empezada'))); copy.append(elem('p', '', x.overview || 'Sin sinopsis disponible.')); head.append(copy); box.append(head); if (loading) {
-    box.append(elem('p', 'small muted', 'Cargando disponibilidad y avisos…'));
+    box.append(elem('p', 'small muted', 'Cargando disponibilidad y avisos…')); MatineUI.skeleton(box);
     return;
 } appendResultActions(box, x); if (x.tmdb) {
     const link = elem('a', 'warning-link', 'Ver ficha en TMDB ↗');
@@ -2245,20 +2236,27 @@ const arDirectors = [
 ];
 let natPreviewRun = 0, natPreviewCountry = "", natLibraryRun = 0, natLibraryPage = 0, natLibraryBusy = false, natLibraryRows = [], natEditorialLoaded = false, natDirectorRun = 0, natDirectorsLoaded = false;
 const natPersons = new Map();
-function nationalCard(x) { const b = elem('button', 'title-search-card national-film'); b.type = 'button'; const art = elem('div', 'title-search-art'); if (x.poster) {
-    const im = elem('img');
-    im.src = x.poster;
-    im.alt = '';
-    im.loading = 'lazy';
-    im.onerror = () => { im.remove(); art.textContent = 'Sin póster'; };
-    art.append(im);
+function renderNationalWatched() {
+    const box = $('nationalWatched'), row = $('nationalWatchedRow');
+    if (!box || !nationalData?.countryFilms) { if(box) {box.hidden=true; row.replaceChildren(); delete row.dataset.key;} return; }
+    const films = nationalData.countryFilms[nationalCountry] || [];
+    const key = nationalCountry + ':' + JSON.stringify(films.map(x => x.id));
+    box.hidden = false;
+    if (row.dataset.key === key) return;
+    row.dataset.key = key; row.replaceChildren();
+    $('nationalWatchedCount').textContent = `${films.length} vistas · país registrado en Trakt`;
+    let limit = 12;
+    const paint = () => { row.replaceChildren(...films.slice(0,limit).map(x => {
+        const card = nationalCard(x); card.classList.add('is-seen');
+        if (x.tmdb && tmdbConfigured) api('/api/tmdb-detail?type=movie&id='+x.tmdb).then(d => { if(card.isConnected) { const enriched=nationalCard({...x,...d,id:x.id}); enriched.classList.add('is-seen'); card.replaceWith(enriched); } }).catch(()=>{});
+        return card;
+    })); $('nationalWatchedMore').hidden = limit >= films.length; };
+    $('nationalWatchedMore').onclick = () => { limit += 12; paint(); }; paint();
 }
-else
-    art.textContent = 'Sin póster'; const c = elem('div', 'title-search-copy'); c.append(elem('strong', '', x.title), elem('span', 'small muted', String(x.year || ''))); if (connected && historyReady && L.hasSeen(x, watched))
-    c.append(elem('span', 'tiny', '✓ Vista')); b.append(art, c); b.onclick = () => openTitleDetail(x, b); return b; }
+function nationalCard(x) { const verified = connected && historyReady || demo; return MatineUI.mediaCard(x,{state:verified?(L.hasSeen(x,watched)?(x.type==='show'?'✓ Empezada / vista':'✓ Vista'):'Pendiente'):'',open:openTitleDetail}); }
 async function loadNationalPreview() { if (!tmdbConfigured || demo || $('nationalCinema').hidden || natPreviewCountry === nationalCountry)
     return; const country = nationalCountry, run = ++natPreviewRun; natPreviewCountry = country; try {
-    const d = await api('/api/national?' + new URLSearchParams({ country, page: '1' }));
+    const d = await api('/api/national?' + new URLSearchParams({ country, mode:$('nationalMode').value, page: '1' }));
     if (run !== natPreviewRun || country !== nationalCountry)
         return;
     if (Number.isSafeInteger(d.total) && d.total >= 0) nationalTotals.set(country, d.total);
@@ -2269,6 +2267,7 @@ async function loadNationalPreview() { if (!tmdbConfigured || demo || $('nationa
     $('nationalCinema').style.setProperty('--national-art', artwork ? `url("${artwork}")` : 'none');
     $('nationalPreviewRow').replaceChildren(...rows.map(nationalCard));
     $('nationalPreview').hidden = !rows.length;
+    if (d.partial && !nationalBusy) $('nationalStatus').textContent = 'Algunas producciones no pudieron verificarse. Solo mostramos las confirmadas.';
 }
 catch {
     if (run === natPreviewRun) {
@@ -2287,7 +2286,7 @@ async function loadNationalLibrary(more = false) { if (natLibraryBusy && more)
     natLibraryPage = 0;
     $('nationalPosters').replaceChildren();
 } $('nationalMore').disabled = true; $('nationalBrowseStatus').textContent = 'Buscando películas…'; try {
-    const d = demo && !tmdbConfigured ? { items: country === 'AR' ? arFilms.filter(x => !decade || decade === 'early' && x[1] < 1930 || Number(decade) <= x[1] && x[1] < Number(decade) + 10).map(([title, year]) => ({ id: 'demo-national-' + year + title, type: 'movie', title, year })) : [], page: 1, more: false, total: 0 } : await api('/api/national?' + new URLSearchParams({ country, decade, page: String(natLibraryPage + 1) }));
+    const d = demo && !tmdbConfigured ? { items: country === 'AR' && $('nationalMode').value === 'national' ? arFilms.filter(x => !decade || decade === 'early' && x[1] < 1930 || Number(decade) <= x[1] && x[1] < Number(decade) + 10).map(([title, year]) => ({ id: 'demo-national-' + year + title, type: 'movie', title, year })) : [], page: 1, more: false, total: 0 } : await api('/api/national?' + new URLSearchParams({ country, mode:$('nationalMode').value, decade, page: String(natLibraryPage + 1) }));
     if (run !== natLibraryRun)
         return;
     natLibraryPage = d.page;

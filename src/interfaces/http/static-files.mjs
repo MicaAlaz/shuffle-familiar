@@ -9,6 +9,7 @@ const files = Object.assign(Object.create(null), {
   "/icon.svg": "assets/icons/icon.svg",
   "/icon-192.png": "assets/icons/icon-192.png",
   "/icon-512.png": "assets/icons/icon-512.png",
+  "/components.js": "js/ui/components.js",
   "/app.js": "js/app.js",
   "/logic.js": "js/domain/logic.js",
   "/groups.js": "js/data/groups.js",

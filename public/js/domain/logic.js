@@ -30,6 +30,11 @@
         const available = previous ? items.filter(x => identity(x) !== identity(previous)) : items;
         return pick(available, random);
     }
+    function sequentialNext(items, current, eligible) {
+        const allowed = new Set(eligible.map(identity));
+        const start = current ? items.findIndex(x => identity(x) === identity(current)) + 1 : 0;
+        return items.slice(start).find(x => allowed.has(identity(x))) || null;
+    }
     function sagaProgress(items, watched, verified) { const rows = unique([{ name: 'saga', items }]); const seen = verified ? rows.filter(x => hasSeen(x, watched)).length : null; return { total: rows.length, seen, pending: verified ? rows.length - seen : null, state: !verified ? 'unknown' : seen === 0 ? 'new' : seen === rows.length ? 'complete' : 'continue', next: verified ? nextUnseen(rows, watched) : null }; }
     function sagaCandidates(groups, mode, watched, verified) { if (!verified && mode !== 'any')
         return []; return groups.map(g => ({ ...g, progress: sagaProgress(g.items, watched, verified) })).filter(g => g.progress.total >= 2 && g.progress.state !== 'complete' && (mode === 'any' || g.progress.state === mode)); }
@@ -47,5 +52,5 @@
         if (!valid(seen) || !valid(total)) return { remaining: null, fraction: null };
         return { remaining: Math.max(0, total - seen), fraction: total === 0 ? null : Math.min(1, seen / total) };
     }
-    global.ShuffleLogic = { nationalCatalogueProgress, nationalMilestone, warningEligible, mergeSagaPool, pushPrevious, nationalPreferences, verifiedMetadata, sagaProgress, sagaCandidates, collectionCandidates, collectionPick, key, unique, candidates, resumeCandidates, nextUnseen, pick, hasSeen, identity };
+    global.ShuffleLogic = { sequentialNext, nationalCatalogueProgress, nationalMilestone, warningEligible, mergeSagaPool, pushPrevious, nationalPreferences, verifiedMetadata, sagaProgress, sagaCandidates, collectionCandidates, collectionPick, key, unique, candidates, resumeCandidates, nextUnseen, pick, hasSeen, identity };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
