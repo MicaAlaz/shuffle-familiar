@@ -36,6 +36,24 @@
             el.textContent = String(text);
         return el;
     }
+    function flagIcon(country) {
+        const code = /^[A-Z]{2}$/.test(country) ? country : '';
+        const frame = node('span', 'flag-icon');
+        frame.setAttribute('aria-hidden', 'true');
+        const fallback = node('span', 'flag-fallback', code || '—');
+        frame.append(fallback);
+        if (!code) return frame;
+        const image = node('img', 'flag-image');
+        image.alt = '';
+        image.decoding = 'async';
+        image.onload = () => { fallback.hidden = true; };
+        image.onerror = () => { image.remove(); fallback.hidden = false; };
+        // Argentina is rendered locally, so its flag is available offline too.
+        const argentineFlag = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 60"><path fill="#75aadb" d="M0 0h90v60H0z"/><path fill="#fff" d="M0 20h90v20H0z"/><g fill="#f6b934" stroke="#ab7625" stroke-width=".3">' + Array.from({length: 32}, (_, i) => `<path d="M44 25 45 20.8 46 25Z" transform="rotate(${i * 11.25} 45 30)"/>`).join('') + '<circle cx="45" cy="30" r="5"/></g><g fill="#96621d"><circle cx="43.4" cy="29" r=".55"/><circle cx="46.6" cy="29" r=".55"/><path d="M43 32q2 1 4 0" fill="none" stroke="#96621d" stroke-width=".5"/></g></svg>';
+        image.src = code === 'AR' ? 'data:image/svg+xml,' + encodeURIComponent(argentineFlag) : 'https://flagcdn.com/' + code.toLowerCase() + '.svg';
+        frame.append(image);
+        return frame;
+    }
     function applyCountry(section, country) {
         if (section.dataset.colorCountry === country)
             return;
@@ -179,5 +197,5 @@
         for (const x of artwork)
             observer.observe(x.mark);
     }
-    global.RandomPresentation = { applyCountry, metric, insights, months, agenda };
+    global.RandomPresentation = { flagIcon, applyCountry, metric, insights, months, agenda };
 })(globalThis);

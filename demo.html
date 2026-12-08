@@ -4,7 +4,8 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <meta content="dark" name="color-scheme"/>
-<meta content="#19121c" name="theme-color"/><link href="/manifest.webmanifest" rel="manifest"/><link href="/icon-192.png" rel="apple-touch-icon"/><title>Random Media — ¿Qué vemos hoy?</title>
+<meta content="#19121c" name="theme-color"/><link href="/manifest.webmanifest" rel="manifest"/><link href="/icon-192.png" rel="apple-touch-icon"/><title>Shuffle — ¿Qué vemos hoy?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;display=swap"/>
 <style>:root {
   --bg: var(--tone-10111a,#10111a);
   --panel: var(--tone-191b28,#191b28);
@@ -7969,6 +7970,82 @@ main#home {
     grid-template-columns: 1fr;
   }
 }
+
+/* 1.4: typography, country marks and theatrical discovery. */
+:root {
+  --shuffle-font: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
+  font-family: var(--shuffle-font);
+}
+body, button, input, select, textarea, summary, h1, h2, h3, h4,
+.main-title em, .brand, .brand-name, .result h3, .discover-copy .main-title {
+  font-family: var(--shuffle-font);
+}
+body { font-weight: 400; }
+h1, h2, h3, h4, .brand-name, .result h3 { font-weight: 700; }
+button, .primary, .secondary, .textbutton { font-weight: 600; }
+.national-feature .national-identity #nationalFlag,
+.country-spotlight[data-country=AR] #nationalFlag {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: auto; height: auto; min-width: 0; font-size: inherit;
+  background: none; box-shadow: none; overflow: visible; border-radius: 0;
+}
+.country-spotlight[data-country=AR] #nationalFlag::after { content: none; }
+.flag-icon {
+  position: relative; display: inline-grid; place-items: center; flex: 0 0 auto;
+  width: 48px; height: 32px; border-radius: 5px; overflow: hidden;
+  background: #203140; border: 1px solid #ffffff30;
+}
+.flag-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.flag-fallback { font-size: 12px; font-weight: 600; letter-spacing: .04em; color: #fff; }
+.flag-fallback[hidden] { display: none; }
+.passport-stamp .flag-icon { width: 38px; height: 26px; }
+.availability-label { display: inline-flex; align-items: baseline; gap: 4px; font-size: 13px; font-weight: 600; }
+.region-code { font-size: 9px; line-height: 1; font-weight: 600; letter-spacing: .055em; color: inherit; opacity: .78; vertical-align: super; align-self: flex-start; }
+.cinema-feature { padding: clamp(18px, 3vw, 32px); margin: 24px 0; background: radial-gradient(ellipse at 100% 0%, #a76e3830, transparent 55%), linear-gradient(125deg, #28202b, #1b1922 75%); color: #f8eee7; border: 1px solid #8b6d554d; border-radius: 18px; }
+.cinema-heading, .cinema-heading-copy, .cinema-footer, .cinema-links { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.cinema-heading { justify-content: space-between; margin-bottom: 20px; }
+.cinema-heading h2 { margin: 4px 0 0; font-size: clamp(23px, 3vw, 34px); line-height: 1.15; }
+.cinema-heading .eyebrow { color: #e6ba86; }
+.cinema-mark { display: grid; place-items: center; width: 50px; height: 50px; color: #edc99b; border: 1px solid #e6ba8640; border-radius: 12px; flex: 0 0 auto; background: #e6ba8612; }
+.cinema-mark svg { width: 28px; height: 28px; }
+.cinema-region { display: inline-flex; align-items: baseline; gap: 5px; color: #e1c8b6; font-size: 13px; }
+.cinema-toolbar { display: flex; gap: 6px; margin: 0 0 16px; flex-wrap: wrap; }
+.cinema-feature .secondary { background: #ffffff08; color: #f8eee7; border-color: #aa8e7460; min-height: 44px; }
+.cinema-toolbar button[aria-pressed=true] { background: #edc99b; color: #211a20; border-color: #edc99b; }
+.cinema-gallery { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(132px, 17%); gap: 12px; overflow-x: auto; scroll-snap-type: x proximity; padding: 2px 2px 12px; overscroll-behavior-x: contain; }
+.cinema-gallery:empty { display: none; }
+.cinema-gallery .national-film { scroll-snap-align: start; min-width: 0; width: 100%; background: #211c25; color: #f8eee7; border-color: #aa8e7440; }
+.cinema-gallery .title-search-art { width: 100%; aspect-ratio: 2 / 3; height: auto; }
+.cinema-gallery .title-search-art img { width: 100%; height: 100%; object-fit: cover; }
+.cinema-gallery .title-search-copy { min-width: 0; min-height: 68px; padding: 10px; }
+.cinema-gallery .title-search-copy strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+.cinema-feature .muted { color: #cbbcb1; }
+.cinema-status:empty { display: none; }
+.cinema-footer { justify-content: space-between; flex-wrap: wrap; margin-top: 8px; }
+.cinema-links { flex-wrap: wrap; gap: 10px 16px; }
+.cinema-links a { color: #edc99b; display: inline-flex; align-items: center; min-height: 44px; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.cinema-note { margin: 4px 0 0; }
+@media (max-width: 760px) {
+  .cinema-gallery { grid-auto-columns: minmax(115px, 40%); gap: 10px; }
+  .cinema-heading { gap: 8px; align-items: flex-start; }
+  .cinema-heading-copy { gap: 9px; }
+  .cinema-mark { width: 40px; height: 40px; }
+  .cinema-mark svg { width: 23px; height: 23px; }
+  .cinema-region { font-size: 11px; }
+  .cinema-toolbar button { flex: 1; }
+  .cinema-links { gap: 2px 12px; }
+  .cinema-links .small { flex: 0 0 100%; }
+}
+
+#cinemaFeature .cinema-toolbar button[aria-pressed="true"] {
+  background: #edc99b !important;
+  color: #211a20 !important;
+  border-color: #edc99b !important;
+}
+#cinemaFeature .cinema-toolbar button[aria-pressed="false"] {
+  background: #ffffff08;
+  color: #f8eee7;
+}
 </style>
 
 
@@ -7976,7 +8053,7 @@ main#home {
 </head>
   <body>
     <header>
-      <a aria-label="Random Media, inicio" class="brand" href="./"><span aria-hidden="true" class="brandmark dice-mark"><svg aria-hidden="true" fill="none" height="34" viewbox="0 0 36 36" width="34"><path d="M3 10Q3 7 6 7H30Q33 7 33 10V13A5 5 0 0 0 33 23V26Q33 29 30 29H6Q3 29 3 26V23A5 5 0 0 0 3 13Z" stroke="currentColor" stroke-width="2"></path><path d="M10 13H13L23 23H27M10 23H13L23 13H27M24 10L27 13L24 16M24 20L27 23L24 26" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg></span><span class="brand-name">random<span class="dot"> media.</span></span></a>
+      <a aria-label="Shuffle, inicio" class="brand" href="./"><span aria-hidden="true" class="brandmark dice-mark"><svg aria-hidden="true" fill="none" height="34" viewbox="0 0 36 36" width="34"><path d="M3 10Q3 7 6 7H30Q33 7 33 10V13A5 5 0 0 0 33 23V26Q33 29 30 29H6Q3 29 3 26V23A5 5 0 0 0 3 13Z" stroke="currentColor" stroke-width="2"></path><path d="M10 13H13L23 23H27M10 23H13L23 13H27M24 10L27 13L24 16M24 20L27 23L24 26" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg></span><span class="brand-name">shuffle<span class="dot">.</span></span></a>
       <nav aria-label="Navegación" class="topnav"><a data-view-link="roulette" href="#roulette">Sortear</a><a data-view-link="titleSearch" href="#titleSearch">Buscar</a><a data-view-link="collections" href="#collections">Explorar</a><a data-view-link="mySpace" href="#mySpace">Mi espacio</a><a data-view-link="together" href="#together">Club</a></nav>
       <div class="headright">
         <div class="account"><span class="status" id="mode"><i></i> Modo demo</span><a hidden="" id="profileLink" rel="noopener noreferrer" target="_blank"></a></div>
@@ -8139,7 +8216,7 @@ main#home {
       <section aria-labelledby="nationalTitle" class="panel country-spotlight national-feature" data-country="AR" data-view="roulette" id="nationalCinema">
         <div class="national-hero">
           <div class="national-intro">
-            <div class="national-identity" id="nationalIdentity"><span aria-hidden="true" id="nationalFlag">🇦🇷</span><span aria-label="Tres estrellas" id="nationalStars">★ ★ ★</span></div>
+            <div class="national-identity" id="nationalIdentity"><span aria-hidden="true" id="nationalFlag"></span><span aria-label="Tres estrellas" id="nationalStars">★ ★ ★</span></div>
             <span class="eyebrow">CINE SIN FRONTERAS</span><h2 id="nationalTitle">Orgullo argentino</h2><p class="national-tagline">Nuestras historias. Nuestro cine.</p>
             <div class="national-controls">
               <div><label for="nationalCountry">País</label><select id="nationalCountry"></select></div>
@@ -8193,6 +8270,17 @@ main#home {
         <div aria-busy="false" class="season-gallery" id="seasonGallery"></div>
         <div class="season-footer"><label class="season-check"><input id="seasonUnseen" type="checkbox"/> No repetir vistas</label><button class="secondary" hidden="" id="seasonMore">Ver más películas <span aria-hidden="true">→</span></button></div>
         <p class="small muted" id="seasonStatus" role="status"></p>
+      </section>
+      <section aria-labelledby="cinemaTitle" class="panel cinema-feature" data-view="roulette" id="cinemaFeature">
+        <div class="cinema-heading">
+          <div class="cinema-heading-copy"><span class="cinema-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="12" width="24" height="16" rx="3"/><path d="M4 12 2.5 6.5 25 1.5l1.5 6L4 12M8 5.3l5 4.5M17 3.2l5 4.5M4 17h24M13 21l6 3-6 3z"/></svg></span><div><span class="eyebrow">LA PANTALLA GRANDE</span><h2 id="cinemaTitle">Nos vamos al cine</h2></div></div>
+          <span class="cinema-region" aria-label="Argentina">Argentina <sup class="region-code">AR</sup></span>
+        </div>
+        <div class="cinema-toolbar" role="group" aria-label="Estrenos en cine"><button type="button" class="secondary" id="cinemaNow" aria-pressed="true">En cines</button><button type="button" class="secondary" id="cinemaSoon" aria-pressed="false">Próximamente</button></div>
+        <div class="cinema-gallery" id="cinemaGallery" aria-busy="false"></div>
+        <p class="small muted cinema-status" id="cinemaStatus" role="status"></p>
+        <div class="cinema-footer"><button class="secondary" id="cinemaMore" type="button" hidden>Ver más películas <span aria-hidden="true">→</span></button><div class="cinema-links"><span class="small muted">Horarios y entradas</span><a href="https://tickets.cinemark.com.ar/" target="_blank" rel="noopener noreferrer">Cinemark Hoyts ↗</a><a href="https://cinepolis.com/ar/horarios" target="_blank" rel="noopener noreferrer">Cinépolis ↗</a></div></div>
+        <p class="tiny muted cinema-note">Estrenos regionales de TMDB; confirmá funciones y disponibilidad en cada cine.</p>
       </section>
       <section aria-label="Tu actividad cinematográfica" class="home-dashboard" data-view="roulette" id="homeDashboard">
         <details class="profile-section dashboard-card" id="dashboard-loadInsights">
@@ -8368,7 +8456,7 @@ main#home {
           <div class="space-actions"><button class="secondary" id="exportPrefs" type="button">Exportar preferencias</button><button class="secondary" id="importPrefs" type="button">Importar preferencias</button><input accept="application/json,.json" hidden="" id="prefFile" type="file"/></div>
           <p class="small muted" id="backupStatus" role="status"></p>
         </div>
-        <div class="space-actions"><button class="secondary" hidden="" id="installApp">Instalar Random Media</button><button class="textbutton" id="installHelp">Cómo instalar en mi celular</button></div>
+        <div class="space-actions"><button class="secondary" hidden="" id="installApp">Instalar Shuffle</button><button class="textbutton" id="installHelp">Cómo instalar en mi celular</button></div>
         <p class="small muted" hidden="" id="installInstructions">Android: menú del navegador → Instalar aplicación o Agregar a pantalla principal. iPhone: Safari → Compartir → Agregar a pantalla de inicio. La aplicación necesita internet.</p>
         <details class="profile-section">
           <summary>Contenido que prefiero evitar</summary><p class="small muted">Solo descarta coincidencias de etiquetas TMDB en el sorteo principal. No confirma que un título sea seguro.</p>
@@ -8428,7 +8516,7 @@ main#home {
 </div>
     </dialog>
     <footer>
-<span>RANDOM MEDIA / Menos buscar. Más mirar.</span><span>Computadora compartida: cerrá sesión en Shuffle y Trakt, o usá perfiles separados del navegador.</span>
+<span>SHUFFLE / Menos buscar. Más mirar.</span><span>Computadora compartida: cerrá sesión en Shuffle y Trakt, o usá perfiles separados del navegador.</span>
 <span>Esta app usa Trakt y no está avalada ni certificada por Trakt.</span>
 <span>Datos adicionales de TMDB; no avalado ni certificado por TMDB. Disponibilidad: <a href="https://www.justwatch.com/ar" rel="noopener noreferrer" target="_blank">JustWatch</a>.</span>
 </footer>
@@ -8536,6 +8624,24 @@ main#home {
         if (text !== undefined)
             el.textContent = String(text);
         return el;
+    }
+    function flagIcon(country) {
+        const code = /^[A-Z]{2}$/.test(country) ? country : '';
+        const frame = node('span', 'flag-icon');
+        frame.setAttribute('aria-hidden', 'true');
+        const fallback = node('span', 'flag-fallback', code || '—');
+        frame.append(fallback);
+        if (!code) return frame;
+        const image = node('img', 'flag-image');
+        image.alt = '';
+        image.decoding = 'async';
+        image.onload = () => { fallback.hidden = true; };
+        image.onerror = () => { image.remove(); fallback.hidden = false; };
+        // Argentina is rendered locally, so its flag is available offline too.
+        const argentineFlag = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 90 60"><path fill="#75aadb" d="M0 0h90v60H0z"/><path fill="#fff" d="M0 20h90v20H0z"/><g fill="#f6b934" stroke="#ab7625" stroke-width=".3">' + Array.from({length: 32}, (_, i) => `<path d="M44 25 45 20.8 46 25Z" transform="rotate(${i * 11.25} 45 30)"/>`).join('') + '<circle cx="45" cy="30" r="5"/></g><g fill="#96621d"><circle cx="43.4" cy="29" r=".55"/><circle cx="46.6" cy="29" r=".55"/><path d="M43 32q2 1 4 0" fill="none" stroke="#96621d" stroke-width=".5"/></g></svg>';
+        image.src = code === 'AR' ? 'data:image/svg+xml,' + encodeURIComponent(argentineFlag) : 'https://flagcdn.com/' + code.toLowerCase() + '.svg';
+        frame.append(image);
+        return frame;
     }
     function applyCountry(section, country) {
         if (section.dataset.colorCountry === country)
@@ -8680,7 +8786,7 @@ main#home {
         for (const x of artwork)
             observer.observe(x.mark);
     }
-    global.RandomPresentation = { applyCountry, metric, insights, months, agenda };
+    global.RandomPresentation = { flagIcon, applyCountry, metric, insights, months, agenda };
 })(globalThis);
 </script>
 <script>/* Independent seasonal discovery. Public catalogue only; account history is read on draw. */
@@ -8776,6 +8882,105 @@ main#home {
         load();
     } }
     global.RandomSeasonal = { init, refresh, resetAccount, defaultSeason };
+})(globalThis);
+</script>
+<script>/* Regional theatrical listings. No private data, no new credentials. */
+(function (global) {
+    'use strict';
+    const $ = id => document.getElementById(id);
+    let deps, mode = 'now', page = 0, more = false, busy = false;
+    let visible = false, generation = 0, attempted = false;
+    let rows = [], usingDemo = false;
+
+    function renderControls() {
+        $('cinemaNow').setAttribute('aria-pressed', String(mode === 'now'));
+        $('cinemaSoon').setAttribute('aria-pressed', String(mode === 'upcoming'));
+        $('cinemaGallery').setAttribute('aria-busy', String(busy));
+        $('cinemaMore').hidden = !more;
+        $('cinemaMore').disabled = busy;
+    }
+    function reset() {
+        generation++;
+        page = 0;
+        rows = [];
+        more = busy = attempted = usingDemo = false;
+        $('cinemaGallery').replaceChildren();
+        $('cinemaStatus').textContent = '';
+        renderControls();
+    }
+    function demoRows() {
+        const titles = mode === 'now' ? [['El gran hotel Budapest', 2014], ['Interestelar', 2014], ['Nueve reinas', 2000]] : [['Una nueva historia', 2027], ['Próximo estreno (ejemplo)', 2027]];
+        return titles.map(([title, year], i) => ({ id: `cinema-demo-${mode}-${i}`, title, year, type: 'movie' }));
+    }
+    async function load(next = false) {
+        if (!visible || busy || (next && !more)) return;
+        if (!deps.configured() && !deps.isDemo()) {
+            $('cinemaStatus').textContent = 'Cartelera no disponible.';
+            return;
+        }
+        const token = generation;
+        const nextPage = next ? page + 1 : 1;
+        attempted = busy = true;
+        renderControls();
+        $('cinemaStatus').textContent = 'Cargando películas…';
+        try {
+            const mock = !deps.configured();
+            const result = mock ? { items: demoRows(), page: 1, more: false } : await deps.api('/api/cinema?' + new URLSearchParams({ mode, page: String(nextPage) }));
+            if (token !== generation) return;
+            const known = new Set(rows.map(deps.identity));
+            for (const item of result.items) {
+                const key = deps.identity(item);
+                if (known.has(key)) continue;
+                known.add(key);
+                rows.push(item);
+                $('cinemaGallery').append(deps.card(item));
+            }
+            page = result.page;
+            more = Boolean(result.more);
+            usingDemo = mock;
+            $('cinemaStatus').textContent = mock ? 'Ejemplos de interfaz, no cartelera real.' : rows.length ? '' : 'No hay estrenos informados en esta selección.';
+        } catch (error) {
+            if (token !== generation) return;
+            const status = $('cinemaStatus');
+            status.textContent = 'No se pudo cargar la cartelera. ';
+            const retry = document.createElement('button');
+            retry.type = 'button';
+            retry.className = 'textbutton';
+            retry.textContent = 'Reintentar';
+            retry.onclick = () => load(next);
+            status.append(retry);
+        } finally {
+            if (token === generation) { busy = false; renderControls(); }
+        }
+    }
+    function refresh() {
+        if (!deps || !visible) return;
+        if (deps.configured() && usingDemo) reset();
+        if (!attempted && !busy) load();
+    }
+    function init(config) {
+        deps = config;
+        for (const [id, value] of [['cinemaNow', 'now'], ['cinemaSoon', 'upcoming']]) {
+            $(id).onclick = () => {
+                if (mode === value) return;
+                mode = value;
+                reset();
+                load();
+            };
+        }
+        $('cinemaMore').onclick = () => load(true);
+        renderControls();
+        if ('IntersectionObserver' in window) {
+            const observer = new IntersectionObserver(entries => {
+                if (!entries.some(entry => entry.isIntersecting)) return;
+                visible = true;
+                observer.disconnect();
+                refresh();
+            }, { rootMargin: '160px' });
+            observer.observe($('cinemaFeature'));
+        } else { visible = true; refresh(); }
+    }
+    global.ShuffleCinema = { init, refresh };
 })(globalThis);
 </script>
 <script>'use strict';
@@ -8940,6 +9145,7 @@ function sourceRender() { const list = $('sources'); list.replaceChildren(); for
 } }
 function render() {
     RandomSeasonal.refresh();
+    ShuffleCinema.refresh();
     renderNational();
     updateModeUI();
     for (const update of searchPickerUpdates)
@@ -9022,7 +9228,7 @@ function resultRender() { const r = $('result'), a = $('art'); r.replaceChildren
     copy.append(elem('div', 'meta', 'LUZ, CÁMARA…'), elem('h3', '', 'Que empiece la función.'), elem('p', '', 'Una historia inesperada te está esperando.'));
     const ticket = elem('div', 'cinema-ticket');
     ticket.setAttribute('aria-hidden', 'true');
-    ticket.append(elem('span', 'ticket-top', 'RANDOM MEDIA / ADMIT ONE'), elem('strong', 'ticket-word', 'PLAY'), elem('span', 'ticket-bottom', 'NO SPOILERS · JUST PRESS PLAY'));
+    ticket.append(elem('span', 'ticket-top', 'SHUFFLE / ADMIT ONE'), elem('strong', 'ticket-word', 'PLAY'), elem('span', 'ticket-bottom', 'NO SPOILERS · JUST PRESS PLAY'));
     r.append(copy, ticket);
     return;
 } const x = current; if (x.fanart) {
@@ -10243,7 +10449,11 @@ function appendContentWarnings(copy, x, { blind = false } = {}) {
 }
 function appendResultActions(copy, x) { appendContentWarnings(copy, x); const actions = elem('div', 'result-actions'); const soundtrack = elem('a', 'secondary soundtrack-link', '♫ Soundtrack · Spotify ↗'); soundtrack.href = 'https://open.spotify.com/search/' + encodeURIComponent([x.originalTitle || x.title, x.year, 'soundtrack'].filter(Boolean).join(' ')); soundtrack.target = '_blank'; soundtrack.rel = 'noopener noreferrer'; soundtrack.title = 'Buscar álbumes y playlists; no necesariamente oficiales'; actions.append(soundtrack); let availability = null; if (x.availabilityKnown) {
     const p = elem('div', 'availability-line');
-    p.append(elem('span', 'tiny', 'Dónde ver (AR): '));
+    const where = elem('span', 'availability-label', 'Dónde ver');
+    const region = elem('sup', 'region-code', 'AR');
+    region.setAttribute('aria-label', 'Argentina');
+    where.append(region);
+    p.append(where);
     if (!x.services?.length)
         p.append(elem('span', 'tiny muted', 'Sin disponibilidad informada'));
     else
@@ -10465,7 +10675,7 @@ function setNationalPrefs(p) { const n = L.nationalPreferences(p, countryCodes),
 function renderNational() { if (nationalAuthState !== connected) {
     nationalAuthState = connected;
     $('nationalUnseen').checked = connected;
-} const count = nationalData ? Number(nationalData.countries?.[nationalCountry] || 0) : null; const ar = nationalCountry === 'AR'; $('nationalTitle').textContent = ar ? 'Orgullo argentino' : 'Cine de ' + countryName(nationalCountry); RandomPresentation.applyCountry($('nationalCinema'), nationalCountry); $('nationalCinema').querySelector('.national-tagline').textContent = ar ? 'Nuestras historias. Nuestro cine.' : 'Descubrí su cine.'; $('nationalFlag').textContent = Array.from(nationalCountry, c => String.fromCodePoint(127397 + c.charCodeAt(0))).join(''); $('nationalStars').hidden = !ar; $('nationalHistoryTab').hidden = !ar; $('nationalDirectorsTab').hidden = !ar; const milestone = L.nationalMilestone(count, nationalGoal); $('nationalCount').textContent = count === null ? 'Tu recorrido empieza acá' : `${count.toLocaleString('es-AR')} ${count === 1 ? 'película vista' : 'películas vistas'}`; const bar = $('nationalProgress'); bar.hidden = count === null; bar.max = milestone.step; bar.value = milestone.progress; $('nationalMilestone').textContent = count === null ? 'Conectá Trakt para seguir tu progreso.' : `Próximo hito: ${milestone.next.toLocaleString('es-AR')} · ${milestone.next - count} por descubrir${milestone.completed ? ' · ' + milestone.completed + ' hitos alcanzados' : ''}`; $('nationalHint').textContent = 'Películas distintas con país informado por Trakt; no hay un máximo de películas.'; $('nationalRefresh').disabled = nationalBusy || !connected; $('nationalDraw').disabled = nationalBusy || !demo && !tmdbConfigured; if (connected && prefKey && !syncing && !nationalBusy && !nationalData && nationalAutoAccount !== prefKey && !$('nationalCinema').hidden && $('nationalCinema').getBoundingClientRect().top < innerHeight + 200) {
+} const count = nationalData ? Number(nationalData.countries?.[nationalCountry] || 0) : null; const ar = nationalCountry === 'AR'; $('nationalTitle').textContent = ar ? 'Orgullo argentino' : 'Cine de ' + countryName(nationalCountry); RandomPresentation.applyCountry($('nationalCinema'), nationalCountry); $('nationalCinema').querySelector('.national-tagline').textContent = ar ? 'Nuestras historias. Nuestro cine.' : 'Descubrí su cine.'; if ($('nationalFlag').dataset.flag !== nationalCountry) { $('nationalFlag').replaceChildren(RandomPresentation.flagIcon(nationalCountry)); $('nationalFlag').dataset.flag = nationalCountry; } $('nationalStars').hidden = !ar; $('nationalHistoryTab').hidden = !ar; $('nationalDirectorsTab').hidden = !ar; const milestone = L.nationalMilestone(count, nationalGoal); $('nationalCount').textContent = count === null ? 'Tu recorrido empieza acá' : `${count.toLocaleString('es-AR')} ${count === 1 ? 'película vista' : 'películas vistas'}`; const bar = $('nationalProgress'); bar.hidden = count === null; bar.max = milestone.step; bar.value = milestone.progress; $('nationalMilestone').textContent = count === null ? 'Conectá Trakt para seguir tu progreso.' : `Próximo hito: ${milestone.next.toLocaleString('es-AR')} · ${milestone.next - count} por descubrir${milestone.completed ? ' · ' + milestone.completed + ' hitos alcanzados' : ''}`; $('nationalHint').textContent = 'Películas distintas con país informado por Trakt; no hay un máximo de películas.'; $('nationalRefresh').disabled = nationalBusy || !connected; $('nationalDraw').disabled = nationalBusy || !demo && !tmdbConfigured; if (connected && prefKey && !syncing && !nationalBusy && !nationalData && nationalAutoAccount !== prefKey && !$('nationalCinema').hidden && $('nationalCinema').getBoundingClientRect().top < innerHeight + 200) {
     nationalAutoAccount = prefKey;
     queueMicrotask(() => $('nationalRefresh').click());
 } }
@@ -10754,8 +10964,8 @@ titleDialog.addEventListener('click', e => { if (e.target === titleDialog) {
 function renderPassport(d) { const entries = Object.entries(d.countries || {}).filter(([code, n]) => /^[A-Z]{2}$/.test(code) && n > 0).sort((a, b) => b[1] - a[1]); $('passport').hidden = false; $('passportSummary').textContent = entries.length ? `${entries.length} países descubiertos · películas con país informado por Trakt` : 'Todavía no hay países informados en tu historial.'; const box = $('passportStamps'); box.replaceChildren(); for (const [code, n] of entries) {
     const b = elem('button', 'passport-stamp');
     b.type = 'button';
-    const flag = Array.from(code, c => String.fromCodePoint(127397 + c.charCodeAt(0))).join('');
-    b.append(elem('span', 'passport-flag', flag), elem('strong', '', countryName(code)), elem('span', 'small muted', `${n} ${n === 1 ? 'película' : 'películas'}`));
+    const flag = RandomPresentation.flagIcon(code);
+    b.append(flag, elem('strong', '', countryName(code)), elem('span', 'small muted', `${n} ${n === 1 ? 'película' : 'películas'}`));
     b.onclick = () => { goView('roulette'); $('nationalCountry').value = code; $('nationalCountry').dispatchEvent(new Event('change')); $('nationalCinema').scrollIntoView({ block: 'start' }); };
     box.append(b);
 } }
@@ -11124,6 +11334,7 @@ for (const id of ['loadInsights', 'loadAgenda', 'loadAnnual']) {
 for (const button of document.querySelectorAll('[data-dashboard]'))
     button.addEventListener('click', () => { goView('roulette'); const panel = $('dashboard-' + button.dataset.dashboard); panel.open = true; panel.scrollIntoView({ block: 'start' }); });
 RandomSeasonal.init({ api, card: nationalCard, open: openTitleDetail, isDemo: () => demo, configured: () => tmdbConfigured, account: () => ({ connected, historyReady, watched, epoch: syncGeneration }), seen: L.hasSeen, blocked: isBlocked, identity: L.identity });
+ShuffleCinema.init({ api, card: nationalCard, configured: () => tmdbConfigured, isDemo: () => demo, identity: L.identity });
 (async () => { applyTheme(readStore('random-media-guest-theme', 'tinto')); initDemo(); renderBlocked(); sourceRender(); resultRender(); render(); if (location.protocol === 'file:') {
     await chooseMode('popular');
     $('browseStatus').textContent = 'Demo: selecciones de ejemplo.';
@@ -11134,6 +11345,7 @@ RandomSeasonal.init({ api, card: nationalCard, open: openTitleDetail, isDemo: ()
     tmdbConfigured = s.tmdbConfigured;
     cloudConfigured = !!s.databaseConfigured;
     RandomSeasonal.refresh();
+    ShuffleCinema.refresh();
     const q = new URLSearchParams(location.search), authError = q.get('authError');
     if (q.size)
         window.history.replaceState({}, '', location.pathname);

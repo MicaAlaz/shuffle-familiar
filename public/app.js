@@ -160,6 +160,7 @@ function sourceRender() { const list = $('sources'); list.replaceChildren(); for
 } }
 function render() {
     RandomSeasonal.refresh();
+    ShuffleCinema.refresh();
     renderNational();
     updateModeUI();
     for (const update of searchPickerUpdates)
@@ -242,7 +243,7 @@ function resultRender() { const r = $('result'), a = $('art'); r.replaceChildren
     copy.append(elem('div', 'meta', 'LUZ, CÁMARA…'), elem('h3', '', 'Que empiece la función.'), elem('p', '', 'Una historia inesperada te está esperando.'));
     const ticket = elem('div', 'cinema-ticket');
     ticket.setAttribute('aria-hidden', 'true');
-    ticket.append(elem('span', 'ticket-top', 'RANDOM MEDIA / ADMIT ONE'), elem('strong', 'ticket-word', 'PLAY'), elem('span', 'ticket-bottom', 'NO SPOILERS · JUST PRESS PLAY'));
+    ticket.append(elem('span', 'ticket-top', 'SHUFFLE / ADMIT ONE'), elem('strong', 'ticket-word', 'PLAY'), elem('span', 'ticket-bottom', 'NO SPOILERS · JUST PRESS PLAY'));
     r.append(copy, ticket);
     return;
 } const x = current; if (x.fanart) {
@@ -1463,7 +1464,11 @@ function appendContentWarnings(copy, x, { blind = false } = {}) {
 }
 function appendResultActions(copy, x) { appendContentWarnings(copy, x); const actions = elem('div', 'result-actions'); const soundtrack = elem('a', 'secondary soundtrack-link', '♫ Soundtrack · Spotify ↗'); soundtrack.href = 'https://open.spotify.com/search/' + encodeURIComponent([x.originalTitle || x.title, x.year, 'soundtrack'].filter(Boolean).join(' ')); soundtrack.target = '_blank'; soundtrack.rel = 'noopener noreferrer'; soundtrack.title = 'Buscar álbumes y playlists; no necesariamente oficiales'; actions.append(soundtrack); let availability = null; if (x.availabilityKnown) {
     const p = elem('div', 'availability-line');
-    p.append(elem('span', 'tiny', 'Dónde ver (AR): '));
+    const where = elem('span', 'availability-label', 'Dónde ver');
+    const region = elem('sup', 'region-code', 'AR');
+    region.setAttribute('aria-label', 'Argentina');
+    where.append(region);
+    p.append(where);
     if (!x.services?.length)
         p.append(elem('span', 'tiny muted', 'Sin disponibilidad informada'));
     else
@@ -1685,7 +1690,7 @@ function setNationalPrefs(p) { const n = L.nationalPreferences(p, countryCodes),
 function renderNational() { if (nationalAuthState !== connected) {
     nationalAuthState = connected;
     $('nationalUnseen').checked = connected;
-} const count = nationalData ? Number(nationalData.countries?.[nationalCountry] || 0) : null; const ar = nationalCountry === 'AR'; $('nationalTitle').textContent = ar ? 'Orgullo argentino' : 'Cine de ' + countryName(nationalCountry); RandomPresentation.applyCountry($('nationalCinema'), nationalCountry); $('nationalCinema').querySelector('.national-tagline').textContent = ar ? 'Nuestras historias. Nuestro cine.' : 'Descubrí su cine.'; $('nationalFlag').textContent = Array.from(nationalCountry, c => String.fromCodePoint(127397 + c.charCodeAt(0))).join(''); $('nationalStars').hidden = !ar; $('nationalHistoryTab').hidden = !ar; $('nationalDirectorsTab').hidden = !ar; const milestone = L.nationalMilestone(count, nationalGoal); $('nationalCount').textContent = count === null ? 'Tu recorrido empieza acá' : `${count.toLocaleString('es-AR')} ${count === 1 ? 'película vista' : 'películas vistas'}`; const bar = $('nationalProgress'); bar.hidden = count === null; bar.max = milestone.step; bar.value = milestone.progress; $('nationalMilestone').textContent = count === null ? 'Conectá Trakt para seguir tu progreso.' : `Próximo hito: ${milestone.next.toLocaleString('es-AR')} · ${milestone.next - count} por descubrir${milestone.completed ? ' · ' + milestone.completed + ' hitos alcanzados' : ''}`; $('nationalHint').textContent = 'Películas distintas con país informado por Trakt; no hay un máximo de películas.'; $('nationalRefresh').disabled = nationalBusy || !connected; $('nationalDraw').disabled = nationalBusy || !demo && !tmdbConfigured; if (connected && prefKey && !syncing && !nationalBusy && !nationalData && nationalAutoAccount !== prefKey && !$('nationalCinema').hidden && $('nationalCinema').getBoundingClientRect().top < innerHeight + 200) {
+} const count = nationalData ? Number(nationalData.countries?.[nationalCountry] || 0) : null; const ar = nationalCountry === 'AR'; $('nationalTitle').textContent = ar ? 'Orgullo argentino' : 'Cine de ' + countryName(nationalCountry); RandomPresentation.applyCountry($('nationalCinema'), nationalCountry); $('nationalCinema').querySelector('.national-tagline').textContent = ar ? 'Nuestras historias. Nuestro cine.' : 'Descubrí su cine.'; if ($('nationalFlag').dataset.flag !== nationalCountry) { $('nationalFlag').replaceChildren(RandomPresentation.flagIcon(nationalCountry)); $('nationalFlag').dataset.flag = nationalCountry; } $('nationalStars').hidden = !ar; $('nationalHistoryTab').hidden = !ar; $('nationalDirectorsTab').hidden = !ar; const milestone = L.nationalMilestone(count, nationalGoal); $('nationalCount').textContent = count === null ? 'Tu recorrido empieza acá' : `${count.toLocaleString('es-AR')} ${count === 1 ? 'película vista' : 'películas vistas'}`; const bar = $('nationalProgress'); bar.hidden = count === null; bar.max = milestone.step; bar.value = milestone.progress; $('nationalMilestone').textContent = count === null ? 'Conectá Trakt para seguir tu progreso.' : `Próximo hito: ${milestone.next.toLocaleString('es-AR')} · ${milestone.next - count} por descubrir${milestone.completed ? ' · ' + milestone.completed + ' hitos alcanzados' : ''}`; $('nationalHint').textContent = 'Películas distintas con país informado por Trakt; no hay un máximo de películas.'; $('nationalRefresh').disabled = nationalBusy || !connected; $('nationalDraw').disabled = nationalBusy || !demo && !tmdbConfigured; if (connected && prefKey && !syncing && !nationalBusy && !nationalData && nationalAutoAccount !== prefKey && !$('nationalCinema').hidden && $('nationalCinema').getBoundingClientRect().top < innerHeight + 200) {
     nationalAutoAccount = prefKey;
     queueMicrotask(() => $('nationalRefresh').click());
 } }
@@ -1974,8 +1979,8 @@ titleDialog.addEventListener('click', e => { if (e.target === titleDialog) {
 function renderPassport(d) { const entries = Object.entries(d.countries || {}).filter(([code, n]) => /^[A-Z]{2}$/.test(code) && n > 0).sort((a, b) => b[1] - a[1]); $('passport').hidden = false; $('passportSummary').textContent = entries.length ? `${entries.length} países descubiertos · películas con país informado por Trakt` : 'Todavía no hay países informados en tu historial.'; const box = $('passportStamps'); box.replaceChildren(); for (const [code, n] of entries) {
     const b = elem('button', 'passport-stamp');
     b.type = 'button';
-    const flag = Array.from(code, c => String.fromCodePoint(127397 + c.charCodeAt(0))).join('');
-    b.append(elem('span', 'passport-flag', flag), elem('strong', '', countryName(code)), elem('span', 'small muted', `${n} ${n === 1 ? 'película' : 'películas'}`));
+    const flag = RandomPresentation.flagIcon(code);
+    b.append(flag, elem('strong', '', countryName(code)), elem('span', 'small muted', `${n} ${n === 1 ? 'película' : 'películas'}`));
     b.onclick = () => { goView('roulette'); $('nationalCountry').value = code; $('nationalCountry').dispatchEvent(new Event('change')); $('nationalCinema').scrollIntoView({ block: 'start' }); };
     box.append(b);
 } }
@@ -2344,6 +2349,7 @@ for (const id of ['loadInsights', 'loadAgenda', 'loadAnnual']) {
 for (const button of document.querySelectorAll('[data-dashboard]'))
     button.addEventListener('click', () => { goView('roulette'); const panel = $('dashboard-' + button.dataset.dashboard); panel.open = true; panel.scrollIntoView({ block: 'start' }); });
 RandomSeasonal.init({ api, card: nationalCard, open: openTitleDetail, isDemo: () => demo, configured: () => tmdbConfigured, account: () => ({ connected, historyReady, watched, epoch: syncGeneration }), seen: L.hasSeen, blocked: isBlocked, identity: L.identity });
+ShuffleCinema.init({ api, card: nationalCard, configured: () => tmdbConfigured, isDemo: () => demo, identity: L.identity });
 (async () => { applyTheme(readStore('random-media-guest-theme', 'tinto')); initDemo(); renderBlocked(); sourceRender(); resultRender(); render(); if (location.protocol === 'file:') {
     await chooseMode('popular');
     $('browseStatus').textContent = 'Demo: selecciones de ejemplo.';
@@ -2354,6 +2360,7 @@ RandomSeasonal.init({ api, card: nationalCard, open: openTitleDetail, isDemo: ()
     tmdbConfigured = s.tmdbConfigured;
     cloudConfigured = !!s.databaseConfigured;
     RandomSeasonal.refresh();
+    ShuffleCinema.refresh();
     const q = new URLSearchParams(location.search), authError = q.get('authError');
     if (q.size)
         window.history.replaceState({}, '', location.pathname);

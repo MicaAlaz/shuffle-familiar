@@ -7962,3 +7962,79 @@ main#home {
     grid-template-columns: 1fr;
   }
 }
+
+/* 1.4: typography, country marks and theatrical discovery. */
+:root {
+  --shuffle-font: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
+  font-family: var(--shuffle-font);
+}
+body, button, input, select, textarea, summary, h1, h2, h3, h4,
+.main-title em, .brand, .brand-name, .result h3, .discover-copy .main-title {
+  font-family: var(--shuffle-font);
+}
+body { font-weight: 400; }
+h1, h2, h3, h4, .brand-name, .result h3 { font-weight: 700; }
+button, .primary, .secondary, .textbutton { font-weight: 600; }
+.national-feature .national-identity #nationalFlag,
+.country-spotlight[data-country=AR] #nationalFlag {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: auto; height: auto; min-width: 0; font-size: inherit;
+  background: none; box-shadow: none; overflow: visible; border-radius: 0;
+}
+.country-spotlight[data-country=AR] #nationalFlag::after { content: none; }
+.flag-icon {
+  position: relative; display: inline-grid; place-items: center; flex: 0 0 auto;
+  width: 48px; height: 32px; border-radius: 5px; overflow: hidden;
+  background: #203140; border: 1px solid #ffffff30;
+}
+.flag-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.flag-fallback { font-size: 12px; font-weight: 600; letter-spacing: .04em; color: #fff; }
+.flag-fallback[hidden] { display: none; }
+.passport-stamp .flag-icon { width: 38px; height: 26px; }
+.availability-label { display: inline-flex; align-items: baseline; gap: 4px; font-size: 13px; font-weight: 600; }
+.region-code { font-size: 9px; line-height: 1; font-weight: 600; letter-spacing: .055em; color: inherit; opacity: .78; vertical-align: super; align-self: flex-start; }
+.cinema-feature { padding: clamp(18px, 3vw, 32px); margin: 24px 0; background: radial-gradient(ellipse at 100% 0%, #a76e3830, transparent 55%), linear-gradient(125deg, #28202b, #1b1922 75%); color: #f8eee7; border: 1px solid #8b6d554d; border-radius: 18px; }
+.cinema-heading, .cinema-heading-copy, .cinema-footer, .cinema-links { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.cinema-heading { justify-content: space-between; margin-bottom: 20px; }
+.cinema-heading h2 { margin: 4px 0 0; font-size: clamp(23px, 3vw, 34px); line-height: 1.15; }
+.cinema-heading .eyebrow { color: #e6ba86; }
+.cinema-mark { display: grid; place-items: center; width: 50px; height: 50px; color: #edc99b; border: 1px solid #e6ba8640; border-radius: 12px; flex: 0 0 auto; background: #e6ba8612; }
+.cinema-mark svg { width: 28px; height: 28px; }
+.cinema-region { display: inline-flex; align-items: baseline; gap: 5px; color: #e1c8b6; font-size: 13px; }
+.cinema-toolbar { display: flex; gap: 6px; margin: 0 0 16px; flex-wrap: wrap; }
+.cinema-feature .secondary { background: #ffffff08; color: #f8eee7; border-color: #aa8e7460; min-height: 44px; }
+.cinema-toolbar button[aria-pressed=true] { background: #edc99b; color: #211a20; border-color: #edc99b; }
+.cinema-gallery { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(132px, 17%); gap: 12px; overflow-x: auto; scroll-snap-type: x proximity; padding: 2px 2px 12px; overscroll-behavior-x: contain; }
+.cinema-gallery:empty { display: none; }
+.cinema-gallery .national-film { scroll-snap-align: start; min-width: 0; width: 100%; background: #211c25; color: #f8eee7; border-color: #aa8e7440; }
+.cinema-gallery .title-search-art { width: 100%; aspect-ratio: 2 / 3; height: auto; }
+.cinema-gallery .title-search-art img { width: 100%; height: 100%; object-fit: cover; }
+.cinema-gallery .title-search-copy { min-width: 0; min-height: 68px; padding: 10px; }
+.cinema-gallery .title-search-copy strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; }
+.cinema-feature .muted { color: #cbbcb1; }
+.cinema-status:empty { display: none; }
+.cinema-footer { justify-content: space-between; flex-wrap: wrap; margin-top: 8px; }
+.cinema-links { flex-wrap: wrap; gap: 10px 16px; }
+.cinema-links a { color: #edc99b; display: inline-flex; align-items: center; min-height: 44px; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.cinema-note { margin: 4px 0 0; }
+@media (max-width: 760px) {
+  .cinema-gallery { grid-auto-columns: minmax(115px, 40%); gap: 10px; }
+  .cinema-heading { gap: 8px; align-items: flex-start; }
+  .cinema-heading-copy { gap: 9px; }
+  .cinema-mark { width: 40px; height: 40px; }
+  .cinema-mark svg { width: 23px; height: 23px; }
+  .cinema-region { font-size: 11px; }
+  .cinema-toolbar button { flex: 1; }
+  .cinema-links { gap: 2px 12px; }
+  .cinema-links .small { flex: 0 0 100%; }
+}
+
+#cinemaFeature .cinema-toolbar button[aria-pressed="true"] {
+  background: #edc99b !important;
+  color: #211a20 !important;
+  border-color: #edc99b !important;
+}
+#cinemaFeature .cinema-toolbar button[aria-pressed="false"] {
+  background: #ffffff08;
+  color: #f8eee7;
+}

@@ -4,15 +4,16 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <meta content="dark" name="color-scheme"/>
-<meta content="#19121c" name="theme-color"/><link href="/manifest.webmanifest" rel="manifest"/><link href="/icon-192.png" rel="apple-touch-icon"/><title>Random Media — ¿Qué vemos hoy?</title>
+<meta content="#19121c" name="theme-color"/><link href="/manifest.webmanifest" rel="manifest"/><link href="/icon-192.png" rel="apple-touch-icon"/><title>Shuffle — ¿Qué vemos hoy?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;display=swap"/>
 <link href="style.css" rel="stylesheet"/>
 <script defer="" src="logic.js"></script>
 <script defer="" src="groups.js"></script>
-<script defer="" src="presentation.js"></script><script defer="" src="seasonal.js"></script><script defer="" src="app.js"></script>
+<script defer="" src="presentation.js"></script><script defer="" src="seasonal.js"></script><script defer="" src="cinema.js"></script><script defer="" src="app.js"></script>
 </head>
   <body>
     <header>
-      <a aria-label="Random Media, inicio" class="brand" href="./"><span aria-hidden="true" class="brandmark dice-mark"><svg aria-hidden="true" fill="none" height="34" viewbox="0 0 36 36" width="34"><path d="M3 10Q3 7 6 7H30Q33 7 33 10V13A5 5 0 0 0 33 23V26Q33 29 30 29H6Q3 29 3 26V23A5 5 0 0 0 3 13Z" stroke="currentColor" stroke-width="2"></path><path d="M10 13H13L23 23H27M10 23H13L23 13H27M24 10L27 13L24 16M24 20L27 23L24 26" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg></span><span class="brand-name">random<span class="dot"> media.</span></span></a>
+      <a aria-label="Shuffle, inicio" class="brand" href="./"><span aria-hidden="true" class="brandmark dice-mark"><svg aria-hidden="true" fill="none" height="34" viewbox="0 0 36 36" width="34"><path d="M3 10Q3 7 6 7H30Q33 7 33 10V13A5 5 0 0 0 33 23V26Q33 29 30 29H6Q3 29 3 26V23A5 5 0 0 0 3 13Z" stroke="currentColor" stroke-width="2"></path><path d="M10 13H13L23 23H27M10 23H13L23 13H27M24 10L27 13L24 16M24 20L27 23L24 26" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg></span><span class="brand-name">shuffle<span class="dot">.</span></span></a>
       <nav aria-label="Navegación" class="topnav"><a data-view-link="roulette" href="#roulette">Sortear</a><a data-view-link="titleSearch" href="#titleSearch">Buscar</a><a data-view-link="collections" href="#collections">Explorar</a><a data-view-link="mySpace" href="#mySpace">Mi espacio</a><a data-view-link="together" href="#together">Club</a></nav>
       <div class="headright">
         <div class="account"><span class="status" id="mode"><i></i> Modo demo</span><a hidden="" id="profileLink" rel="noopener noreferrer" target="_blank"></a></div>
@@ -175,7 +176,7 @@
       <section aria-labelledby="nationalTitle" class="panel country-spotlight national-feature" data-country="AR" data-view="roulette" id="nationalCinema">
         <div class="national-hero">
           <div class="national-intro">
-            <div class="national-identity" id="nationalIdentity"><span aria-hidden="true" id="nationalFlag">🇦🇷</span><span aria-label="Tres estrellas" id="nationalStars">★ ★ ★</span></div>
+            <div class="national-identity" id="nationalIdentity"><span aria-hidden="true" id="nationalFlag"></span><span aria-label="Tres estrellas" id="nationalStars">★ ★ ★</span></div>
             <span class="eyebrow">CINE SIN FRONTERAS</span><h2 id="nationalTitle">Orgullo argentino</h2><p class="national-tagline">Nuestras historias. Nuestro cine.</p>
             <div class="national-controls">
               <div><label for="nationalCountry">País</label><select id="nationalCountry"></select></div>
@@ -229,6 +230,17 @@
         <div aria-busy="false" class="season-gallery" id="seasonGallery"></div>
         <div class="season-footer"><label class="season-check"><input id="seasonUnseen" type="checkbox"/> No repetir vistas</label><button class="secondary" hidden="" id="seasonMore">Ver más películas <span aria-hidden="true">→</span></button></div>
         <p class="small muted" id="seasonStatus" role="status"></p>
+      </section>
+      <section aria-labelledby="cinemaTitle" class="panel cinema-feature" data-view="roulette" id="cinemaFeature">
+        <div class="cinema-heading">
+          <div class="cinema-heading-copy"><span class="cinema-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="12" width="24" height="16" rx="3"/><path d="M4 12 2.5 6.5 25 1.5l1.5 6L4 12M8 5.3l5 4.5M17 3.2l5 4.5M4 17h24M13 21l6 3-6 3z"/></svg></span><div><span class="eyebrow">LA PANTALLA GRANDE</span><h2 id="cinemaTitle">Nos vamos al cine</h2></div></div>
+          <span class="cinema-region" aria-label="Argentina">Argentina <sup class="region-code">AR</sup></span>
+        </div>
+        <div class="cinema-toolbar" role="group" aria-label="Estrenos en cine"><button type="button" class="secondary" id="cinemaNow" aria-pressed="true">En cines</button><button type="button" class="secondary" id="cinemaSoon" aria-pressed="false">Próximamente</button></div>
+        <div class="cinema-gallery" id="cinemaGallery" aria-busy="false"></div>
+        <p class="small muted cinema-status" id="cinemaStatus" role="status"></p>
+        <div class="cinema-footer"><button class="secondary" id="cinemaMore" type="button" hidden>Ver más películas <span aria-hidden="true">→</span></button><div class="cinema-links"><span class="small muted">Horarios y entradas</span><a href="https://tickets.cinemark.com.ar/" target="_blank" rel="noopener noreferrer">Cinemark Hoyts ↗</a><a href="https://cinepolis.com/ar/horarios" target="_blank" rel="noopener noreferrer">Cinépolis ↗</a></div></div>
+        <p class="tiny muted cinema-note">Estrenos regionales de TMDB; confirmá funciones y disponibilidad en cada cine.</p>
       </section>
       <section aria-label="Tu actividad cinematográfica" class="home-dashboard" data-view="roulette" id="homeDashboard">
         <details class="profile-section dashboard-card" id="dashboard-loadInsights">
@@ -404,7 +416,7 @@
           <div class="space-actions"><button class="secondary" id="exportPrefs" type="button">Exportar preferencias</button><button class="secondary" id="importPrefs" type="button">Importar preferencias</button><input accept="application/json,.json" hidden="" id="prefFile" type="file"/></div>
           <p class="small muted" id="backupStatus" role="status"></p>
         </div>
-        <div class="space-actions"><button class="secondary" hidden="" id="installApp">Instalar Random Media</button><button class="textbutton" id="installHelp">Cómo instalar en mi celular</button></div>
+        <div class="space-actions"><button class="secondary" hidden="" id="installApp">Instalar Shuffle</button><button class="textbutton" id="installHelp">Cómo instalar en mi celular</button></div>
         <p class="small muted" hidden="" id="installInstructions">Android: menú del navegador → Instalar aplicación o Agregar a pantalla principal. iPhone: Safari → Compartir → Agregar a pantalla de inicio. La aplicación necesita internet.</p>
         <details class="profile-section">
           <summary>Contenido que prefiero evitar</summary><p class="small muted">Solo descarta coincidencias de etiquetas TMDB en el sorteo principal. No confirma que un título sea seguro.</p>
@@ -464,7 +476,7 @@
 </div>
     </dialog>
     <footer>
-<span>RANDOM MEDIA / Menos buscar. Más mirar.</span><span>Computadora compartida: cerrá sesión en Shuffle y Trakt, o usá perfiles separados del navegador.</span>
+<span>SHUFFLE / Menos buscar. Más mirar.</span><span>Computadora compartida: cerrá sesión en Shuffle y Trakt, o usá perfiles separados del navegador.</span>
 <span>Esta app usa Trakt y no está avalada ni certificada por Trakt.</span>
 <span>Datos adicionales de TMDB; no avalado ni certificado por TMDB. Disponibilidad: <a href="https://www.justwatch.com/ar" rel="noopener noreferrer" target="_blank">JustWatch</a>.</span>
 </footer>

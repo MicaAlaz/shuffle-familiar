@@ -1,8 +1,22 @@
+# Shuffle 1.4 — Nos vamos al cine
+
+La marca visible vuelve a Shuffle; la URL, el nombre de servicio Render, las claves de almacenamiento y las tablas PostgreSQL se conservan. No se requiere migración de datos ni nuevas credenciales.
+
+- Portada: cartelera regional de TMDB (En cines / Próximamente) con paginación, carga diferida y ficha completa. Las funciones, entradas y horarios se consultan en los sitios oficiales enlazados; no se garantizan sesiones vigentes en cada cine.
+- Banderas SVG: Argentina local; otros países de Flagcdn.com, con código ISO de respaldo. Se conserva el diseño nacional y las tres estrellas.
+- Tipografía DM Sans vía Google Fonts, con fuente de sistema de respaldo. No se empaquetan fuentes.
+- Se agrega `public/cinema.js`. Subir todos los archivos actualizados, desplegar el commit y comprobar `/api/status` (1.4.0).
+- Las pruebas usan datos simulados. No se verificó la cartelera con el token real de TMDB ni la descarga de DM Sans/las banderas externas.
+
+---
+
+Historial de versiones:
+
 # Random Media 1.3 — Tinto y temporadas
 
 Orgullo argentino ahora está en la portada, con hitos progresivos, catálogo paginado por épocas, historia y filmografías. La meta anterior se conserva como intervalo de hitos; no limita la cantidad de títulos. El catálogo usa el país de origen de TMDB (máximo 500 páginas por consulta; las épocas permiten acotar la búsqueda). El progreso usa los países informados por Trakt y puede omitir coproducciones. No hay cambios de esquema ni variables nuevas.
 
-Tinto es el tema inicial para cuentas nuevas; se conservan los temas existentes y se puede elegir Tinto o Violeta en Mi espacio → Apariencia. Orgullo argentino siempre inicia en Argentina. Las temporadas de cine y la actividad personal están en la portada. No requiere variables nuevas. Se eliminó el aviso redundante «Idea aplicada»; el selector muestra la elección y las notas solo explican limitaciones relevantes. Subí el contenido del ZIP a la raíz del repositorio y desplegá en Render. Verificá `/api/status` (1.3.0).
+Tinto es el tema inicial para cuentas nuevas; se conservan los temas existentes y se puede elegir Tinto o Violeta en Mi espacio → Apariencia. Orgullo argentino siempre inicia en Argentina. Las temporadas de cine y la actividad personal están en la portada. No requiere variables nuevas. Se eliminó el aviso redundante «Idea aplicada»; el selector muestra la elección y las notas solo explican limitaciones relevantes. Subí el contenido del ZIP a la raíz del repositorio y desplegá en Render. Verificá `/api/status` (1.4.0).
 
 # Random Media 1.0.0 (antes Shuffle 9.3)
 
@@ -14,7 +28,7 @@ URL pública: https://random-media.onrender.com
 3. Conservá `TRAKT_CLIENT_ID`, `TMDB_READ_TOKEN`, `FAMILY_ACCESS_CODE`, `NODE_VERSION=22` y `DATABASE_URL` (si existe). El usuario de acceso familiar sigue siendo `shuffle`.
 4. Trakt Developer: agregá `https://random-media.onrender.com/auth/callback` a Redirect URIs; mantené localhost si lo usás. En TMDB actualizá URL de aplicación. En Render, si existe APP_ORIGIN, configurá `https://random-media.onrender.com` sin barra final. Si no existe, se usa RENDER_EXTERNAL_URL. No crees otro servicio si ya existe.
 5. Deploy latest commit. Build: `npm install --omit=dev`; Start: `npm start`. Health check `/healthz`.
-6. Comprobá `/api/status` con version `1.3.0`. `databaseConfigured` indica presencia, no conexión válida. Confirmá la sincronización desde Mi espacio y creá un club de prueba antes de invitar personas.
+6. Comprobá `/api/status` con version `1.4.0`. `databaseConfigured` indica presencia, no conexión válida. Confirmá la sincronización desde Mi espacio y creá un club de prueba antes de invitar personas.
 
 ## Sesiones persistentes (opcional)
 Requiere PostgreSQL y una clave aleatoria de 32 bytes. Generala localmente con Node: `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`. Guardá el resultado de 64 caracteres hexadecimales en Render como `SESSION_ENCRYPTION_KEY`. Nunca lo compartas ni lo publiques. Conservá la clave entre despliegues; cambiarla invalida la lectura de sesiones anteriores. En caso de rotación, eliminá las filas de `random_media_sessions` con un administrador de la base para forzar una autenticación nueva. Las sesiones tienen vencimiento de siete días, se almacenan con AES-256-GCM; el identificador se guarda como hash. Reconectá Trakt una vez tras habilitar. Esta implementación es para una sola instancia de Render; antes de escalar a múltiples instancias se necesita coordinación de renovaciones y revocaciones. No modifica los tokens existentes de TMDB. Con la integración desactivada se conservan las sesiones en memoria como antes.

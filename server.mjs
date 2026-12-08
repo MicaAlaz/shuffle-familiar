@@ -20,7 +20,7 @@ function familyAllowed(req) { if (!familyCode)
     return true; const raw = req.headers.authorization || ''; if (!raw.startsWith('Basic '))
     return false; const a = createHash('sha256').update(Buffer.from(raw.slice(6), 'base64')).digest(), b = createHash('sha256').update('shuffle:' + familyCode).digest(); return timingSafeEqual(a, b); }
 const client = (process.env.TRAKT_CLIENT_ID || '').trim();
-const traktUserAgent = 'RandomMedia/1.3.0';
+const traktUserAgent = 'Shuffle/1.4.0';
 const api = 'https://api.trakt.tv', auth = 'https://auth.trakt.tv';
 const awards = JSON.parse(await readFile(new URL('./awards.json', import.meta.url), 'utf8'));
 const sessionKeyRaw = process.env.SESSION_ENCRYPTION_KEY || '', sessionKey = /^[a-fA-F0-9]{64}$/.test(sessionKeyRaw) ? Buffer.from(sessionKeyRaw, 'hex') : null;
@@ -344,6 +344,20 @@ async function agendaArt(req) {
     const unique = [...new Map(items.map(x => [x.type + ':' + x.id, x])).values()];
     const results = await Promise.allSettled(unique.map(async (x) => { const d = await tmdb('/' + (x.type === 'movie' ? 'movie' : 'tv') + '/' + x.id, { language: 'es-AR' }); return { key: x.type + ':' + x.id, poster: tmdbImage(d.poster_path, 'w185') }; }));
     return { items: results.filter(x => x.status === 'fulfilled').map(x => x.value) };
+}
+async function cinemaCatalogue(u) {
+    const mode = u.searchParams.get('mode') || 'now';
+    const raw = u.searchParams.get('page') || '1';
+    if (!['now', 'upcoming'].includes(mode) || !/^\d+$/.test(raw) || Number(raw) < 1 || Number(raw) > 500)
+        throw fail('Selección de cartelera inválida.', 400);
+    const page = Number(raw);
+    const path = mode === 'now' ? '/movie/now_playing' : '/movie/upcoming';
+    const data = await tmdb(path, { region: 'AR', language: 'es-AR', page: String(page) });
+    if (!Array.isArray(data.results)) throw fail('No se pudo leer la cartelera.', 502);
+    // Regional listings can include premieres with a primary release date in another country.
+    // Do not remove them by comparing the global release date with today's date.
+    const items = data.results.filter(x => !x.adult && Number.isSafeInteger(x.id) && x.id > 0 && (x.title || x.original_title)).map(x => tmdbRow({ ...x, title: x.title || x.original_title }, 'movie'));
+    return { items, page, more: page < Math.min(500, Number(data.total_pages) || 1), region: 'AR', mode };
 }
 async function seasonalCatalogue(u) {
     const season = u.searchParams.get('season') || 'christmas', raw = u.searchParams.get('page') || '1';
@@ -898,7 +912,7 @@ const server = http.createServer(async (req, res) => {
         if (p === '/api/match' && req.method === 'POST')
             return json(res, await matchAction(s, req));
         if (p === '/api/status')
-            return json(res, { configured: !!client, tmdbConfigured: !!tmdbToken, connected: !!s.token, databaseConfigured: !!process.env.DATABASE_URL, persistentSessions, version: '1.3.0' });
+            return json(res, { configured: !!client, tmdbConfigured: !!tmdbToken, connected: !!s.token, databaseConfigured: !!process.env.DATABASE_URL, persistentSessions, version: '1.4.0' });
         if (p === '/api/logout' && req.method === 'POST') {
             await revokeSession(s);
             removeRoomMember(s);
@@ -920,6 +934,8 @@ const server = http.createServer(async (req, res) => {
             return json(res, await sampleCatalogue(u));
         if (p === '/api/agenda-art' && req.method === 'POST')
             return json(res, await agendaArt(req));
+        if (p === '/api/cinema' && req.method === 'GET')
+            return json(res, await cinemaCatalogue(u));
         if (p === '/api/seasonal')
             return json(res, await seasonalCatalogue(u));
         if (p === '/api/national')
@@ -1059,9 +1075,9 @@ const server = http.createServer(async (req, res) => {
             res.writeHead(200, { 'Content-Type': item.type, 'Cache-Control': 'private, max-age=86400' });
             return res.end(item.bytes);
         }
-        const files = { '/': 'index.html', '/style.css': 'style.css', '/app.js': 'app.js', '/logic.js': 'logic.js', '/groups.js': 'groups.js', '/presentation.js': 'presentation.js', '/seasonal.js': 'seasonal.js', '/manifest.webmanifest': 'manifest.webmanifest', '/sw.js': 'sw.js', '/icon-192.png': 'icon-192.png', '/icon-512.png': 'icon-512.png' };
+        const files = { '/': 'index.html', '/style.css': 'style.css', '/app.js': 'app.js', '/logic.js': 'logic.js', '/groups.js': 'groups.js', '/presentation.js': 'presentation.js', '/seasonal.js': 'seasonal.js', '/cinema.js': 'cinema.js', '/manifest.webmanifest': 'manifest.webmanifest', '/sw.js': 'sw.js', '/icon-192.png': 'icon-192.png', '/icon-512.png': 'icon-512.png' };
         if (files[p]) {
-            res.writeHead(200, { 'Content-Type': p.endsWith('.png') ? 'image/png' : p.endsWith('.webmanifest') ? 'application/manifest+json' : p.endsWith('.js') ? 'text/javascript' : p.endsWith('.css') ? 'text/css' : 'text/html; charset=utf-8', 'Cache-Control': 'no-cache', 'Content-Security-Policy': "default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; img-src 'self' data: https://image.tmdb.org https://flagcdn.com; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'" });
+            res.writeHead(200, { 'Content-Type': p.endsWith('.png') ? 'image/png' : p.endsWith('.webmanifest') ? 'application/manifest+json' : p.endsWith('.js') ? 'text/javascript' : p.endsWith('.css') ? 'text/css' : 'text/html; charset=utf-8', 'Cache-Control': 'no-cache', 'Content-Security-Policy': "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; img-src 'self' data: https://image.tmdb.org https://flagcdn.com; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'" });
             return res.end(await readFile(root + files[p]));
         }
         throw fail('No encontrado.', 404);
@@ -1074,4 +1090,4 @@ const server = http.createServer(async (req, res) => {
             res.end();
     }
 });
-server.listen(port, secure ? '0.0.0.0' : '127.0.0.1', () => console.log(`Random Media: ${origin} | ${client ? 'API configurada' : 'modo demo; falta TRAKT_CLIENT_ID'}`));
+server.listen(port, secure ? '0.0.0.0' : '127.0.0.1', () => console.log(`Shuffle: ${origin} | ${client ? 'API configurada' : 'modo demo; falta TRAKT_CLIENT_ID'}`));
