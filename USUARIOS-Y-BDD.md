@@ -1,4 +1,4 @@
-# Usuarios y persistencia de Shuffle 9.2
+# Usuarios y persistencia de Shuffle 9.3
 
 ## Invitar a amigos sin cambiar de aplicación
 
