@@ -1,0 +1,213 @@
+{
+  "oscars": {
+    "year": 2026,
+    "type": "movie",
+    "source": "https://www.oscars.org/oscars/ceremonies/2026",
+    "items": [
+      {
+        "title": "One Battle After Another",
+        "year": 2025,
+        "winner": true,
+        "category": "Mejor película",
+        "query": "One Battle After Another"
+      },
+      {
+        "title": "Bugonia",
+        "year": 2025,
+        "winner": false,
+        "category": "Mejor película",
+        "query": "Bugonia"
+      },
+      {
+        "title": "F1",
+        "year": 2025,
+        "winner": false,
+        "category": "Mejor película",
+        "query": "F1: The Movie"
+      },
+      {
+        "title": "Frankenstein",
+        "year": 2025,
+        "winner": false,
+        "category": "Mejor película",
+        "query": "Frankenstein"
+      },
+      {
+        "title": "Hamnet",
+        "year": 2025,
+        "winner": false,
+        "category": "Mejor película",
+        "query": "Hamnet"
+      },
+      {
+        "title": "Marty Supreme",
+        "year": 2025,
+        "winner": false,
+        "category": "Mejor película",
+        "query": "Marty Supreme"
+      },
+      {
+        "title": "The Secret Agent",
+        "year": 2025,
+        "winner": false,
+        "category": "Mejor película",
+        "query": "O Agente Secreto"
+      },
+      {
+        "title": "Sentimental Value",
+        "year": 2025,
+        "winner": false,
+        "category": "Mejor película",
+        "query": "Sentimental Value"
+      },
+      {
+        "title": "Sinners",
+        "year": 2025,
+        "winner": false,
+        "category": "Mejor película",
+        "query": "Sinners"
+      },
+      {
+        "title": "Train Dreams",
+        "year": 2025,
+        "winner": false,
+        "category": "Mejor película",
+        "query": "Train Dreams"
+      }
+    ]
+  },
+  "emmys": {
+    "year": 2026,
+    "type": "show",
+    "source": "https://www.televisionacademy.com/awards/nominees-winners/2026/",
+    "items": [
+      {
+        "title": "The Diplomat",
+        "year": 2023,
+        "winner": false,
+        "category": "Drama"
+      },
+      {
+        "title": "The Gilded Age",
+        "year": 2022,
+        "winner": false,
+        "category": "Drama"
+      },
+      {
+        "title": "A Knight of the Seven Kingdoms",
+        "year": 2026,
+        "winner": false,
+        "category": "Drama"
+      },
+      {
+        "title": "Paradise",
+        "year": 2025,
+        "winner": false,
+        "category": "Drama"
+      },
+      {
+        "title": "The Pitt",
+        "year": 2025,
+        "winner": true,
+        "category": "Drama"
+      },
+      {
+        "title": "Pluribus",
+        "year": 2025,
+        "winner": false,
+        "category": "Drama"
+      },
+      {
+        "title": "Slow Horses",
+        "year": 2022,
+        "winner": false,
+        "category": "Drama"
+      },
+      {
+        "title": "Your Friends & Neighbors",
+        "year": 2025,
+        "winner": false,
+        "category": "Drama"
+      },
+      {
+        "title": "Abbott Elementary",
+        "year": 2021,
+        "winner": false,
+        "category": "Comedia"
+      },
+      {
+        "title": "The Bear",
+        "year": 2022,
+        "winner": false,
+        "category": "Comedia"
+      },
+      {
+        "title": "Hacks",
+        "year": 2021,
+        "winner": false,
+        "category": "Comedia"
+      },
+      {
+        "title": "Margo's Got Money Troubles",
+        "year": 2026,
+        "winner": false,
+        "category": "Comedia"
+      },
+      {
+        "title": "Nobody Wants This",
+        "year": 2024,
+        "winner": false,
+        "category": "Comedia"
+      },
+      {
+        "title": "Only Murders in the Building",
+        "year": 2021,
+        "winner": false,
+        "category": "Comedia"
+      },
+      {
+        "title": "Shrinking",
+        "year": 2023,
+        "winner": false,
+        "category": "Comedia"
+      },
+      {
+        "title": "Widow's Bay",
+        "year": 2026,
+        "winner": true,
+        "category": "Comedia"
+      },
+      {
+        "title": "All Her Fault",
+        "year": 2025,
+        "winner": false,
+        "category": "Miniserie"
+      },
+      {
+        "title": "The Beast in Me",
+        "year": 2025,
+        "winner": false,
+        "category": "Miniserie"
+      },
+      {
+        "title": "Beef",
+        "year": 2023,
+        "winner": false,
+        "category": "Miniserie"
+      },
+      {
+        "title": "DTF St. Louis",
+        "year": 2026,
+        "winner": true,
+        "category": "Miniserie"
+      },
+      {
+        "title": "Love Story",
+        "year": 2026,
+        "winner": false,
+        "category": "Miniserie",
+        "query": "Love Story: John F. Kennedy Jr. & Carolyn Bessette"
+      }
+    ]
+  }
+}
