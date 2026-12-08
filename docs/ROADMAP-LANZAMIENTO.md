@@ -35,3 +35,6 @@ Estado: 1.16.0, 8 de diciembre de 2026. Producto personal gratuito; aportes volu
 - QA-13: errores de TMDB/Trakt/Neon, timeouts, rate limit y reintentos.
 - QA-14: aislamiento multiusuario, sesiones, seguridad de rutas, caché, regresiones de almacenamiento.
 - QA-15: instalación y actualización PWA, rollback, offline, assets viejos.
+
+## Actualización v27 (1.17.0)
+Primera fase de arquitectura y rendimiento implementada: preferencias desacopladas, recursos estáticos revalidados sin sesión, proxy acotado, servicio de almacenamiento y CI. Pendientes de esta fase: benchmark en Render, pruebas E2E con credenciales, revisión de índices, modularización restante y lockfile. No considerar la fase completamente cerrada ni iniciar lanzamiento público sin revisión de seguridad y legalidad.

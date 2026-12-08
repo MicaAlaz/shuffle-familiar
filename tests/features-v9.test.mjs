@@ -1,3 +1,5 @@
+import { createPreferencesService } from '../src/application/preferences-service.mjs';
+import { createPreferencesRepository } from '../src/infrastructure/postgres/preferences-repository.mjs';
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 import test from 'node:test';
@@ -19,7 +21,7 @@ test('mixed editorial universe queries movie and series separately', async () =>
 test('preferences queries are scoped to authenticated account, not request body', async () => {
     const queries = [];
     const ctx = vm.createContext({ validThemes, accountIdentity: async () => ({ username: 'Alice', ids: { uuid: 'alice-uuid' } }), database: async () => ({ query: async (sql, args) => { queries.push(args); return { rows: [], rowCount: 0 }; } }), fail, body: async () => ({ account: 'bob', revision: 0, data: { subs: ['8'], countries: ['IN'], theme: 'velvet' } }) });
-    vm.runInContext(part('async function cloudPreferences(s, req)', 'async function insights(s)'), ctx);
+    ctx.cloudPreferences = createPreferencesService({...ctx, repository:createPreferencesRepository(ctx.database)});
     assert.equal((await ctx.cloudPreferences({}, { method: 'GET' })).revision, 0);
     assert.deepEqual(Array.from(queries[0]), ['alice-uuid']);
     await assert.rejects(ctx.cloudPreferences({}, { method: 'POST' }), { status: 409 });

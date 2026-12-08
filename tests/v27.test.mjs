@@ -1,0 +1,12 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createImageCache} from '../src/infrastructure/http/image-cache.mjs';
+import {serveStatic} from '../src/interfaces/http/static-files.mjs';
+import {validatePreferences} from '../src/domain/preferences.mjs';
+const image=()=>new Response(new Uint8Array([1,2,3]),{headers:{'content-type':'image/png'}});
+test('static assets support revalidation and storage module',async()=>{let code,headers,body;const res={writeHead(c,h){code=c;headers=h},end(b){body=b}};await serveStatic('/storage.js',res);assert.equal(code,200);assert.ok(body.length);const etag=headers.ETag;await serveStatic('/storage.js',res,{headers:{'if-none-match':etag}});assert.equal(code,304);assert.equal(body,undefined);});
+test('image requests coalesce and cached payloads are reused',async()=>{let calls=0;const c=createImageCache({fetcher:async()=>{calls++;return image()}});c.register('a','https://example.test/a');await Promise.all([c.get('a'),c.get('a')]);await c.get('a');assert.equal(calls,1);});
+test('image registry and byte budget evict old entries',async()=>{let calls=0;const c=createImageCache({maxEntries:2,maxBytes:3,fetcher:async()=>{calls++;return image()}});c.register('a','a');c.register('b','b');await c.get('a');await c.get('b');await c.get('a');assert.equal(calls,3);c.register('c','c');await assert.rejects(c.get('a'),{status:404});});
+test('image stream size is capped even without content length',async()=>{const c=createImageCache({maxImage:2,fetcher:async()=>image()});c.register('a','a');await assert.rejects(c.get('a'),{status:413});});
+test('preferences domain rejects invalid revisions and unknown themes',()=>{assert.throws(()=>validatePreferences({revision:-1,data:{}},new Set()),{status:400});assert.equal(validatePreferences({revision:0,data:{theme:'unknown'}},new Set()).theme,'tinto');});
+test('image queue limits active downloads without dropping normal poster batches',async()=>{let active=0,max=0;const c=createImageCache({maxActive:2,fetcher:async()=>{active++;max=Math.max(max,active);await new Promise(r=>setTimeout(r,5));active--;return image()}});for(let i=0;i<12;i++)c.register(String(i),String(i));await Promise.all(Array.from({length:12},(_,i)=>c.get(String(i))));assert.equal(max,2);});

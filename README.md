@@ -1,4 +1,4 @@
-# Matiné 1.16.3
+# Matiné 1.17.0
 
 Aplicación de descubrimiento de películas y series.
 
@@ -8,7 +8,7 @@ npm test
 npm start
 ```
 
-- [Cambios de la versión 1.16.3](docs/changelog/CAMBIOS-1.16.3.md)
+- [Cambios de la versión 1.17.0](docs/changelog/CAMBIOS-1.17.0.md)
 - [Cambios de la versión 1.16.2](docs/changelog/CAMBIOS-1.16.2.md)
 - [Cambios de la versión 1.16.1](docs/changelog/CAMBIOS-1.16.1.md)
 - [Cambios de la versión 1.16](docs/changelog/CAMBIOS-1.16.md)

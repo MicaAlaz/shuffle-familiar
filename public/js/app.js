@@ -1279,16 +1279,6 @@ for (let y = new Date().getFullYear(); y >= 1870; y--)
 $('catalogYear').onchange = () => { if (externalModes.has(discoveryMode))
     chooseMode(discoveryMode, true); };
 $('toggleFilters').onclick = () => { const open = $('toggleFilters').getAttribute('aria-expanded') === 'true'; $('toggleFilters').setAttribute('aria-expanded', String(!open)); $('toggleFilters').textContent = open ? 'Mostrar filtros' : 'Ocultar filtros'; $('filterBody').classList.toggle('mobile-open', !open); };
-function store(key, value) { try {
-    localStorage.setItem(key, JSON.stringify(value));
-}
-catch { } }
-function readStore(key, fallback) { try {
-    return JSON.parse(localStorage.getItem(key)) ?? fallback;
-}
-catch {
-    return fallback;
-} }
 function loadPreferences() { if (!profile?.username)
     return; const key = 'shuffle8:' + profile.username.toLowerCase(); if (prefKey === key)
     return; prefKey = key; savedHistoryKey = key + ':history'; const p = readStore(key, {}); setWarningPrefs(p); applyTheme(p.theme); setNationalPrefs({ ...p, nationalCountry: 'AR' }); subscriptionIds = new Set((Array.isArray(p.subs) ? p.subs : []).filter(x => /^\d+$/.test(String(x))).map(String)); excludedCountries = new Set((Array.isArray(p.countries) ? p.countries : []).filter(c => countryCodes.includes(c))); renderCountries(); $('completeOnly').checked = !!p.complete; onlyPreferred = !!p.only; $('subOnly').checked = onlyPreferred && subscriptionIds.size > 0; history = readStore(savedHistoryKey, []); if (!Array.isArray(history))

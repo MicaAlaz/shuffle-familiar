@@ -60,3 +60,7 @@ matine-v18/
 5. Reemplazar progresivamente pruebas que extraen fragmentos de código con VM por importaciones directas y pruebas de integración HTTP.
 
 No se requiere migración SQL, configuración nueva, ni cambios de OAuth o dependencias npm. Las pruebas con credenciales reales se deben realizar en el entorno de despliegue.
+
+## Evolución 1.17.0
+
+`interfaces/http/server.mjs` compone `createPreferencesService` con `createPreferencesRepository(database)`. El servicio invoca `domain/preferences.mjs` y no conoce SQL. El repositorio conserva el control de concurrencia por revisión. `infrastructure/http/image-cache.mjs` concentra el presupuesto de memoria y descargas del proxy; las rutas de imágenes y archivos estáticos se procesan antes de obtener una sesión, manteniendo las comprobaciones de host y acceso familiar. `public/js/services/storage.js` contiene la persistencia local. No es todavía una arquitectura cebolla completa: Club, OAuth, rutas y orquestador frontend requieren extracción adicional.

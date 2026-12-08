@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../../../public/', import.meta.url));
@@ -30,12 +31,25 @@ const files = Object.assign(Object.create(null), {
   "/cinema.js": "js/features/cinema.js",
   "/manifest.webmanifest": "manifest.webmanifest",
   "/sw.js": "sw.js",
+  "/storage.js": "js/services/storage.js",
   "/api.js": "js/services/api.js"
 });
-export async function serveStatic(p, res) {
+// Immutable per process; a new deployment creates a fresh cache.
+const assets = new Map();
+async function asset(p) {
+    if (!assets.has(p)) assets.set(p, readFile(root + files[p]).then(bytes => ({bytes, etag: '"'+createHash('sha256').update(bytes).digest('hex')+'"'})).catch(e => { assets.delete(p); throw e; }));
+    return assets.get(p);
+}
+export async function serveStatic(p, res, req) {
         if (files[p]) {
-            res.writeHead(200, { 'Content-Type': p.endsWith('.svg') ? 'image/svg+xml' : p.endsWith('.png') ? 'image/png' : p.endsWith('.webmanifest') ? 'application/manifest+json' : p.endsWith('.js') ? 'text/javascript' : p.endsWith('.css') ? 'text/css' : 'text/html; charset=utf-8', 'Cache-Control': 'no-cache', 'Content-Security-Policy': "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; img-src 'self' data: https://image.tmdb.org https://flagcdn.com; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'" });
-            res.end(await readFile(root + files[p]));
+            const {bytes, etag} = await asset(p);
+            if (req?.headers?.['if-none-match'] === etag) {
+                res.writeHead(304, {ETag:etag, 'Cache-Control':'no-cache'});
+                res.end();
+                return true;
+            }
+            res.writeHead(200, { ETag:etag, 'Content-Type': p.endsWith('.svg') ? 'image/svg+xml' : p.endsWith('.png') ? 'image/png' : p.endsWith('.webmanifest') ? 'application/manifest+json' : p.endsWith('.js') ? 'text/javascript' : p.endsWith('.css') ? 'text/css' : 'text/html; charset=utf-8', 'Cache-Control': 'no-cache', 'Content-Security-Policy': "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; img-src 'self' data: https://image.tmdb.org https://flagcdn.com; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'" });
+            res.end(bytes);
             return true;
         }
     return false;

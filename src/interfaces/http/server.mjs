@@ -1,3 +1,6 @@
+import { createImageCache } from '../../infrastructure/http/image-cache.mjs';
+import { createPreferencesService } from "../../application/preferences-service.mjs";
+import { createPreferencesRepository } from "../../infrastructure/postgres/preferences-repository.mjs";
 import { createCatalogueService } from '../../application/catalogue-service.mjs';
 import { tmdbImage, dateOf, released, tmdbRow, orderedMovies } from '../../infrastructure/tmdb/media-mapper.mjs';
 import http from 'node:http';
@@ -28,14 +31,14 @@ function familyAllowed(req) { if (!familyCode)
     return true; const raw = req.headers.authorization || ''; if (!raw.startsWith('Basic '))
     return false; const a = createHash('sha256').update(Buffer.from(raw.slice(6), 'base64')).digest(), b = createHash('sha256').update('shuffle:' + familyCode).digest(); return timingSafeEqual(a, b); }
 const client = (process.env.TRAKT_CLIENT_ID || '').trim();
-const traktUserAgent = 'Shuffle/1.16.3';
+const traktUserAgent = 'Shuffle/1.17.0';
 const api = 'https://api.trakt.tv', auth = 'https://auth.trakt.tv';
 const awards = JSON.parse(await readFile(new URL('../../data/awards.json', import.meta.url), 'utf8'));
 const sessionKeyRaw = process.env.SESSION_ENCRYPTION_KEY || '', sessionKey = /^[a-fA-F0-9]{64}$/.test(sessionKeyRaw) ? Buffer.from(sessionKeyRaw, 'hex') : null;
 const persistentSessions = !!(sessionKey && process.env.DATABASE_URL);
 if (sessionKeyRaw && !sessionKey)
     console.warn('[random-media] SESSION_ENCRYPTION_KEY inválida; se usarán sesiones en memoria.');
-const sessions = new Map(), images = new Map();
+const sessions = new Map(), images = createImageCache();
 const random = () => randomBytes(32).toString('base64url');
 setInterval(() => { for (const [id, s] of sessions)
     if (Date.now() - s.last > 7 * 86400000)
@@ -181,8 +184,7 @@ function imageKey(value) { if (!value)
     if (u.protocol !== 'https:' || !(/^(?:walter[\w-]*|media)\.trakt\.tv$/.test(u.hostname)) || !u.pathname.startsWith('/images/'))
         return null;
     const key = createHash('sha256').update(u.href).digest('hex');
-    if (!images.has(key))
-        images.set(key, { url: u.href });
+    images.register(key, u.href);
     return '/api/image/' + key;
 }
 catch {
@@ -480,14 +482,7 @@ async function accountIdentity(s) { const original = s.token; if (!original)
     throw fail('Conectá Trakt.', 401); const { data } = await get(s, '/users/settings', { privateData: true }); if (!s.token)
     throw fail('Sesión cerrada.', 401); const u = data.user || data; if (!u.username)
     throw fail('No se pudo identificar la cuenta.', 502); return u; }
-async function cloudPreferences(s, req) { const u = await accountIdentity(s), account = String(u.ids?.uuid || u.ids?.trakt || u.username.toLowerCase()); const db = await database(); if (req.method === 'GET') {
-    const r = await db.query('SELECT data,revision FROM shuffle_preferences WHERE account=$1', [account]);
-    return r.rows[0] || { data: null, revision: 0 };
-} if (req.method !== 'POST')
-    throw fail('Método no permitido.', 405); const b = await body(req); if (!Number.isInteger(b.revision) || b.revision < 0 || !b.data || typeof b.data !== 'object' || Array.isArray(b.data))
-    throw fail('Preferencias inválidas.'); const d = b.data; const safe = { avoidWarnings: Array.isArray(d.avoidWarnings) ? d.avoidWarnings.filter(x => typeof x === 'string' && x.length <= 100).slice(0, 14) : [], avoidUnknown: !!d.avoidUnknown, nationalCountry: /^[A-Z]{2}$/.test(d.nationalCountry || '') ? d.nationalCountry : 'AR', nationalGoal: Number.isInteger(d.nationalGoal) && d.nationalGoal >= 1 && d.nationalGoal <= 10000 ? d.nationalGoal : 50, subs: Array.isArray(d.subs) ? d.subs.filter(x => /^\d{1,10}$/.test(String(x))).slice(0, 20).map(String) : [], countries: Array.isArray(d.countries) ? d.countries.filter(x => /^[A-Z]{2}$/.test(x)).slice(0, 250) : [], theme: validThemes.has(d.theme) ? d.theme : 'tinto', complete: !!d.complete, only: !!d.only, blocked: cleanMedia(d.blocked, 200), history: cleanMedia(d.history, 50) }; const r = b.revision === 0 ? await db.query('INSERT INTO shuffle_preferences(account,data) VALUES($1,$2) ON CONFLICT DO NOTHING RETURNING revision', [account, JSON.stringify(safe)]) : await db.query('UPDATE shuffle_preferences SET data=$2,revision=revision+1,updated_at=now() WHERE account=$1 AND revision=$3 RETURNING revision', [account, JSON.stringify(safe), b.revision]); if (!r.rowCount)
-    throw fail('Otra sesión modificó las preferencias. Volvé a sincronizar antes de guardar.', 409); return { revision: r.rows[0].revision }; }
-function cleanMedia(rows, max) { return (Array.isArray(rows) ? rows : []).filter(x => x && ['movie', 'show'].includes(x.type) && (/^(?:tmdb-)?\d{1,10}$/.test(String(x.id)) || /^\d{1,10}$/.test(String(x.tmdb)))).slice(0, max).map(x => ({ type: x.type, id: String(x.id || 'tmdb-' + x.tmdb), tmdb: /^\d{1,10}$/.test(String(x.tmdb)) ? Number(x.tmdb) : null, title: String(x.title || '').slice(0, 160), year: Number(x.year) || null })); }
+const cloudPreferences = createPreferencesService({accountIdentity, repository:createPreferencesRepository(database), body, validThemes});
 async function insights(s) { const rows = await pages(s, '/sync/watched/movies?extended=full', { privateData: true }); const shows = await pages(s, '/sync/watched/shows', { privateData: true }); const genres = {}, decades = {}, countries = {}, countryFilms = {}; let minutes = 0, knownRuntime = 0; for (const r of rows) {
     const x = r.movie || {};
     if (x.runtime > 0) {
@@ -554,9 +549,15 @@ const server = http.createServer(async (req, res) => {
         const u = new URL(req.url, origin), p = u.pathname;
         if (req.method === 'POST' && !originAllowed.has(req.headers.origin))
             throw fail('Origen no permitido.', 403);
-        const s = await session(req, res);
         res.setHeader('X-Content-Type-Options', 'nosniff');
         res.setHeader('Referrer-Policy', 'no-referrer');
+        if (req.method === 'GET' && await serveStatic(p, res, req)) return;
+        if (req.method === 'GET' && p.startsWith('/api/image/')) {
+            const item = await images.get(p.split('/').pop());
+            res.writeHead(200, { 'Content-Type': item.type, 'Cache-Control': 'private, max-age=86400' });
+            return res.end(item.bytes);
+        }
+        const s = await session(req, res);
         if (p === '/auth/start') {
             if (!client)
                 throw fail('Falta TRAKT_CLIENT_ID.', 503);
@@ -659,7 +660,7 @@ const server = http.createServer(async (req, res) => {
         if (p === '/api/match' && req.method === 'POST')
             return json(res, await matchAction(s, req));
         if (p === '/api/status')
-            return json(res, { configured: !!client, tmdbConfigured: !!tmdbToken, connected: !!s.token, databaseConfigured: !!process.env.DATABASE_URL, persistentSessions, version: '1.16.3' });
+            return json(res, { configured: !!client, tmdbConfigured: !!tmdbToken, connected: !!s.token, databaseConfigured: !!process.env.DATABASE_URL, persistentSessions, version: '1.17.0' });
         if (p === '/api/logout' && req.method === 'POST') {
             await revokeSession(s);
             removeRoomMember(s);
@@ -797,32 +798,6 @@ const server = http.createServer(async (req, res) => {
             }
             return json(res, item);
         }
-        if (p.startsWith('/api/image/')) {
-            const item = images.get(p.split('/').pop());
-            if (!item)
-                throw fail('Imagen no disponible.', 404);
-            if (!item.bytes) {
-                const r = await fetch(item.url, { redirect: 'error', signal: AbortSignal.timeout(15000) });
-                if (!r.ok || !r.headers.get('content-type')?.startsWith('image/'))
-                    throw fail('Imagen no disponible.', 404);
-                const len = Number(r.headers.get('content-length'));
-                if (len > 5e6)
-                    throw fail('Imagen demasiado grande.', 413);
-                item.bytes = Buffer.from(await r.arrayBuffer());
-                if (item.bytes.length > 5e6) {
-                    delete item.bytes;
-                    throw fail('Imagen demasiado grande.', 413);
-                }
-                item.type = r.headers.get('content-type');
-                const cached = [...images.values()].filter(v => v.bytes);
-                if (cached.length > 100) {
-                    delete cached[0].bytes;
-                }
-            }
-            res.writeHead(200, { 'Content-Type': item.type, 'Cache-Control': 'private, max-age=86400' });
-            return res.end(item.bytes);
-        }
-        if (await serveStatic(p, res)) return;
         throw fail('No encontrado.', 404);
     }
     catch (e) {

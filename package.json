@@ -1,11 +1,12 @@
 {
   "name": "random-media",
-  "version": "1.16.3",
+  "version": "1.17.0",
   "private": true,
   "type": "module",
   "scripts": {
     "start": "node server.mjs",
-    "test": "node --test"
+    "test": "node --test",
+    "check": "node scripts/check.mjs"
   },
   "engines": {
     "node": ">=20"
