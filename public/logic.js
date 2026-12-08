@@ -7,5 +7,14 @@ function candidates(items,filters,watched,excluded){return items.filter(x=>(filt
 function resumeCandidates(items,days,now=Date.now()){return items.filter(x=>{const r=x.resume,last=Date.parse(r?.lastWatched);return x.type==='show'&&r&&r.watched>0&&r.aired>r.watched&&Number.isFinite(last)&&now-last>=days*86400000;});}
 function nextUnseen(items,watched){return items.find(x=>!hasSeen(x,watched))||null;}
 function pick(items,random=Math.random){return items.length?items[Math.floor(random()*items.length)]:null;}
-global.ShuffleLogic={key,unique,candidates,resumeCandidates,nextUnseen,pick,hasSeen,identity};
+// Collection draws are independent from the home filters and deduplicate cross-provider IDs.
+function collectionCandidates(items,{unseen=false,historyReady=false}={},watched=new Set()){
+ if(unseen&&!historyReady)return [];
+ return unique([{name:'collection',items}]).filter(x=>!unseen||!hasSeen(x,watched));
+}
+function collectionPick(items,previous,random=Math.random){
+ const available=previous?items.filter(x=>identity(x)!==identity(previous)):items;
+ return pick(available,random);
+}
+global.ShuffleLogic={collectionCandidates,collectionPick,key,unique,candidates,resumeCandidates,nextUnseen,pick,hasSeen,identity};
 })(typeof globalThis!=='undefined'?globalThis:this);

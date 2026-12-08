@@ -224,11 +224,18 @@
           </div>
           <button class="secondary" id="closeGroup" aria-label="Cerrar colección">Cerrar ×</button>
         </div>
-        <div id="groupList" class="group-list" aria-live="polite"></div>
-        <div class="group-actions">
-          <button class="secondary" id="moreTitles" hidden>Cargar más títulos</button><button class="primary" id="nextGroup">Siguiente pendiente</button>
-          <button class="secondary" id="shuffleGroup">Sortear esta colección</button>
+        <div class="collection-toolbar">
+          <div class="collection-preferences">
+            <label class="toggleline"><span><strong>No repetir contenido visto</strong><small>Solo para esta colección</small></span><input id="groupUnseen" type="checkbox"/><span class="switch" aria-hidden="true"></span></label>
+            <p id="groupEligibility" class="small muted" role="status"></p>
+          </div>
+          <div class="collection-buttons">
+            <button class="primary" id="shuffleGroup">⚄ Sortear colección</button>
+            <button class="secondary" id="nextGroup">Siguiente pendiente</button>
+          </div>
         </div>
+        <div id="groupList" class="group-list" aria-live="polite"></div>
+        <div class="group-actions"><button class="secondary" id="moreTitles" hidden>Cargar más títulos</button></div>
       </section>
     </section>
 
@@ -249,6 +256,18 @@
     </section>
   </main>
 
+  <dialog id="collectionResult" class="collection-dialog" aria-labelledby="collectionResultTitle" aria-describedby="collectionResultSource">
+    <div class="collection-dialog-head">
+      <div><span class="eyebrow">EL AZAR DECIDIÓ</span><h2 id="collectionResultTitle">Tu elección</h2><p id="collectionResultSource" class="small muted"></p></div>
+      <button id="closeCollectionResult" class="icon-close secondary" aria-label="Cerrar resultado" autofocus>×</button>
+    </div>
+    <div class="collection-result-body" id="collectionResultBody" aria-busy="false"></div>
+    <p class="collection-result-status small" id="collectionResultStatus" role="status"></p>
+    <div class="collection-dialog-actions">
+      <button class="primary" id="rerollCollection">⚄ Otro título</button>
+      <button class="secondary" id="doneCollection">Volver a la colección</button>
+    </div>
+  </dialog>
   <footer>
     <span>SHUFFLE / Hecho para indecisos.</span><span>Computadora compartida: cerrá sesión en Shuffle y Trakt, o usá perfiles separados del navegador.</span>
     <span>Esta app usa Trakt y no está avalada ni certificada por Trakt.</span>

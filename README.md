@@ -1,4 +1,4 @@
-# Shuffle Familiar 7.0 (0.7.0)
+# Shuffle Familiar 7.0 (0.7.1)
 
 Aplicación familiar Node.js sin dependencias npm, con Trakt OAuth PKCE y TMDB. No reproduce contenido.
 
@@ -18,3 +18,6 @@ Node 20+ (22 recomendado). Configurar `TRAKT_CLIENT_ID`, `TMDB_READ_TOKEN` y opc
 `npm test`; ver ACTUALIZAR.md y PUBLICAR.md. Los datos demo son ejemplos, no consultan las cuentas reales. Las pruebas de integración usan APIs simuladas. Las APIs reales y disponibilidad efectiva deben verificarse después del deploy.
 
 Datos: Trakt, TMDB; disponibilidad: JustWatch. No avalada ni certificada por Trakt ni TMDB.
+
+### Sorteo contextual (7.1)
+Cada colección mantiene su propia selección y filtro de vistos. El botón Siguiente pendiente utiliza orden de estreno y requiere historial; Otro título evita repetir inmediatamente la elección. Las plataformas generales consultan una muestra adicional cuando es posible.
