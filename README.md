@@ -1,6 +1,19 @@
 # Shuffle — ¿Qué vemos hoy?
 
-Aplicación web personal, Node.js 20+, HTML/CSS/JS sin dependencias. Versión 3: incluye configuración para alojamiento familiar con HTTPS.
+Aplicación web personal, Node.js 20+, HTML/CSS/JS sin dependencias. Versión 4.0: sorteo primero, catálogo público, colecciones dinámicas y navegación móvil. Incluye configuración para alojamiento familiar con HTTPS.
+
+## Novedades de 4.0
+
+- El sorteo aparece antes de las listas y colecciones. En móvil hay navegación inferior, carruseles táctiles y filtros plegables.
+- Explorar, Tendencias y Mejor valoradas: consulta TMDB, hasta 5 páginas (100 películas y 100 series por modo). El modo mejor valoradas exige al menos 300 votos. La selección es uniforme dentro de la muestra, no sobre todo TMDB. Año de estreno disponible en Explorar y Mejor valoradas; Tendencias usa la semana actual. No requiere sesión Trakt. Si está conectada, se excluyen vistos por ID Trakt/TMDB cuando hay correspondencia; no se exige que estén guardados. Los guardados también pueden aparecer en el catálogo público.
+- Los favoritos de sagas y directores mantienen una portada seleccionada; al abrir se consulta la colección TMDB del título inicial o la filmografía del director. The Haunting es una antología editorial fija, con fichas actualizadas. Se añaden sugerencias dinámicas a partir de películas y personas populares en TMDB; también hay búsqueda. Plataformas destacadas: lista de marcas fija, catálogo consultado en TMDB/JustWatch para Argentina, hasta 20 películas y 20 series por plataforma. No se simula disponibilidad.
+- Premios Oscar/Emmy conservan la edición 2026 y el archivo `awards.json` de actualización manual. Películas del año cambia automáticamente (hasta 100 populares en TMDB si está configurado). Pósteres de TMDB para catálogo y fallback en detalles Trakt. El filtro de duración se deshabilita en catálogos TMDB porque los listados no traen duración fiable para todos los títulos; el detalle de la película sorteada puede mostrarla.
+- Incluye el parche OAuth 3.0.1: User-Agent explícito, registro seguro `[trakt-oauth]` y protección contra clics repetidos. No garantiza resolver un HTTP 403 de Trakt/Cloudflare.
+- Sin sesión Trakt, se informa que pueden aparecer títulos ya vistos. Si la sincronización conectada falla, se bloquea el sorteo para evitar falsos resultados. Las respuestas de TMDB se almacenan en caché hasta una hora. Las sesiones y preferencias siguen sin persistencia tras reiniciar el servidor.
+
+## Actualizar un despliegue existente
+
+Seguí `ACTUALIZAR.md`. No hace falta crear otra aplicación Trakt, TMDB, servicio Render o repositorio.
 
 ## Probar y conectar
 
@@ -27,7 +40,7 @@ TRAKT_CLIENT_ID="TU_CLIENT_ID" npm start
 - Watchlist, listas propias, listas guardadas con Me gusta (si el endpoint está disponible) y/o listas importadas. Elegí varias a la vez.
 - URLs admitidas: `https://app.trakt.tv/users/USUARIO/lists/LISTA`, `https://trakt.tv/users/USUARIO/lists/LISTA`, `https://app.trakt.tv/lists/ID_NUMERICO`, y `/users/USUARIO/watchlist` si es accesible. No todos los formatos especiales o smart lists.
 - Por defecto se excluyen películas vistas y series con al menos un episodio visto, según el historial de Trakt. Solo se sortean objetos película y serie; no se convierten episodios o temporadas a series.
-- Los títulos repetidos entre listas tienen una sola participación. Duración máxima aplica solo a películas (excluye series cuando está activa); filtros dependen de metadata disponible. Puntuación real proviene de Trakt. Sinopsis puede estar en inglés.
+- Los títulos repetidos entre listas tienen una sola participación. Duración máxima aplica solo a películas (excluye series cuando está activa); filtros dependen de metadata disponible. Puntuación proviene de Trakt o TMDB según la fuente. Sinopsis puede estar en inglés.
 - Sorprendeme sortea uniformemente; Otro título evita repetir el resultado inmediato si hay alternativas. Descartar elimina el título de esta sesión y vuelve a sortear si hay candidatos.
 - Actualizar recarga el historial y fuentes de cuenta; los descartes se reinician. Las listas importadas se conservan durante la sesión de página, no al recargar el navegador.
 - Imágenes de resultados cuando Trakt las devuelve, con caché local. No se enlazan directamente al CDN.
@@ -40,7 +53,7 @@ No hay base de datos, analítica ni escrituras en tus listas/historial. Desconec
 
 ## Verificación
 
-`npm test` ejecuta pruebas de deduplicación, filtros, exclusiones y selección. La conexión real requiere Client ID y autorización: no se ha validado contra una cuenta real en esta entrega. La API externa puede cambiar/requerir permisos adicionales. Para uso familiar en un solo servidor, seguir la guía PUBLICAR.md. Para una app abierta a muchos usuarios se necesita revisión adicional, límites por usuario, persistencia segura de sesiones y observabilidad.
+`npm test` ejecuta diez pruebas de deduplicación, filtros, exclusiones y selección, incluidas identidades TMDB/Trakt. Se verificaron en Chromium interacciones del demo a 320, 390 y 1440 px; y las rutas nuevas del servidor con respuestas TMDB simuladas. No se probó el acceso externo real ni el despliegue. La conexión real requiere Client ID y autorización: no se ha validado contra una cuenta real en esta entrega. La API externa puede cambiar/requerir permisos adicionales. Para uso familiar en un solo servidor, seguir la guía PUBLICAR.md. Para una app abierta a muchos usuarios se necesita revisión adicional, límites por usuario, persistencia segura de sesiones y observabilidad.
 
 Referencias: https://developer.trakt.tv/docs/authentication-oauth · https://developer.trakt.tv/docs/pkce · https://developer.trakt.tv/docs/pagination · https://developer.trakt.tv/docs/images · https://developer.trakt.tv/docs/api-use-policy
 

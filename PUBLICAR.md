@@ -1,5 +1,7 @@
 # Publicar Shuffle para tu familia
 
+Si ya está publicado, no repitas estos pasos: seguí `ACTUALIZAR.md`.
+
 ## Recomendación: GitHub privado + Render
 
 El servidor necesita Node (OAuth, tokens, proxy de Trakt). No alcanza con GitHub Pages. No hace falta base de datos para empezar, ni comprar dominio. Cada persona autoriza su propia cuenta Trakt, y el sitio usa sesiones independientes en cada navegador. No comparte historiales ni contraseñas de Trakt.
