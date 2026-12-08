@@ -22,4 +22,4 @@ La guía oficial https://neon.com/get-started/prompt.md describe `neon login` y 
 - Render: https://dashboard.render.com/ — si se definió `APP_ORIGIN`, modificarlo al origen público exacto, sin ruta.
 - Neon: no cambia por el nombre o dominio de la aplicación.
 
-La versión 0.9.3 conserva la integración opcional con `pg` de las versiones anteriores. La base y el despliegue reales todavía requieren verificación con las credenciales de la usuaria.
+La versión 1.0.0 conserva la integración opcional con `pg` de las versiones anteriores. La base y el despliegue reales todavía requieren verificación con las credenciales de la usuaria.

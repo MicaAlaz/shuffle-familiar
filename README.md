@@ -1,6 +1,10 @@
+# Random Media 1.0.0
+
+Ver [ACTUALIZAR.md](ACTUALIZAR.md) para la instalación y las novedades.
+
 > **Shuffle 9.3:** ver [NUEVO-9.md](NUEVO-9.md) para los cambios, PostgreSQL opcional y límites vigentes. Esta guía conserva instrucciones de versiones anteriores.
 
-# Shuffle Familiar 8.0 (0.9.3)
+# Shuffle Familiar 8.0 (1.0.0)
 
 Aplicación familiar Node.js sin dependencias npm, con Trakt OAuth PKCE y TMDB. No reproduce contenido.
 

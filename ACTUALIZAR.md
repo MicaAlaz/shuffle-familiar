@@ -1,52 +1,32 @@
-# Shuffle 9.3
+# Random Media 1.0.0 (antes Shuffle 9.3)
 
-- Buscador general y ficha independiente con avisos visibles, reparto, dirección, tráiler y disponibilidad.
-- Tema Club de cine (petróleo y rosa empolvado); los temas anteriores siguen disponibles.
-- Pasaporte cinematográfico desde estadísticas de Mi espacio.
-- Sincronización PostgreSQL opcional: DATABASE_URL en Render. Nunca subir credenciales.
-- Si cambia la URL, editar Redirect URIs en Trakt con /auth/callback, URL en TMDB y APP_ORIGIN si existe.
+URL pública: https://random-media.onrender.com
 
-# Actualizar Shuffle Familiar a 9.3
+## Despliegue
+1. Exportá preferencias del dominio anterior antes de cambiarlo. El navegador no comparte almacenamiento entre dominios. Si PostgreSQL ya estaba sincronizado, recuperalas desde la nube.
+2. Subí el contenido de este ZIP (incluidos `club.mjs`, `annual.mjs`, `persistent-session.mjs` y `public/`) a la raíz del repositorio conectado a Render. No subas `.env`, credenciales ni node_modules.
+3. Conservá `TRAKT_CLIENT_ID`, `TMDB_READ_TOKEN`, `FAMILY_ACCESS_CODE`, `NODE_VERSION=22` y `DATABASE_URL` (si existe). El usuario de acceso familiar sigue siendo `shuffle`.
+4. Trakt Developer: agregá `https://random-media.onrender.com/auth/callback` a Redirect URIs; mantené localhost si lo usás. En TMDB actualizá URL de aplicación. En Render, si existe APP_ORIGIN, configurá `https://random-media.onrender.com` sin barra final. Si no existe, se usa RENDER_EXTERNAL_URL. No crees otro servicio si ya existe.
+5. Deploy latest commit. Build: `npm install --omit=dev`; Start: `npm start`. Health check `/healthz`.
+6. Comprobá `/api/status` con version `1.0.0`. `databaseConfigured` indica presencia, no conexión válida. Confirmá la sincronización desde Mi espacio y creá un club de prueba antes de invitar personas.
 
-1. Descomprimí el ZIP y subí el contenido de `trakt-shuffle-v9.3` a la raíz de tu repositorio `shuffle-familiar`, reemplazando los archivos existentes. Incluí `server.mjs`, `package.json` y toda la carpeta `public/`. No subas credenciales, el ZIP ni una carpeta contenedora adicional.
-2. Hacé commit (`Shuffle 9.3 - sagas, previous title and national cinema`). En Render, Auto-Deploy o Manual Deploy → Deploy latest commit.
-3. Abrí `/api/status`. Esperá `version: "0.9.3"`. `databaseConfigured` solo informa si existe DATABASE_URL, no si funciona. El despliegue borra las sesiones en memoria: volvé a conectar Trakt.
-4. Probá el sorteo de sagas (varios clics, nueva y empezada), volver al título anterior en el resultado principal y en el popup de colección, cambiar país y objetivo del desafío, y los controles de salas. La selección de sagas se conserva en la memoria de la página; no es un índice completo de TMDB. El progreso nacional cuenta películas distintas con país informado por Trakt, no todas las coproducciones ni todas las películas del país. El objetivo y país se guardan junto con las preferencias por usuario; el historial sigue en Trakt.
-5. Para compartir con amigos y persistir preferencias entre dispositivos, consultá `USUARIOS-Y-BDD.md`.
-6. Si hay errores, compartí el mensaje y registros `[shuffle-api]` / `[upstream-json]` sin tokens, contraseñas, cookies ni códigos OAuth.
+## Sesiones persistentes (opcional)
+Requiere PostgreSQL y una clave aleatoria de 32 bytes. Generala localmente con Node: `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`. Guardá el resultado de 64 caracteres hexadecimales en Render como `SESSION_ENCRYPTION_KEY`. Nunca lo compartas ni lo publiques. Conservá la clave entre despliegues; cambiarla invalida la lectura de sesiones anteriores. En caso de rotación, eliminá las filas de `random_media_sessions` con un administrador de la base para forzar una autenticación nueva. Las sesiones tienen vencimiento de siete días, se almacenan con AES-256-GCM; el identificador se guarda como hash. Reconectá Trakt una vez tras habilitar. Esta implementación es para una sola instancia de Render; antes de escalar a múltiples instancias se necesita coordinación de renovaciones y revocaciones. No modifica los tokens existentes de TMDB. Con la integración desactivada se conservan las sesiones en memoria como antes.
 
-## Pruebas de esta versión
-49 pruebas unitarias aprobadas. Interfaz inline con datos de ejemplo en Chromium a 320, 390 y 1440 px: sin desplazamiento horizontal, navegación anterior, descubrimiento de saga y cambio de meta. Las APIs reales, PostgreSQL y rendimiento concurrente siguen pendientes de validación. Las sesiones y salas permanecen en memoria.
+## Nuevas pantallas
+Sortear, Buscar, Explorar, Mi espacio y Club mantienen su estado al alternar. El modo sin sinopsis mantiene título, póster, enlaces y avisos. Spotify abre una búsqueda por título original/año, no identifica una playlist oficial ni reproduce música. No requiere API key de Spotify.
 
-## Guía histórica (versiones anteriores)
-> **Shuffle 9.3:** ver [NUEVO-9.md](NUEVO-9.md) para los cambios, PostgreSQL opcional y límites vigentes. Esta guía conserva instrucciones de versiones anteriores.
+Mi espacio: preferencias de avisos TMDB (solo sorteo principal, sin garantía de cobertura), resumen anual de películas vistas según Trakt y bingo. Los filtros de avisos son opcionales; podés omitir fichas sin información. Los resúmenes cuentan en UTC y las horas son aproximadas sobre duraciones conocidas. Explorar: sorteo de universos mixtos de la selección editorial existente; no es un directorio completo de franquicias.
 
-# Actualizar Shuffle Familiar a 8.0
+Club: requiere Trakt y DATABASE_URL. Grupos de hasta 12 miembros, invitación privada, máximo 20 propuestas de películas por semana, voto individual, cierre por el creador (empates aleatorios), puntuaciones y últimas 12 elecciones semanales. La semana comienza lunes UTC. No cruza automáticamente los historiales de todos los integrantes; para eso sigue disponible la sala temporal de dos personas. Los votos individuales no se exponen, solo agregados y el voto propio. Los grupos se consultan al abrir o actualizar; no hay notificaciones ni tiempo real. El creador puede rotar la invitación o eliminar el grupo. Las salas de dos personas siguen en memoria.
 
-1. Descomprimir el ZIP. Subir el contenido de `trakt-shuffle-v8` a la raíz de `shuffle-familiar` en GitHub, reemplazando `server.mjs`, `package.json`, **toda la carpeta public/** y los demás archivos. No subir el ZIP, la carpeta contenedora ni credenciales. Commit sugerido: `Shuffle 9.3 - progressive platforms and discovery`.
-2. En Render usar el servicio existente: Auto-Deploy o Manual Deploy > Deploy latest commit. Mantener `TRAKT_CLIENT_ID`, `TMDB_READ_TOKEN`, `FAMILY_ACCESS_CODE`, `NODE_VERSION=22` y Redirect URIs.
-3. Abrir `/api/status` en la URL real: `version: "0.9.3"`, `configured: true`, `tmdbConfigured: true`. Estos valores solo indican presencia de credenciales.
-4. Recargar la app. Conectar Trakt de nuevo (las sesiones en memoria se pierden al desplegar). Verificar perfil, listas e historial. Se conserva la corrección 204 de 6.1.
-5. En Plataformas, probar modo personal: deben aparecer coincidencias a medida que se verifican tandas de 8 guardados, con pósteres cuando TMDB los proporciona. Se puede pausar o reintentar. En modo general, usar Cargar más; no se descarga todo el catálogo a la vez.
-6. En Mi espacio, elegir plataformas y activar el filtro desde Explorar. Probar las ideas de descubrimiento, los resultados de colecciones, el guardado en watchlist y la instalación móvil.
-7. Probar Juntas con dos cuentas desde perfiles de navegador o dispositivos distintos. Crear sala en uno, ingresar el código en el otro y sortear cuando ambas cuentas se hayan unido. Las salas vencen a los 30 minutos. Cada persona puede sortear usando ambos historiales; no hay sincronización en vivo de la elección.
-8. Si hay errores, compartir avisos y líneas de Render `[shuffle-api]` o `[upstream-json]` sin cookies, contraseñas, tokens ni códigos OAuth.
+## Validación
+`npm test` ejecuta pruebas de lógica y casos simulados. Las operaciones reales de Trakt, TMDB, PostgreSQL y Spotify deben verificarse en la instalación. La persistencia cifrada no fue validada con PostgreSQL real. No se modificó el repositorio, Render ni Neon remotamente.
 
-Las preferencias y hasta 50 sorteos quedan en el navegador, separados por usuario. No se sincronizan entre dispositivos. La disponibilidad de streaming es orientativa, no confirma tus suscripciones ni reproduce contenido. Las APIs reales quedan pendientes de validación.
+## Novedades visuales finales
+Tema Video Club ’90 por defecto para usuarios nuevos, los temas anteriores siguen disponibles desde Mi espacio. Los temas ya guardados no se sobrescriben. Los avisos se presentan como chips (hasta tres), con un acceso a los restantes. Quiero llorar aproxima drama, no una clasificación emocional. Explorar utiliza carruseles visuales y recupera imágenes editoriales desde TMDB cuando están disponibles. Cine nacional muestra banderas y Argentina tiene tres estrellas. Spotify abre una búsqueda, no una playlist confirmada.
 
-## Cambios 9.0
-- Buscador de géneros sin sensibilidad a acentos.
-- Duración máxima para películas: se verifica la ficha real antes del sorteo; no se usa la duración de episodios como duración de series. Los conteos son preliminares si falta metadata.
-- Exclusión múltiple de países en el shuffle principal: se consultan países de producción/origen. Una coproducción con un país excluido y los títulos sin países verificables se omiten. Se revisan hasta 12 candidatos por intento, en tandas de 3. El resultado puede quedar vacío aunque existan más coincidencias en TMDB. No se aplica al modo Retomar, salas compartidas ni al sorteo local de colecciones.
-- Las exclusiones se guardan por cuenta Trakt en el navegador; no se sincronizan aún entre dispositivos. Restablecer borra también las exclusiones.
-- The Haunting queda en las colecciones, identificada como selección manual, cuando no hay filtro de género.
-- No cambian las credenciales ni la base de datos. Paleta anterior conservada.
-- Pruebas: `npm test` (32 pruebas); demo ejecutada con Chromium en 320, 390 y 1440 px mediante HTML inline, sin llamadas reales a las APIs.
+## Acceso sin contraseña familiar
+Es opcional. El servidor permite entrar sin Basic Auth si FAMILY_ACCESS_CODE no existe o está vacío. Al eliminarla en Render, la parte de catálogo público queda accesible a cualquier visitante, aunque Trakt sigue siendo obligatorio para funciones personales y solo autoriza invitados de la app Development. Para un grupo pequeño recomendamos mantenerla hasta validar el rendimiento; no es un sistema de invitación individual. No compartas los secretos. Si decidís quitarla, borrá la variable en Environment, guardá y desplegá. No cambies las credenciales de APIs.
 
-
-## 9.0 · After Hours
-- Tema inicial After Hours, alternable con Violeta y Cinema Noir en Mi espacio.
-- Logos reales del directorio TMDB; si faltan se muestra inicial y nombre. Búsqueda y filtro de servicios seleccionados.
-- Duración máxima de hasta 600 minutos (solo películas). Tráiler y guardado antes de la sinopsis.
-- Exportación/importación JSON de preferencias locales, sin credenciales. No sincroniza dispositivos automáticamente.
-- Máximo 8 consultas TMDB simultáneas en todo el servidor y cola acotada; las sesiones siguen separadas en memoria, no hay prueba de carga real ni persistencia de sesiones.
+Pruebas locales: no validamos una base de Neon ni tokens reales. Las salas y los clubes no se han probado con dos personas reales. No hay reproducción de Spotify dentro de la app.

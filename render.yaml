@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: shuffle-familiar
+    name: random-media
     runtime: node
     plan: free
     buildCommand: npm install --omit=dev

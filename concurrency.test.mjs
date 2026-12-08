@@ -11,10 +11,10 @@ test('TMDB concurrent operations are capped at eight',async()=>{
  let active=0,max=0;const results=await Promise.all(Array.from({length:25},(_,i)=>c.withTmdbSlot(async()=>{active++;max=Math.max(max,active);await new Promise(r=>setTimeout(r,5));active--;return i;})));
  assert.equal(max,8);assert.equal(results.length,25);assert.equal(active,0);
 });
-test('two distinct browser cookies receive independent session objects and caches',()=>{
- const sessions=new Map();const c=vm.createContext({sessions,random:()=>randomBytes(32).toString('base64url'),secure:true,fail});vm.runInContext(part('function session(req,res)','function json('),c);
- function open(cookie=''){let value;const session=c.session({headers:{cookie}},{setHeader:(n,v)=>{if(n==='Set-Cookie')value=v;}});return {session,cookie:value?.split(';')[0]};}
- const a=open(),b=open();assert.notEqual(a.cookie,b.cookie);a.session.token={access_token:'userA'};b.session.token={access_token:'userB'};a.session.cache.set('history',['private A']);assert.equal(b.session.cache.has('history'),false);assert.equal(open(a.cookie).session.token.access_token,'userA');assert.equal(open(b.cookie).session.token.access_token,'userB');
+test('two distinct browser cookies receive independent session objects and caches',async()=>{
+ const sessions=new Map();const c=vm.createContext({sessions,random:()=>randomBytes(32).toString('base64url'),secure:true,fail,persistentSessions:false});vm.runInContext(part('function sessionCookie(','function json('),c);
+ async function open(cookie=''){let value;const session=await c.session({headers:{cookie}},{setHeader:(n,v)=>{if(n==='Set-Cookie')value=v;}});return {session,cookie:value?.split(';')[0]};}
+ const a=await open(),b=await open();assert.notEqual(a.cookie,b.cookie);a.session.token={access_token:'userA'};b.session.token={access_token:'userB'};a.session.cache.set('history',['private A']);assert.equal(b.session.cache.has('history'),false);assert.equal((await open(a.cookie)).session.token.access_token,'userA');assert.equal((await open(b.cookie)).session.token.access_token,'userB');
 });
 test('late token refresh cannot restore a session after logout',async()=>{
  let resolve;const c=vm.createContext({token:()=>new Promise(r=>resolve=r)});vm.runInContext(part('async function access(s)','async function get(s,path'),c);const s={token:{expiresAt:0,refresh_token:'old'}};const pending=c.access(s);delete s.token;resolve({access_token:'late',expiresAt:9999999999999});assert.equal(await pending,null);assert.equal(s.token,undefined);

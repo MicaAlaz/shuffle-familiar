@@ -4,7 +4,7 @@
 
 1. Abrí https://developer.trakt.tv/apps y elegí la aplicación de Shuffle.
 2. Conservá el modo Development. Trakt permite al propietario y hasta 16 invitados autorizados (17 en total). Usá la opción de invitar/agregar personas y seguí el procedimiento de Trakt para cada cuenta.
-3. Conservá las Redirect URIs existentes, incluida `https://shuffle-familiar.onrender.com/auth/callback` si esa es la URL real de Render.
+3. Conservá las Redirect URIs existentes, incluida `https://random-media.onrender.com/auth/callback` si esa es la URL real de Render.
 4. Compartí el enlace de Shuffle y la contraseña de acceso familiar por un canal privado. Cada amigo ingresa con usuario `shuffle` y la contraseña familiar, después conecta SU cuenta de Trakt. No compartas el Client ID, los tokens, la cadena de conexión ni credenciales de administración.
 5. En una computadora compartida, usen perfiles de navegador separados; dos pestañas del mismo perfil comparten sesión. Si necesitan cambiar de cuenta, cierren sesión en Shuffle y Trakt. Las sesiones del servidor y salas son temporales; un reinicio de Render las elimina.
 6. Para más de 16 invitados, solicitá Production en el portal de Trakt. Te asignará otra aplicación y Client ID; configurá su redirect y actualizá TRAKT_CLIENT_ID en Render. Antes de hacerla pública, agregá controles de acceso individuales, políticas de privacidad, revisá atribución y cuotas, y hacé pruebas de carga. Production por sí solo no resuelve seguridad ni capacidad.
