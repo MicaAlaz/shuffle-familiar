@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-const src = await readFile(new URL('./server.mjs', import.meta.url), 'utf8');
+const src = await readFile(new URL('../src/interfaces/http/server.mjs', import.meta.url), 'utf8');
 const part = (a, b) => src.slice(src.indexOf(a), src.indexOf(b, src.indexOf(a)));
 const fail = (message, status = 400) => Object.assign(new Error(message), { status });
 test('mixed editorial universe queries movie and series separately', async () => {
@@ -29,7 +29,7 @@ test('match votes are private until both vote; only room members can act', async
     const room = { members: [{ session: a, seen: new Set(['movie:tmdb-1']) }, { session: b, seen: new Set() }], expires: Date.now() + 100000 };
     const rooms = new Map([['ROOM', room]]);
     const ctx = vm.createContext({ rooms, fail, URL, body: async (r) => r, sampleCatalogue: async () => ({ items: [{ type: 'movie', tmdb: 1 }, { type: 'movie', tmdb: 2 }, { type: 'show', tmdb: 3 }] }) });
-    vm.runInContext(part('async function matchAction(s, req)', 'const root = fileURLToPath'), ctx);
+    vm.runInContext(part('async function matchAction(s, req)', 'const server = http.createServer'), ctx);
     let d = await ctx.matchAction(a, { code: 'ROOM', action: 'start' });
     assert.equal(d.deck.length, 2);
     d = await ctx.matchAction(a, { code: 'ROOM', action: 'vote', likes: ['movie:2'] });

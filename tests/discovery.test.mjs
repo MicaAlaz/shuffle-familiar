@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-const source = await readFile(new URL('./server.mjs', import.meta.url), 'utf8');
+const source = await readFile(new URL('../src/application/catalogue-service.mjs', import.meta.url), 'utf8');
 const between = (a, b) => source.slice(source.indexOf(a), source.indexOf(b, source.indexOf(a)));
 function setup(tmdb, body = async () => ({})) { const ctx = vm.createContext({ URL, tmdb, body, fail: (message, status = 400) => Object.assign(new Error(message), { status }), tmdbRow: (x, type) => ({ ...x, type, tmdb: x.id }), released: x => !x.adult && !!x.release_date && x.release_date < '2026-12-08', dateOf: x => x.release_date || '', orderedMovies: x => x, tmdbImage: x => x }); vm.runInContext(between('const genreIds =', '// Verify a bounded batch'), ctx); return ctx; }
 test('general draw retrieves three pages for a specific year per type, no out-of-year data', async () => { const calls = []; const ctx = setup(async (path, p) => { calls.push([path, p]); return { total_pages: 20, results: Array.from({ length: 20 }, (_, i) => ({ id: Number(p.page) * 100 + i, release_date: '2024-03-10' })) }; }); const r = await ctx.sampleCatalogue(new URL('http://local/?year=2024'), () => .5); assert.equal(r.items.length, 120); assert.equal(new Set(calls.filter(([p]) => p.endsWith('/movie')).map(([, p]) => p.page)).size, 3); assert.ok(calls.every(([, p]) => p.primary_release_year === '2024' || p.first_air_date_year === '2024')); });

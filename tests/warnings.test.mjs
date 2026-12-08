@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-const src = await readFile(new URL('./server.mjs', import.meta.url), 'utf8');
+const src = await readFile(new URL('../src/interfaces/http/server.mjs', import.meta.url), 'utf8');
 const ctx = vm.createContext({});
 vm.runInContext(src.slice(src.indexOf('function contentWarnings('), src.indexOf('async function mediaExtras(')), ctx);
 const result = x => JSON.parse(JSON.stringify(ctx.contentWarnings(x)));

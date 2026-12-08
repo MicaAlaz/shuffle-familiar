@@ -1,0 +1,29 @@
+import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+const root = fileURLToPath(new URL('../../../public/', import.meta.url));
+const files = Object.assign(Object.create(null), {
+  "/": "index.html",
+  "/style.css": "styles/style.css",
+  "/editorial.css": "styles/editorial.css",
+  "/sections.css": "styles/sections.css",
+  "/icon.svg": "assets/icons/icon.svg",
+  "/icon-192.png": "assets/icons/icon-192.png",
+  "/icon-512.png": "assets/icons/icon-512.png",
+  "/app.js": "js/app.js",
+  "/logic.js": "js/domain/logic.js",
+  "/groups.js": "js/data/groups.js",
+  "/presentation.js": "js/ui/presentation.js",
+  "/seasonal.js": "js/features/seasonal.js",
+  "/cinema.js": "js/features/cinema.js",
+  "/manifest.webmanifest": "manifest.webmanifest",
+  "/sw.js": "sw.js",
+  "/api.js": "js/services/api.js"
+});
+export async function serveStatic(p, res) {
+        if (files[p]) {
+            res.writeHead(200, { 'Content-Type': p.endsWith('.svg') ? 'image/svg+xml' : p.endsWith('.png') ? 'image/png' : p.endsWith('.webmanifest') ? 'application/manifest+json' : p.endsWith('.js') ? 'text/javascript' : p.endsWith('.css') ? 'text/css' : 'text/html; charset=utf-8', 'Cache-Control': 'no-cache', 'Content-Security-Policy': "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; img-src 'self' data: https://image.tmdb.org https://flagcdn.com; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'" });
+            res.end(await readFile(root + files[p]));
+            return true;
+        }
+    return false;
+}

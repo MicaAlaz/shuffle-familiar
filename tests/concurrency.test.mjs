@@ -3,12 +3,13 @@ import vm from 'node:vm';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { randomBytes } from 'node:crypto';
-const src = await readFile(new URL('./server.mjs', import.meta.url), 'utf8');
+const src = await readFile(new URL('../src/interfaces/http/server.mjs', import.meta.url), 'utf8');
 const part = (a, b) => src.slice(src.indexOf(a), src.indexOf(b, src.indexOf(a)));
 const fail = (message, status) => Object.assign(new Error(message), { status });
 test('TMDB concurrent operations are capped at eight', async () => {
     const c = vm.createContext({ setTimeout, clearTimeout, fail });
-    vm.runInContext(part('let tmdbActive = 0', 'async function tmdb('), c);
+    const client = await readFile(new URL('../src/infrastructure/tmdb/client.mjs', import.meta.url), 'utf8');
+    vm.runInContext(client.slice(client.indexOf('let tmdbActive = 0'), client.indexOf('export async function tmdb(')).replace('export async function withTmdbSlot', 'async function withTmdbSlot'), c);
     let active = 0, max = 0;
     const results = await Promise.all(Array.from({ length: 25 }, (_, i) => c.withTmdbSlot(async () => { active++; max = Math.max(max, active); await new Promise(r => setTimeout(r, 5)); active--; return i; })));
     assert.equal(max, 8);

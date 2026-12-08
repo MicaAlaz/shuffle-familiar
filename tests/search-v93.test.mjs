@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-const src = await readFile('server.mjs', 'utf8');
+const src = await readFile('src/interfaces/http/server.mjs', 'utf8');
 const calls = [];
 const c = vm.createContext({ fail: m => Error(m), tmdbRow: (x, type) => ({ ...x, type }), tmdb: async (path, params) => { calls.push({ path, params }); return { total_pages: 3, results: [{ id: 1, title: 'A', media_type: 'movie' }, { id: 2, title: 'B', media_type: 'tv' }, { id: 3, title: 'C', media_type: 'person' }, { id: 4, title: 'D', media_type: 'movie', adult: true }] }; } });
 vm.runInContext(src.slice(src.indexOf('async function searchTitles'), src.indexOf('async function groupSearch')), c);

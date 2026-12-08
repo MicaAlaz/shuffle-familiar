@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import './public/logic.js';
+import '../public/js/domain/logic.js';
 const progress = globalThis.ShuffleLogic.nationalCatalogueProgress;
 test('catalogue progress compares watched films against the full reported total', () => {
   assert.deepEqual(progress(100, 9100), {remaining:9000, fraction:100/9100});

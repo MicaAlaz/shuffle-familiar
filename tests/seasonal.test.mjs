@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import {readFile} from 'node:fs/promises';
-import './public/seasonal.js';
-const source = await readFile(new URL('./server.mjs', import.meta.url),'utf8');
+import '../public/js/features/seasonal.js';
+const source = await readFile(new URL('../src/application/catalogue-service.mjs', import.meta.url),'utf8');
 const excerpt = (a,b) => source.slice(source.indexOf(a), source.indexOf(b,source.indexOf(a)));
 test('seasonal defaults follow the calendar in the southern hemisphere',()=>{
  const f=globalThis.RandomSeasonal.defaultSeason;

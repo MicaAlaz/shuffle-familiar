@@ -36,16 +36,6 @@ const elem = (tag, cls, txt) => { const e = document.createElement(tag); if (cls
     e.className = cls; if (txt != null)
     e.textContent = txt; return e; };
 function notice(message = '') { const e = $('notice'); e.hidden = !message; e.textContent = message; }
-async function api(path, opts = {}) { const r = await fetch(path, { ...opts, cache: 'no-store', headers: { 'Content-Type': 'application/json', ...opts.headers } }); let d; try {
-    const raw = await r.text();
-    if (!raw.trim())
-        throw Error('empty');
-    d = JSON.parse(raw);
-}
-catch {
-    throw Error(`El servidor devolvió una respuesta vacía o incompleta (HTTP ${r.status}).`);
-} if (!r.ok)
-    throw Error(d.error || `Error ${r.status}`); return d; }
 function filters() { return { type: discoveryMode === 'resume' ? 'show' : type, unseen: discoveryMode !== 'resume' && (demo || connected && historyReady) && $('unseen').checked, genre: discoveryMode === 'resume' ? '' : $('genre').value, runtime: discoveryMode === 'resume' ? 0 : Number($('runtime').value), rating: discoveryMode === 'resume' ? 0 : Number($('rating').value), runtimePending: !demo, complete: discoveryMode !== 'resume' && $('completeOnly').checked }; }
 function all() { if (discoveryMode === 'resume')
     return resumeItems; if (discoveryMode === 'forgotten')

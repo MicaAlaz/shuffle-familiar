@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import vm from 'node:vm';
 import { readFile } from 'node:fs/promises';
-const src = await readFile(new URL('./server.mjs', import.meta.url), 'utf8');
+const src = await readFile(new URL('../src/application/catalogue-service.mjs', import.meta.url), 'utf8');
 const code = src.slice(src.indexOf('async function cinemaCatalogue'), src.indexOf('async function seasonalCatalogue'));
 function setup(response) {
     const calls = [];

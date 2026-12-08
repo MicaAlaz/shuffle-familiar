@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 import test from 'node:test';
 import assert from 'node:assert/strict';
-const source = await readFile(new URL('./server.mjs', import.meta.url), 'utf8');
+const source = await readFile(new URL('../src/interfaces/http/server.mjs', import.meta.url), 'utf8');
 const between = (a, b) => source.slice(source.indexOf(a), source.indexOf(b, source.indexOf(a)));
 function setup(tmdb, body = async () => ({})) {
     const ctx = vm.createContext({ tmdb, body, fail: (message, status = 400) => Object.assign(new Error(message), { status }), tmdbRow: (x, type) => ({ type, tmdb: x.id, poster: x.poster_path ? 'https://image.tmdb.org/t/p/w342' + x.poster_path : null }), tmdbImage: (x, size) => x ? 'https://image.tmdb.org/t/p/' + size + x : null, released: x => !x.adult });
