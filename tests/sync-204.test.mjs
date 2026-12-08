@@ -3,13 +3,14 @@ import vm from 'node:vm';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 const source = await readFile(new URL('../src/interfaces/http/server.mjs', import.meta.url), 'utf8');
+const traktSource = await readFile(new URL('../src/infrastructure/trakt/client.mjs', import.meta.url), 'utf8');
 const between = (start, end) => source.slice(source.indexOf(start), source.indexOf(end, source.indexOf(start)));
 const readJSONSource = (await readFile(new URL('../src/infrastructure/http/read-json.mjs', import.meta.url), 'utf8')).split('export ')[1];
 function setup(responses) {
     const logs = [];
     const calls = [];
     const ctx = vm.createContext({ Response, AbortSignal, URL, console: { warn: (...v) => logs.push(v) }, fetch: async (url) => { calls.push(url); assert.ok(responses.length, 'unexpected fetch'); return responses.shift(); }, client: 'test-client', api: 'https://api.trakt.tv', traktUserAgent: 'test', access: async () => 'test-token', fail: (message, status = 400) => Object.assign(new Error(message), { status }) });
-    vm.runInContext(readJSONSource + between('async function get(s, path', 'function normalize') + between('async function syncPart', 'async function providerDirectory'), ctx);
+    vm.runInContext(readJSONSource + traktSource.slice(traktSource.indexOf('async function get(s, path'),traktSource.indexOf('return {token,access,get,pages}')) + between('async function syncPart', 'async function providerDirectory'), ctx);
     return { sync: kind => ctx.syncPart({ cache: new Map() }, new URL('http://localhost/api/sync-part?kind=' + kind)), pages: (path, opts) => ctx.pages({ cache: new Map() }, path, opts), logs, calls };
 }
 const empty = () => new Response(null, { status: 204 });

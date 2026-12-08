@@ -64,3 +64,6 @@ No se requiere migración SQL, configuración nueva, ni cambios de OAuth o depen
 ## Evolución 1.17.0
 
 `interfaces/http/server.mjs` compone `createPreferencesService` con `createPreferencesRepository(database)`. El servicio invoca `domain/preferences.mjs` y no conoce SQL. El repositorio conserva el control de concurrencia por revisión. `infrastructure/http/image-cache.mjs` concentra el presupuesto de memoria y descargas del proxy; las rutas de imágenes y archivos estáticos se procesan antes de obtener una sesión, manteniendo las comprobaciones de host y acceso familiar. `public/js/services/storage.js` contiene la persistencia local. No es todavía una arquitectura cebolla completa: Club, OAuth, rutas y orquestador frontend requieren extracción adicional.
+
+## 1.17.1
+El cliente Trakt (`src/infrastructure/trakt/client.mjs`) concentra intercambio de tokens, refresh, GET y paginación. El repositorio del Club (`src/infrastructure/postgres/club-repository.mjs`) encapsula SQL y transacciones; los permisos se evalúan en aplicación/dominio. Los controladores y `app.js` siguen parcialmente acoplados; no se considera finalizada la refactorización. Se conservan los esquemas PostgreSQL existentes.

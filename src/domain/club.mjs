@@ -2,7 +2,7 @@ export const weekKey = (date = new Date()) => { const d = new Date(date); d.setU
 export const bad = (m, status = 400) => Object.assign(new Error(m), { status });
 export function publicClub(g, account) { const member = g.members.find(m => m.id === account); if (!member)
     throw bad('No pertenecés a este grupo.', 403); return { id: g.id, name: g.name, owner: g.owner === account, memberCount: g.members.length, members: g.members.map(m => m.name), week: g.week, choices: g.choices.map(c => ({ id: c.id, title: c.title, year: c.year, votes: Object.values(g.votes).filter(v => v === c.id).length, ratingCount: Object.keys(g.ratings[c.id] || {}).length, average: Object.keys(g.ratings[c.id] || {}).length ? Object.values(g.ratings[c.id]).reduce((a, b) => a + b, 0) / Object.keys(g.ratings[c.id]).length : null })), myVote: g.votes[account] || null, selected: g.selected || null, archive: (g.archive || []).slice(-12) }; }
-function rollover(g, week) { if (g.week === week)
+export function rollover(g, week) { if (g.week === week)
     return; g.archive ??= []; if (g.choices.length)
     g.archive.push({ week: g.week, selected: g.choices.find(c => c.id === g.selected) || null }); g.archive = g.archive.slice(-12); g.week = week; g.choices = []; g.votes = {}; g.ratings = {}; g.selected = null; }
 export function mutateClub(g, account, b, media, week = weekKey()) { if (!g.members.some(m => m.id === account))

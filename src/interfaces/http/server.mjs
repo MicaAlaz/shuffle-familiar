@@ -1,3 +1,5 @@
+import { createClubRepository } from '../../infrastructure/postgres/club-repository.mjs';
+import { createTraktClient } from '../../infrastructure/trakt/client.mjs';
 import { createImageCache } from '../../infrastructure/http/image-cache.mjs';
 import { createPreferencesService } from "../../application/preferences-service.mjs";
 import { createPreferencesRepository } from "../../infrastructure/postgres/preferences-repository.mjs";
@@ -31,7 +33,7 @@ function familyAllowed(req) { if (!familyCode)
     return true; const raw = req.headers.authorization || ''; if (!raw.startsWith('Basic '))
     return false; const a = createHash('sha256').update(Buffer.from(raw.slice(6), 'base64')).digest(), b = createHash('sha256').update('shuffle:' + familyCode).digest(); return timingSafeEqual(a, b); }
 const client = (process.env.TRAKT_CLIENT_ID || '').trim();
-const traktUserAgent = 'Shuffle/1.17.0';
+const traktUserAgent = 'Shuffle/1.17.1';
 const api = 'https://api.trakt.tv', auth = 'https://auth.trakt.tv';
 const awards = JSON.parse(await readFile(new URL('../../data/awards.json', import.meta.url), 'utf8'));
 const sessionKeyRaw = process.env.SESSION_ENCRYPTION_KEY || '', sessionKey = /^[a-fA-F0-9]{64}$/.test(sessionKeyRaw) ? Buffer.from(sessionKeyRaw, 'hex') : null;
@@ -98,62 +100,7 @@ async function session(req, res) { let id = req.headers.cookie?.match(/(?:^|;\s*
     res.setHeader('Set-Cookie', sessionCookie(id));
 } s.last = Date.now(); return s; }
 function json(res, data, status = 200) { res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' }); res.end(JSON.stringify(data)); }
-async function token(payload) {
-    const r = await fetch(auth + '/oauth/token', {
-        method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'User-Agent': traktUserAgent },
-        body: JSON.stringify({ ...payload, client_id: client }), signal: AbortSignal.timeout(20000), redirect: 'error'
-    });
-    if (!r.ok) {
-        const contentType = r.headers.get('content-type') || '';
-        const body = await r.text();
-        let data;
-        try {
-            data = JSON.parse(body);
-        }
-        catch { }
-        const knownErrors = new Set(['invalid_request', 'invalid_client', 'invalid_grant', 'unauthorized_client', 'unsupported_grant_type', 'invalid_scope', 'access_denied', 'server_error', 'temporarily_unavailable']);
-        const oauthError = knownErrors.has(data?.error) ? data.error : undefined;
-        const safeHeader = (name) => { const value = r.headers.get(name) || ''; return /^[a-zA-Z0-9_.:;=+ /-]{1,160}$/.test(value) ? value : undefined; };
-        console.warn('[trakt-oauth]', JSON.stringify({ endpoint: '/oauth/token', grant: payload.grant_type, status: r.status, contentType: safeHeader('content-type'), ray: safeHeader('cf-ray'), mitigated: safeHeader('cf-mitigated'), requestId: safeHeader('x-request-id'), retryAfter: safeHeader('retry-after'), oauthError, html: contentType.includes('text/html'), cloudflarePage: /cloudflare|error 1015/i.test(body) }));
-        const detail = oauthError ? ' (' + oauthError + ')' : '';
-        throw fail(`Trakt rechazó el intercambio de token (HTTP ${r.status})${detail}. Revisá los registros de Render antes de reintentar.`, 401);
-    }
-    const t = await r.json();
-    if (!t.access_token)
-        throw fail('Trakt no devolvió un token válido.', 502);
-    return { ...t, expiresAt: Date.now() + Number(t.expires_in || 3600) * 1000 };
-}
-async function access(s) { if (!s.token)
-    return null; if (s.token.expiresAt < Date.now() + 60000) {
-    if (!s.refresh) {
-        const original = s.token;
-        s.refresh = token({ grant_type: 'refresh_token', refresh_token: original.refresh_token }).then(async (t) => { if (s.token === original) {
-            s.token = t;
-            await persistSession(s);
-        } }).finally(() => delete s.refresh);
-    }
-    await s.refresh;
-} return s.token?.access_token || null; }
-async function get(s, path, { privateData = false, allowEmptyList = false } = {}) { if (!client)
-    throw fail('Configurá TRAKT_CLIENT_ID antes de conectar o importar.', 503); const t = await access(s); if (privateData && !t)
-    throw fail('Conectá tu cuenta de Trakt.', 401); const r = await fetch(api + path, { headers: { 'Content-Type': 'application/json', 'trakt-api-version': '2', 'trakt-api-key': client, 'User-Agent': traktUserAgent, ...(t ? { Authorization: `Bearer ${t}` } : {}) }, signal: AbortSignal.timeout(25000) }); if (!r.ok) {
-    if (r.status === 429)
-        throw fail('Trakt alcanzó su límite de consultas. Intentá más tarde.', 429);
-    throw fail(`Trakt devolvió ${r.status}. ${r.status === 404 ? 'La lista no existe o no está disponible.' : r.status === 403 ? 'Revisá los permisos de tu app y de la lista.' : ''}`, r.status);
-} if (r.status === 204 && allowEmptyList)
-    return { data: [], headers: r.headers, noContent: true }; return { data: await readJSON(r, 'Trakt', path.split('?')[0]), headers: r.headers }; }
-async function pages(s, path, opts = {}) { const key = path; const cached = s.cache.get(key); if (cached && Date.now() - cached.at < 120000)
-    return cached.data; let all = []; for (let page = 1; page <= 1000; page++) {
-    const { data, headers, noContent } = await get(s, `${path}${path.includes('?') ? '&' : '?'}page=${page}&limit=100`, opts);
-    if (!Array.isArray(data))
-        throw fail('Respuesta inesperada de Trakt.', 502);
-    all.push(...data);
-    const count = Number(headers.get('x-pagination-page-count'));
-    if (noContent || (count > 0 ? page >= count : data.length < 100)) {
-        s.cache.set(key, { data: all, at: Date.now() });
-        return all;
-    }
-} throw fail('La lista supera el límite de paginación de esta versión.', 422); }
+const {token,access,get,pages} = createTraktClient({client,api,auth,traktUserAgent,persistSession});
 function normalize(row) { let type = row.type || (row.movie ? 'movie' : row.show ? 'show' : ''); if (!['movie', 'show'].includes(type))
     return null; const m = row[type]; if (!m?.ids?.trakt)
     return null; return { id: m.ids.trakt, tmdb: m.ids.tmdb, type, title: m.title, year: m.year, slug: m.ids.slug, runtime: m.runtime, rating: m.rating, listedAt: row.listed_at || row.created_at || null, genres: m.genres || [], overview: m.overview || '', released: m.released, poster: imageKey(m.images?.poster?.[0]), fanart: imageKey(m.images?.fanart?.[0]) }; }
@@ -566,29 +513,27 @@ const server = http.createServer(async (req, res) => {
             const verifier = random(), state = random();
             s.pending = { verifier, state, at: Date.now() };
             const q = new URLSearchParams({ response_type: 'code', client_id: client, redirect_uri: redirect, state, code_challenge: createHash('sha256').update(verifier).digest('base64url'), code_challenge_method: 'S256' });
+            if (u.searchParams.get('switch') === '1') q.set('prompt', 'login');
+            res.setHeader('Cache-Control', 'no-store');
             res.writeHead(302, { Location: auth + '/oauth/authorize?' + q });
             return res.end();
         }
         if (p === '/auth/callback') {
-            removeRoomMember(s);
             const v = s.pending;
-            delete s.pending;
+            if (v && u.searchParams.get('state') === v.state) delete s.pending;
             try {
                 if (!v || Date.now() - v.at > 600000 || u.searchParams.get('state') !== v.state || !u.searchParams.get('code'))
                     throw fail('Autorización cancelada o inválida.');
-                await revokeSession(s);
-                s.token = await token({ grant_type: 'authorization_code', code: u.searchParams.get('code'), redirect_uri: redirect, code_verifier: v.verifier });
-                s.cache.clear();
-                for (const [oldId, v] of sessions)
-                    if (v === s) {
-                        sessions.delete(oldId);
-                        break;
-                    }
+                const nextToken = await token({ grant_type: 'authorization_code', code: u.searchParams.get('code'), redirect_uri: redirect, code_verifier: v.verifier });
                 const newId = random();
-                s.id = newId;
-                delete s.persistentUntil;
-                await persistSession(s, true);
-                sessions.set(newId, s);
+                const nextSession = { id: newId, token: nextToken, cache: new Map(), last: Date.now() };
+                await persistSession(nextSession, true);
+                try { await revokeSession(s); } catch (e) { await revokeSession(nextSession).catch(()=>{}); throw e; }
+                removeRoomMember(s);
+                delete s.token;
+                s.cache.clear();
+                sessions.delete(s.id);
+                sessions.set(newId, nextSession);
                 res.setHeader('Set-Cookie', sessionCookie(newId, persistentSessions));
                 res.writeHead(302, { Location: '/?connected=1' });
             }
@@ -637,7 +582,7 @@ const server = http.createServer(async (req, res) => {
         if (p === '/api/club' && req.method === 'POST') {
             try {
                 const user = await accountIdentity(s);
-                return json(res, await clubAction(await database(), user, await body(req), id => tmdbDetail('movie', id)));
+                return json(res, await clubAction(createClubRepository(await database()), user, await body(req), id => tmdbDetail('movie', id)));
             }
             catch (e) {
                 if (e.status)
@@ -660,7 +605,7 @@ const server = http.createServer(async (req, res) => {
         if (p === '/api/match' && req.method === 'POST')
             return json(res, await matchAction(s, req));
         if (p === '/api/status')
-            return json(res, { configured: !!client, tmdbConfigured: !!tmdbToken, connected: !!s.token, databaseConfigured: !!process.env.DATABASE_URL, persistentSessions, version: '1.17.0' });
+            return json(res, { configured: !!client, tmdbConfigured: !!tmdbToken, connected: !!s.token, databaseConfigured: !!process.env.DATABASE_URL, persistentSessions, version: '1.17.1' });
         if (p === '/api/logout' && req.method === 'POST') {
             await revokeSession(s);
             removeRoomMember(s);

@@ -6,7 +6,8 @@
 <meta content="dark" name="color-scheme"/>
 <meta content="#1b141b" name="theme-color"/><link rel="icon" href="/icon.svg" type="image/svg+xml"/><link href="/manifest.webmanifest" rel="manifest"/><link href="/icon-192.png" rel="apple-touch-icon"/><title>Matiné — ¿Qué vemos hoy?</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap"/>
-<style>:root {
+<style>
+:root {
   --bg: var(--tone-10111a,#10111a);
   --panel: var(--tone-191b28,#191b28);
   --border: var(--tone-303346,#303346);
@@ -8046,7 +8047,9 @@ button, .primary, .secondary, .textbutton { font-weight: 600; }
   background: #ffffff08;
   color: #f8eee7;
 }
-</style><style>/* 1.5 — editorial skin. Separate from the legacy component rules so the palette
+
+</style><style>
+/* 1.5 — editorial skin. Separate from the legacy component rules so the palette
    and visual hierarchy can be maintained without modifying business logic. */
 :root {
   --shuffle-font: 'Manrope', 'Segoe UI', system-ui, sans-serif;
@@ -8266,7 +8269,9 @@ main#home { max-width:1320px; padding:32px clamp(18px,3vw,40px) 64px; }
 @media (max-width: 560px) {
   #agendaList .agenda-items { grid-template-columns: minmax(0, 1fr); }
 }
-</style><style>/* 1.5.3 — The home page is the design reference. Scope these rules to the
+
+</style><style>
+/* 1.5.3 — The home page is the design reference. Scope these rules to the
    secondary views: shared theme tokens, typography, actions and spacing. */
 .inner-page {
   --section-gap: clamp(18px, 3vw, 30px);
@@ -8536,7 +8541,9 @@ dialog.title-details[open],dialog.collection-dialog[open] { display:flex; flex-d
 #collections #continueSagas { grid-column:1/-1; justify-self:start; }
 #collections #refreshSagaPool[hidden] { display:none; }
 #seasonCinema .season-header { background-image:radial-gradient(ellipse at 80% 15%,color-mix(in srgb,var(--season-accent) 23%,transparent),transparent 55%),linear-gradient(100deg,var(--season-bg),var(--season-dark)); }
-</style><style>/* Retro themes: semantic tokens plus legacy component compatibility. */
+
+</style><style>
+/* Retro themes: semantic tokens plus legacy component compatibility. */
 :root[data-theme="velvet"] {
   --bg: #211015;
   --panel: #352027;
@@ -9608,11 +9615,13 @@ dialog.title-details[open],dialog.collection-dialog[open] { display:flex; flex-d
 @media(max-width:700px) { .theme-choices { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; } .theme-choice { padding:10px; } .theme-heading select { width:100%; } .mobile-nav a { font-size:10px; min-width:0; } .guide-grid { grid-template-columns:1fr; } }
 
 @media(min-width:980px) { .guide-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+
 </style>
 
 
 
-<style>/* Shared controls, disclosure and motion. */
+<style>
+/* Shared controls, disclosure and motion. */
 :root { --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23bcb1b8' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); }
 select:not([multiple]):not([size]) { appearance:none; background-image:var(--chevron)!important; background-repeat:no-repeat!important; background-position:right 12px center!important; background-size:16px!important; padding-right:36px!important; }
 .genre-picker>summary::after { content:''!important; width:16px; height:16px; flex:0 0 16px; background:var(--chevron) center/contain no-repeat; transform:none; }
@@ -9645,7 +9654,9 @@ button[data-loading=true]::before { content:''; display:inline-block; width:12px
 @media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; } }
 #nationalCinema .national-controls .searchable-picker.open-up .genre-options { top:auto;bottom:calc(100% + 6px); }
 .picker-option:hover { transform:none!important; }
-</style><style>/* Shared theme tokens keep the experience compatible with every palette. */
+
+</style><style>
+/* Shared theme tokens keep the experience compatible with every palette. */
 .symbolic-draw-ticket{display:flex;align-items:stretch;background:var(--accent);color:var(--bg);border-radius:9px;overflow:hidden;max-width:100%;margin:.75rem 0;box-shadow:0 7px 20px #0003;animation:ticket-arrival .35s ease-out}
 .ticket-copy{display:grid;gap:4px;flex:1;min-width:0;padding:11px 14px}.ticket-copy strong{overflow-wrap:anywhere;font-size:1rem}.ticket-copy small{font-size:.69rem;font-weight:700;letter-spacing:.035em}.ticket-stub{display:grid;place-content:center;text-align:center;padding:8px;border-left:2px dashed currentColor;font-size:.65rem;font-weight:800;min-width:65px}
 @keyframes ticket-arrival{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
@@ -9669,7 +9680,9 @@ button[data-loading=true]::before { content:''; display:inline-block; width:12px
 @media(prefers-reduced-motion:reduce){.screening-icon{animation:none}.screening-toggle,.screening-tip{transition:none!important;transform:none!important}}
 
 .screening-icon svg{display:block}.hero .resultcopy{overflow-wrap:anywhere}.screening-mode #home>.screening-controls{z-index:4}
-</style><style>/* Last layer: shared control repairs and retro personal space. */
+
+</style><style>
+/* Last layer: shared control repairs and retro personal space. */
 select:not([multiple]):not([size]),#nationalCinema .national-controls select:not([multiple]):not([size]),#seasonCinema select:not([multiple]):not([size]),.inner-page select:not([multiple]):not([size]){appearance:none!important;-webkit-appearance:none!important;background-image:var(--chevron)!important;background-repeat:no-repeat!important;background-position:right 12px center!important;background-size:16px!important;padding-right:36px!important;}
 .resultcopy>.textbutton,.resultcopy>.result-external{display:block;align-self:flex-start;width:max-content;max-width:100%;margin-top:10px;line-height:1.5}.resultcopy>.result-external{font-size:.85rem;margin-bottom:4px}.resultcopy>.textbutton{padding:5px 0;}
 .welcome-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 16px;margin:14px 0;background:linear-gradient(110deg,var(--panel),color-mix(in srgb,var(--accent) 10%,var(--panel)));border:1px dashed var(--accent);border-radius:12px}.welcome-banner[hidden]{display:none}.welcome-banner p{margin:3px 0}.retro-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.retro-section{padding:18px;margin:14px 0;min-width:0}.retro-section h3{margin:0 0 5px}.retro-section>summary{cursor:pointer;font-weight:750;font-size:1.1rem}.retro-section>summary+div{margin-top:12px}.vhs-shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px;padding:12px 6px 18px;border-bottom:8px solid color-mix(in srgb,var(--accent) 20%,var(--panel));box-shadow:0 8px 12px -8px #0008;}.vhs-case{display:flex;flex-direction:column;gap:5px;text-align:left;min-width:0;background:var(--bg);color:var(--fg);border:1px solid var(--border);border-radius:5px;padding:5px;box-shadow:4px 4px 0 color-mix(in srgb,var(--accent) 20%,var(--panel));}.vhs-case strong{font-size:.82rem;overflow-wrap:anywhere}.vhs-case small{color:var(--muted)}.vhs-art{aspect-ratio:2/3;position:relative;background:linear-gradient(150deg,var(--panel),var(--bg));overflow:hidden;border-radius:3px;display:grid;place-items:center}.vhs-art img{position:absolute;width:100%;height:100%;object-fit:cover}.vhs-spine{position:absolute;bottom:0;left:0;right:0;padding:5px;background:var(--bg);color:var(--accent);font-size:.62rem;font-weight:800;letter-spacing:.07em}.ticket-album{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:10px;margin:12px 0;max-height:420px;overflow:auto;padding:2px}.album-ticket{display:grid;gap:5px;align-content:start;background:var(--accent);color:var(--bg);padding:13px 18px;border-radius:8px;border-right:5px dotted var(--bg);overflow-wrap:anywhere;box-shadow:0 5px 12px #0003}.album-ticket small{font-size:.72rem;font-weight:650}.marquee{border:2px solid var(--accent);outline:1px dashed var(--accent2);outline-offset:-7px;background:linear-gradient(130deg,var(--panel),var(--bg));padding:22px;text-align:center;display:grid;gap:7px;border-radius:14px;box-shadow:0 0 24px color-mix(in srgb,var(--accent) 16%,transparent)}.marquee strong{color:var(--accent);font-size:1.25rem;overflow-wrap:anywhere}.marquee p{margin:0}.welcome-dialog{width:min(760px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:24px;border:1px solid var(--accent);background:var(--panel);color:var(--fg);border-radius:16px;box-shadow:0 20px 70px #0008}.welcome-dialog::backdrop{background:#0009}.welcome-dialog h2{margin:8px 0}.welcome-dialog .retro-actions{margin-top:18px}.profile-help{margin:8px 0 18px}.profile-help a{color:var(--accent)}
@@ -9712,6 +9725,7 @@ select:not([multiple]):not([size]),#nationalCinema .national-controls select:not
 #collections .shelf-actions button[hidden]{display:none!important}
 #collections .shelf-empty{grid-column:1/-1;min-width:0;color:var(--muted);padding:10px;line-height:1.4}
 #collections .browse-controls{align-items:center}
+
 </style></head>
   <body>
     <header>
@@ -9719,7 +9733,7 @@ select:not([multiple]):not([size]),#nationalCinema .national-controls select:not
       <nav aria-label="Navegación" class="topnav"><a data-view-link="roulette" href="#roulette">Sortear</a><a data-view-link="titleSearch" href="#titleSearch">Buscar</a><a data-view-link="collections" href="#collections">Explorar</a><a data-view-link="mySpace" href="#mySpace">Mi espacio</a><a data-view-link="together" href="#together">Club</a></nav>
       <div class="headright" id="guideAccount" tabindex="-1">
         <div class="account"><span class="status" id="mode"><i></i> Modo demo</span><a hidden="" id="profileLink" rel="noopener noreferrer" target="_blank"></a></div>
-        <button class="secondary" id="connect">Conectar Trakt <span aria-hidden="true">↗</span></button>
+        <button class="textbutton" id="switchTrakt" type="button" hidden>Cambiar cuenta</button><button class="secondary" id="connect">Conectar Trakt <span aria-hidden="true">↗</span></button>
       </div>
     </header>
     <main id="home">
@@ -10088,7 +10102,7 @@ select:not([multiple]):not([size]),#nationalCinema .national-controls select:not
           <h3>Bingo cinematográfico</h3>
           <div class="bingo-grid" id="bingoGrid"></div>
         </details>
-      </section></div></section><section id="profileSettings" data-profile-section="settings" hidden>        <details class="profile-section" id="subscriptionsPanel" data-guide-focus tabindex="-1">
+      </section></div></section><section id="profileSettings" data-profile-section="settings" hidden><details class="profile-section"><summary>Música y bandas sonoras</summary><label for="musicService">Servicio favorito</label><select id="musicService"><option value="spotify">Spotify</option><option value="tidal">TIDAL</option><option value="youtube">YouTube Music</option></select><p class="small muted">Abrimos una búsqueda en el servicio elegido. No hace falta conectar otra cuenta.</p></details>        <details class="profile-section" id="subscriptionsPanel" data-guide-focus tabindex="-1">
           <summary>Mis plataformas</summary><p class="small muted">Marcá los servicios que usás. El filtro de Matiné los combina (Argentina).</p>
           <div class="subscription-tools">
             <div><label for="subscriptionQuery">Buscar plataformas</label><input autocomplete="off" id="subscriptionQuery" placeholder="Netflix, MUBI…" type="search"/></div>
@@ -10179,7 +10193,8 @@ select:not([multiple]):not([size]),#nationalCinema .national-controls select:not
 </footer>
     <nav aria-label="Navegación móvil" class="mobile-nav"><a data-view-link="roulette" href="#roulette"><span aria-hidden="true"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="22"><path d="M12 3c0 5-4 9-9 9 5 0 9 4 9 9 0-5 4-9 9-9-5 0-9-4-9-9Z M20 2v4M18 4h4"></path></svg></span>Sortear</a><a data-view-link="titleSearch" href="#titleSearch"><span aria-hidden="true"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="22"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></svg></span>Buscar</a><a data-view-link="collections" href="#collections"><span aria-hidden="true"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="22"><circle cx="12" cy="12" r="9"></circle><path d="m15 9-2 4-4 2 2-4z"></path></svg></span>Explorar</a><a data-view-link="mySpace" href="#mySpace"><span aria-hidden="true"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="22"><circle cx="12" cy="8" r="4"></circle><path d="M4 21v-2a8 8 0 0 1 16 0v2"></path></svg></span>Mi espacio</a><a data-view-link="together" href="#together"><span aria-hidden="true"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="22"><circle cx="9" cy="8" r="3.5"></circle><path d="M2 21v-2a7 7 0 0 1 14 0v2M16 5a4 4 0 0 1 0 8M18 15a6 6 0 0 1 4 6"></path></svg></span>Club</a></nav>
   <dialog id="welcomeDialog" class="welcome-dialog" aria-describedby="welcomeText" aria-labelledby="welcomeTitle"><span class="eyebrow">TU PRIMERA FUNCIÓN</span><h2 id="welcomeTitle">Prepará tu Matiné.</h2><p id="welcomeText">Elegí lo que quieras, sin salir de esta pantalla. Todo es opcional y podés cambiarlo después.</p><div id="welcomeSettings"></div><label class="compact-check"><input type="checkbox" id="welcomeOnly"/> Usar mis plataformas en el sorteo general</label><p id="welcomeAccountNote" class="small muted"></p><div class="retro-actions"><button class="primary" id="welcomeNext" type="button">Empezar a sortear</button><button class="secondary" id="welcomeAction" type="button">Guardar y conectar Trakt ↗</button><button class="textbutton" id="welcomeClose" type="button">Cerrar</button></div><p class="small muted">Podés cambiar estas opciones en Mi espacio → Configuración y ajustar los filtros en Sortear. La guía de uso está al pie de la página.</p></dialog>
-<script>(function (global) {
+<script>
+(function (global) {
     const key = x => `${x.type}:${x.id}`;
     const identity = x => x.tmdb ? `${x.type}:tmdb-${x.tmdb}` : key(x);
     const hasSeen = (x, watched) => watched.has(key(x)) || watched.has(identity(x));
@@ -10235,8 +10250,10 @@ select:not([multiple]):not([size]),#nationalCinema .national-controls select:not
     }
     global.ShuffleLogic = { sequentialNext, nationalCatalogueProgress, nationalMilestone, warningEligible, mergeSagaPool, pushPrevious, nationalPreferences, verifiedMetadata, sagaProgress, sagaCandidates, collectionCandidates, collectionPick, key, unique, candidates, resumeCandidates, nextUnseen, pick, hasSeen, identity };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
+
 </script>
-<script>(function (g) {
+<script>
+(function (g) {
     const raw = [
         ['avengers', 'Avengers', 'saga', 'Orden de estreno · 4 películas', 'linear-gradient(120deg,#1e3560,#422b65)', [['movie', 'The Avengers', 2012, 24428], ['movie', 'Avengers: Age of Ultron', 2015, 99861], ['movie', 'Avengers: Infinity War', 2018, 299536], ['movie', 'Avengers: Endgame', 2019, 299534]]],
         ['lotr', 'El Señor de los Anillos', 'saga', 'Trilogía original · orden de estreno', 'linear-gradient(120deg,#354950,#63583a)', [['movie', 'The Lord of the Rings: The Fellowship of the Ring', 2001, 120], ['movie', 'The Lord of the Rings: The Two Towers', 2002, 121], ['movie', 'The Lord of the Rings: The Return of the King', 2003, 122]]],
@@ -10251,8 +10268,10 @@ select:not([multiple]):not([size]),#nationalCinema .national-controls select:not
     ];
     g.ShuffleGroups = raw.map(([id, name, kind, description, gradient, rows, provider]) => ({ id, name, kind, description, gradient, provider, items: rows.map(([type, title, year, tmdb]) => ({ type, title, year, tmdb })) }));
 })(globalThis);
+
 </script>
-<script>/* Presentation helpers: no network, authentication, or application state. */
+<script>
+/* Presentation helpers: no network, authentication, or application state. */
 (function (global) {
     'use strict';
     const palettes = {
@@ -10481,8 +10500,10 @@ select:not([multiple]):not([size]),#nationalCinema .national-controls select:not
     }
     global.RandomPresentation = { flagIcon, applyCountry, metric, insights, months, agenda };
 })(globalThis);
+
 </script>
-<script>/* Independent seasonal discovery. Public catalogue only; account history is read on draw. */
+<script>
+/* Independent seasonal discovery. Public catalogue only; account history is read on draw. */
 (function (global) {
     'use strict';
     const themes = {
@@ -10542,15 +10563,18 @@ select:not([multiple]):not([size]),#nationalCinema .national-controls select:not
         return;
     } drawing = true; update(); try { if (!rows.length)
         await load(); if (version !== run || account.epoch !== deps.account().epoch)
-        return; const eligible = () => rows.filter(x => !deps.blocked(x) && (!unseen || !deps.seen(x, account.watched)) && !drawn.has(deps.identity(x))); let candidates = eligible(); for (let i = 0; i < 3 && !candidates.length && more; i++) {
-        await load(true);
-        if (version !== run || account.epoch !== deps.account().epoch)
-            return;
-        candidates = eligible();
-    } if (!candidates.length) {
+        return; const eligible = () => rows.filter(x => !deps.blocked(x) && (!unseen || !deps.seen(x, account.watched)) && !drawn.has(deps.identity(x))); let candidates = []; if (deps.configured()) {
+        for (let i = 0; i < 4 && !candidates.length; i++) {
+            const d = await deps.api('/api/seasonal?' + new URLSearchParams({season:selected(), random:'1'}));
+            if (version !== run || account.epoch !== deps.account().epoch) return;
+            candidates = d.items.filter(x => !deps.blocked(x) && (!unseen || !deps.seen(x, account.watched)) && !drawn.has(deps.identity(x)));
+        }
+    } else candidates = eligible();
+    if (!candidates.length) candidates = eligible();
+    if (!candidates.length) {
         $('seasonStatus').textContent = 'No hay otro título compatible en las páginas cargadas.';
         return;
-    } const x = candidates[Math.floor(Math.random() * candidates.length)]; last = deps.identity(x); drawn.add(last); deps.onDraw?.(x); renderResult(x); $('seasonStatus').textContent = ''; if (inDetail && deps.detailOpen()) deps.open(x, $('seasonDraw'), true); } finally { if (version === run) { drawing = false; update(); if (inDetail) $('seasonDetailStatus').textContent = $('seasonStatus').textContent; } } }
+    } const x = candidates[Math.floor(Math.random() * candidates.length)]; last = deps.identity(x); drawn.add(last); deps.onDraw?.(x); renderResult(x); $('seasonStatus').textContent = ''; if (inDetail && deps.detailOpen()) deps.open(x, $('seasonDraw'), true); } catch(e) { if (version === run) $('seasonStatus').textContent = e.message; } finally { if (version === run) { drawing = false; update(); if (inDetail) $('seasonDetailStatus').textContent = $('seasonStatus').textContent; } } }
     function renderResult(x) { MatineUI.discoveryCard($('seasonResult'),x,{card:deps.card,open:(item,trigger)=>deps.open(item,trigger,true)}); }
     function resetAccount() { last = null; auth = null; if (deps) {
         reset(); $('seasonUnseen').checked = false;
@@ -10578,8 +10602,10 @@ select:not([multiple]):not([size]),#nationalCinema .national-controls select:not
     } }
     global.RandomSeasonal = { init, refresh, resetAccount, defaultSeason };
 })(globalThis);
+
 </script>
-<script>/* Regional theatrical listings. No private data, no new credentials. */
+<script>
+/* Regional theatrical listings. No private data, no new credentials. */
 (function (global) {
     'use strict';
     const $ = id => document.getElementById(id);
@@ -10677,8 +10703,10 @@ select:not([multiple]):not([size]),#nationalCinema .national-controls select:not
     }
     global.ShuffleCinema = { init, refresh };
 })(globalThis);
+
 </script>
-<script>async function api(path, opts = {}) { const r = await fetch(path, { ...opts, cache: 'no-store', headers: { 'Content-Type': 'application/json', ...opts.headers } }); let d; try {
+<script>
+async function api(path, opts = {}) { const r = await fetch(path, { ...opts, cache: 'no-store', headers: { 'Content-Type': 'application/json', ...opts.headers } }); let d; try {
     const raw = await r.text();
     if (!raw.trim())
         throw Error('empty');
@@ -10688,8 +10716,10 @@ catch {
     throw Error(`El servidor devolvió una respuesta vacía o incompleta (HTTP ${r.status}).`);
 } if (!r.ok)
     throw Error(d.error || `Error ${r.status}`); return d; }
+
 </script>
-<script>/* Shared presentation helpers: no credentials or personal data stored. */
+<script>
+/* Shared presentation helpers: no credentials or personal data stored. */
 (function(global){
   const palettes = new Map();
   function palette(url) {
@@ -10714,8 +10744,10 @@ catch {
   function discoveryCard(box,x,{card,open,after}={}){box.replaceChildren();box.hidden=false;const art=card?card(x):mediaCard(x,{open});art.onclick=()=>open?.(x,art);const copy=node('div','national-copy');copy.append(node('strong','',x.title),node('p','small muted',[x.year,x.runtime?x.runtime+' min':'',x.rating?'★ '+Number(x.rating).toFixed(1):''].filter(Boolean).join(' · ')),node('p','small',x.overview||'Sin sinopsis disponible.'));const actions=node('div','season-result-actions'),detail=node('button','secondary','Ver ficha');detail.type='button';detail.onclick=()=>open?.(x,detail);actions.append(detail);copy.append(actions);after?.(copy,x);box.append(art,copy);}
   global.MatineUI={applyPalette,skeleton,mediaCard,discoveryCard};
 })(globalThis);
+
 </script>
-<script>// Shared immutable catalogue: browser preferences and server validation.
+<script>
+// Shared immutable catalogue: browser preferences and server validation.
 (function(g){
   g.MatineThemes = Object.freeze([
   {
@@ -10900,8 +10932,10 @@ catch {
   }
 ].map(Object.freeze));
 })(globalThis);
+
 </script>
-<script>/* UI-only guide and palette previews. */
+<script>
+/* UI-only guide and palette previews. */
 (function(g){
   function mountThemes(select, container, onChange) {
     select.replaceChildren(); container.replaceChildren();
@@ -10930,8 +10964,10 @@ catch {
   }
   g.MatineGuide={mountThemes,markTheme,mountGuide,selectProfile,revealProfile,openTarget};
 })(globalThis);
+
 </script>
-<script>/* Presentation only: the existing draw engine and account state remain authoritative. */
+<script>
+/* Presentation only: the existing draw engine and account state remain authoritative. */
 (function(g){
  const byId=id=>document.getElementById(id);
  const dateLabel=(date=new Date())=>new Intl.DateTimeFormat('es-AR',{day:'2-digit',month:'short',year:'numeric'}).format(date);
@@ -10943,8 +10979,10 @@ catch {
  function mount(){byId('enterScreening').addEventListener('click',()=>setMode(true));byId('exitScreening').addEventListener('click',()=>setMode(false));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&enabled&&!document.querySelector('dialog[open]'))setMode(false);});}
  g.MatineExperience={ticket,loading,member,mount,leave:()=>setMode(false,{focus:false}),dateLabel};
 })(globalThis);
+
 </script>
-<script>/* Personal cinema shelf. Artwork uses the existing bounded TMDB endpoint; album stays local. */
+<script>
+/* Personal cinema shelf. Artwork uses the existing bounded TMDB endpoint; album stays local. */
 (function(g){
  const $=id=>document.getElementById(id), node=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;};
  const LIMIT=100, prefix='matine-ticket-album:';
@@ -10975,8 +11013,10 @@ catch {
  function mount(state,open,goView,artLoader){getState=state;openDetail=open;loadArt=artLoader;const change=()=>{page=0;query=$('vhsQuery').value;kind=$('vhsType').value;refresh();};$('vhsQuery').addEventListener('input',change);$('vhsType').addEventListener('change',change);$('vhsPrev').onclick=()=>{page--;refresh();};$('vhsNext').onclick=()=>{page++;refresh();};$('vhsRetry').onclick=()=>{$('vhsRetry').hidden=true;for(const [key,value] of artwork)if(!value.poster)artwork.delete(key);shelfKey='';refresh();};$('clearTicketAlbum').onclick=()=>{const k=scope();if(k&&confirm('¿Borrar todas las entradas de este álbum local?')){if(write(k,[])){lastKey='';refresh();}else $('albumStatus').textContent='No se pudo borrar el álbum.';}};}
  g.MatineVideoclub={entry,read,write,record,refresh,mount,safePoster,artKey,filterItems};
 })(globalThis);
+
 </script>
-<script>/* Welcome edits the real preference controls in place, then restores their DOM positions. */
+<script>
+/* Welcome edits the real preference controls in place, then restores their DOM positions. */
 (function(g){
  const KEY='matine:welcome:v3', PANELS=['subscriptionsPanel','appearance','contentPreferences'];
  function initialStatus(saved,previous){return saved==='done'||previous?.status==='done'?'done':'new';}
@@ -10997,8 +11037,23 @@ catch {
  }
  g.MatineOnboarding={mount,initialStatus,updateAccount:()=>refresh(),ready:()=>ready()};
 })(globalThis);
+
 </script>
-<script>'use strict';
+<script>
+function store(key, value) { try {
+    localStorage.setItem(key, JSON.stringify(value));
+}
+catch { } }
+function readStore(key, fallback) { try {
+    return JSON.parse(localStorage.getItem(key)) ?? fallback;
+}
+catch {
+    return fallback;
+} }
+
+</script>
+<script>
+'use strict';
 const $ = id => document.getElementById(id), L = globalThis.ShuffleLogic;
 const demoRows = [['movie', 1, 'Interstellar', 2014, 169, 8.8, ['science-fiction', 'drama'], 'Un grupo de exploradores viaja más allá de la galaxia en busca de un futuro para la humanidad.'], ['movie', 2, 'Arrival', 2016, 116, 8.1, ['science-fiction', 'drama'], 'Una lingüista intenta comunicarse con visitantes de otro mundo.'], ['show', 3, 'Severance', 2022, 0, 8.8, ['science-fiction', 'thriller'], 'Un procedimiento separa los recuerdos laborales de la vida personal.'], ['movie', 4, 'The Grand Budapest Hotel', 2014, 99, 8.1, ['comedy', 'drama'], 'Las aventuras de un conserje y su protegido en un hotel europeo.'], ['show', 5, 'The Bear', 2022, 0, 8.3, ['drama', 'comedy'], 'Un chef vuelve a Chicago para dirigir el negocio familiar.'], ['movie', 6, 'Past Lives', 2023, 106, 7.9, ['romance', 'drama'], 'Dos amigos de infancia se reencuentran después de muchos años.'], ['movie', 7, 'Parasite', 2019, 132, 8.5, ['thriller', 'drama'], 'Dos familias de mundos muy distintos terminan entrelazadas.'], ['show', 8, 'Dark', 2017, 0, 8.8, ['science-fiction', 'thriller'], 'La desaparición de un niño revela secretos de un pequeño pueblo.'], ['movie', 9, 'Dune: Part Two', 2024, 166, 8.6, ['science-fiction', 'adventure'], 'Paul Atreides enfrenta una decisión que cambiará el destino del universo.'], ['movie', 10, 'Aftersun', 2022, 102, 7.7, ['drama'], 'Una mujer recuerda unas vacaciones con su padre.'], ['show', 11, 'Fleabag', 2016, 0, 8.6, ['comedy', 'drama'], 'Una joven londinense intenta navegar su vida y sus vínculos.'], ['movie', 12, 'Knives Out', 2019, 130, 7.9, ['mystery', 'comedy'], 'Un detective investiga una muerte en una familia excéntrica.']];
 const demoItems = demoRows.map(([type, id, title, year, runtime, rating, genres, overview]) => ({ type, id, title, year, runtime, rating, genres, overview, listedAt: new Date(Date.now() - (id % 2 ? 240 : 90) * 86400000).toISOString() }));
@@ -11188,6 +11243,7 @@ function render() {
     $('historyStatus').textContent = connected ? (historyReady ? ($('unseen').checked ? 'Excluye lo visto en Trakt' : 'Incluye títulos ya vistos') : (syncing ? ($('unseen').checked ? 'Sincronizando historial… esperá o desactivá el filtro' : 'Sincronizando historial… puede incluir vistos') : ($('unseen').checked ? 'Historial no disponible · reintentá o desactivá el filtro' : 'Historial no disponible · puede incluir vistos'))) : demo ? 'Historial de ejemplo' : 'Sin cuenta: no podemos excluir títulos vistos';
     $('connect').textContent = connected ? 'Cerrar sesión' : 'Conectar Trakt ↗';
     $('connect').disabled = busy || loadCount > 0;
+    $('switchTrakt').hidden = !configured || demo; $('switchTrakt').disabled = busy || loadCount > 0;
     $('refresh').hidden = !connected;
     $('refresh').disabled = syncing;
     $('syncNotice').hidden = !syncing && !syncError;
@@ -11613,6 +11669,7 @@ $('countryAdd').onclick = () => { const c = $('countrySelect').value; if (countr
     renderCountries();
     render();
 } };
+$('switchTrakt').onclick = () => { if (!configured || busy || loadCount) return; if (connected && !confirm('¿Conectar otra cuenta de Trakt?')) return; location.href = '/auth/start?switch=1'; };
 $('connect').addEventListener('click', async () => { if (busy || loadCount || $('connect').disabled)
     return; if (location.protocol === 'file:' || !configured) {
     notice('Para conectar tu cuenta, configurá el servidor con un Client ID de Trakt. Consultá el README incluido en el ZIP.');
@@ -12279,25 +12336,15 @@ for (let y = new Date().getFullYear(); y >= 1870; y--)
 $('catalogYear').onchange = () => { if (externalModes.has(discoveryMode))
     chooseMode(discoveryMode, true); };
 $('toggleFilters').onclick = () => { const open = $('toggleFilters').getAttribute('aria-expanded') === 'true'; $('toggleFilters').setAttribute('aria-expanded', String(!open)); $('toggleFilters').textContent = open ? 'Mostrar filtros' : 'Ocultar filtros'; $('filterBody').classList.toggle('mobile-open', !open); };
-function store(key, value) { try {
-    localStorage.setItem(key, JSON.stringify(value));
-}
-catch { } }
-function readStore(key, fallback) { try {
-    return JSON.parse(localStorage.getItem(key)) ?? fallback;
-}
-catch {
-    return fallback;
-} }
 function loadPreferences() { if (!profile?.username)
     return; const key = 'shuffle8:' + profile.username.toLowerCase(); if (prefKey === key)
-    return; prefKey = key; savedHistoryKey = key + ':history'; const p = readStore(key, {}); setWarningPrefs(p); applyTheme(p.theme); setNationalPrefs({ ...p, nationalCountry: 'AR' }); subscriptionIds = new Set((Array.isArray(p.subs) ? p.subs : []).filter(x => /^\d+$/.test(String(x))).map(String)); excludedCountries = new Set((Array.isArray(p.countries) ? p.countries : []).filter(c => countryCodes.includes(c))); renderCountries(); $('completeOnly').checked = !!p.complete; onlyPreferred = !!p.only; $('subOnly').checked = onlyPreferred && subscriptionIds.size > 0; history = readStore(savedHistoryKey, []); if (!Array.isArray(history))
+    return; prefKey = key; savedHistoryKey = key + ':history'; const p = readStore(key, {}); setMusicService(p.musicService); setWarningPrefs(p); applyTheme(p.theme); setNationalPrefs({ ...p, nationalCountry: 'AR' }); subscriptionIds = new Set((Array.isArray(p.subs) ? p.subs : []).filter(x => /^\d+$/.test(String(x))).map(String)); excludedCountries = new Set((Array.isArray(p.countries) ? p.countries : []).filter(c => countryCodes.includes(c))); renderCountries(); $('completeOnly').checked = !!p.complete; onlyPreferred = !!p.only; $('subOnly').checked = onlyPreferred && subscriptionIds.size > 0; history = readStore(savedHistoryKey, []); if (!Array.isArray(history))
     history = []; blockedMedia = validBlocked(p.blocked); renderBlocked(); renderSubscriptions(); cloudAccount = ''; cloudRevision = null; cloudConflict = false; cloudLast = ''; if (cloudConfigured)
     loadCloud(); }
 function persistHistory() { if (savedHistoryKey && connected && profile) {
     store(savedHistoryKey, mediaSummary(history, 50));
     queueCloud();
-} }
+} else if (!connected && !demo) store('matine:guest-history', mediaSummary(history, 50)); }
 function savePrefs() { if (prefKey && connected && profile) {
     store(prefKey, preferenceData());
     queueCloud();
@@ -12350,7 +12397,9 @@ function applyTheme(t) { visualTheme = validThemes.includes(t) ? t : 'tinto'; do
 function chooseTheme(t) { applyTheme(t); if (!connected) store('random-media-guest-theme', visualTheme); savePrefs(); }
 MatineGuide.mountThemes($('themeSelect'), $('themeChoices'), chooseTheme);
 $('themeSelect').onchange = () => chooseTheme($('themeSelect').value);
-function preferenceData() { return { avoidWarnings: [...avoidWarnings], avoidUnknown, nationalCountry, nationalGoal, blocked: blockedMedia, subs: [...subscriptionIds], complete: $('completeOnly').checked, only: onlyPreferred, countries: [...excludedCountries], theme: visualTheme }; }
+function setMusicService(v) { $('musicService').value = ['spotify','tidal','youtube'].includes(v) ? v : 'spotify'; }
+$('musicService').onchange = () => { savePrefs(); resultRender(); };
+function preferenceData() { return { musicService: $('musicService').value, avoidWarnings: [...avoidWarnings], avoidUnknown, nationalCountry, nationalGoal, blocked: blockedMedia, subs: [...subscriptionIds], complete: $('completeOnly').checked, only: onlyPreferred, countries: [...excludedCountries], theme: visualTheme }; }
 $('exportPrefs').onclick = () => { const blob = new Blob([JSON.stringify({ format: 'shuffle-preferences-v1', ...preferenceData() }, null, 2)], { type: 'application/json' }); const url = URL.createObjectURL(blob); const a = elem('a'); a.href = url; a.download = 'shuffle-preferencias.json'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); $('backupStatus').textContent = 'Archivo generado. Guardalo en un lugar seguro.'; };
 $('importPrefs').onclick = () => { $('prefFile').click(); };
 $('prefFile').onchange = async () => { const f = $('prefFile').files[0]; $('prefFile').value = ''; if (!f)
@@ -12369,6 +12418,7 @@ $('prefFile').onchange = async () => { const f = $('prefFile').files[0]; $('pref
     $('completeOnly').checked = p.complete;
     onlyPreferred = p.only && subscriptionIds.size > 0;
     applyTheme(p.theme);
+    setMusicService(p.musicService);
     setNationalPrefs(p);
     setWarningPrefs(p);
     if (Array.isArray(p.blocked))
@@ -12467,7 +12517,7 @@ function appendContentWarnings(copy, x, { blind = false } = {}) {
         } };
     }
 }
-function appendResultActions(copy, x) { appendContentWarnings(copy, x); const actions = elem('div', 'result-actions'); const soundtrack = elem('a', 'secondary soundtrack-link', '♫ Soundtrack · Spotify ↗'); soundtrack.href = 'https://open.spotify.com/search/' + encodeURIComponent([x.originalTitle || x.title, x.year, 'soundtrack'].filter(Boolean).join(' ')); soundtrack.target = '_blank'; soundtrack.rel = 'noopener noreferrer'; soundtrack.title = 'Buscar álbumes y playlists; no necesariamente oficiales'; actions.append(soundtrack); let availability = null; if (x.availabilityKnown) {
+function appendResultActions(copy, x) { appendContentWarnings(copy, x); const actions = elem('div', 'result-actions'); const music = {spotify:['Spotify','https://open.spotify.com/search/'],tidal:['TIDAL','https://tidal.com/search?q='],youtube:['YouTube Music','https://music.youtube.com/search?q=']}[$('musicService').value] || ['Spotify','https://open.spotify.com/search/']; const soundtrack = elem('a', 'secondary soundtrack-link', '♫ Soundtrack · '+music[0]+' ↗'); soundtrack.href = music[1] + encodeURIComponent([x.originalTitle || x.title, x.year, 'soundtrack'].filter(Boolean).join(' ')); soundtrack.target = '_blank'; soundtrack.rel = 'noopener noreferrer'; soundtrack.title = 'Buscar álbumes y playlists; no necesariamente oficiales'; actions.append(soundtrack); let availability = null; if (x.availabilityKnown) {
     const p = elem('div', 'availability-line');
     const where = elem('span', 'availability-label', 'Dónde ver');
     const region = elem('sup', 'region-code', 'AR');
@@ -12642,6 +12692,7 @@ async function loadCloud(manual = false) { if (!cloudConfigured || !connected ||
             return;
         }
         const p = d.data;
+        setMusicService(p.musicService);
         setWarningPrefs(p);
         setNationalPrefs({ nationalCountry, nationalGoal: p.nationalGoal ?? nationalGoal });
         subscriptionIds = new Set(p.subs || []);
@@ -13438,13 +13489,13 @@ ShuffleCinema.init({ api, card: nationalCard, configured: () => tmdbConfigured, 
         closeGroup();
         demo = false;
         connected = !!s.connected;
-        if (!connected) restoreGuestPrefs();
         historyReady = false;
         sources = [];
         watched.clear();
         resumeItems = [];
         collections = {};
         history = [];
+        if (!connected) restoreGuestPrefs();
         current = null;
         $('unseen').checked = connected;
         sourceRender();
@@ -13482,10 +13533,12 @@ catch (e) {
     notice('No se pudo consultar el servidor: ' + e.message + ' · Los datos de ejemplo no son tu cuenta.');
 } })();
 
-function restoreGuestPrefs(){const p=readStore('matine:guest-prefs',{}); subscriptionIds=new Set((Array.isArray(p.subs)?p.subs:[]).filter(x=>/^\d+$/.test(String(x))).map(String).slice(0,20)); onlyPreferred=!!p.only&&subscriptionIds.size>0; excludedCountries=new Set((Array.isArray(p.countries)?p.countries:[]).filter(c=>countryCodes.includes(c))); setWarningPrefs(p); blockedMedia=validBlocked(p.blocked); $('completeOnly').checked=!!p.complete; applyTheme(p.theme||readStore('random-media-guest-theme','tinto')); renderCountries();renderBlocked();renderSubscriptions();}
+function restoreGuestPrefs(){history=readStore('matine:guest-history',[]);if(!Array.isArray(history))history=[];const p=readStore('matine:guest-prefs',{}); setMusicService(p.musicService); subscriptionIds=new Set((Array.isArray(p.subs)?p.subs:[]).filter(x=>/^\d+$/.test(String(x))).map(String).slice(0,20)); onlyPreferred=!!p.only&&subscriptionIds.size>0; excludedCountries=new Set((Array.isArray(p.countries)?p.countries:[]).filter(c=>countryCodes.includes(c))); setWarningPrefs(p); blockedMedia=validBlocked(p.blocked); $('completeOnly').checked=!!p.complete; applyTheme(p.theme||readStore('random-media-guest-theme','tinto')); renderCountries();renderBlocked();renderSubscriptions();}
 function applyGuestUI(){const guest=!connected&&!demo; document.documentElement.classList.toggle('guest-mode',guest);for(const e of document.querySelectorAll('[data-trakt-only]'))e.hidden=guest;for(const id of ['guestActivity','guestClub','guestLibrary'])$(id).hidden=!guest;for(const e of document.querySelectorAll('[data-guest-connect]')){e.disabled=!configured||$('connect').disabled;e.title=!configured?'Conexión con Trakt no disponible':'';e.onclick=()=>$('connect').click();}for(const mode of ['lists','resume']){const b=document.querySelector('[data-mode="'+mode+'"]');if(b){b.disabled=guest||busy||loadCount>0;b.title=guest?'Conectá Trakt para usar esta opción':'';}const o=[...$('mobileSource').options].find(x=>x.value===mode);if(o)o.disabled=guest;}for(const v of ['forgotten','recommended']){const o=[...$('quickPreset').options].find(x=>x.value===v);if(o)o.disabled=guest;}for(const id of ['unseen','nationalUnseen','seasonUnseen','groupUnseen']){const e=$(id);if(guest){e.checked=false;e.disabled=true;}const label=e.closest('label');if(label){label.classList.toggle('requires-trakt',guest);label.title=guest?'Conectá Trakt para excluir títulos vistos':'';}}if(guest){$('nextGroup').hidden=true;$('historyStatus').textContent='';}if(typeof MatineOnboarding!=='undefined')MatineOnboarding.updateAccount();}
+
 </script>
-<script>(function(){
+<script>
+(function(){
  const items={eligiblePool:'Mostrar muestra de títulos elegibles',guideFilters:'Filtros del sorteo',quickPreset:'Selector de ánimo',nationalResult:'Resultado de cine por país',seasonResult:'Resultado de temporada',nationalCinema:'Cine por país',seasonCinema:'Temporadas',cinemaFeature:'Cartelera',sagaSuggestion:'Resultado de colección',groupPanel:'Detalle de colección'};
  const controls=new Map();
  const key='matine:visible-sections:v1'; let prefs={}; try{prefs=JSON.parse(localStorage.getItem(key)||'{}')||{};}catch{}
@@ -13500,6 +13553,7 @@ function applyGuestUI(){const guest=!connected&&!demo; document.documentElement.
  globalThis.MatineRefinement={reveal(id){const c=controls.get(id);if(c&&!c.checked){c.checked=true;c.onchange();}else apply(id,true);}};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
 })();
+
 </script>
 </body>
 </html>

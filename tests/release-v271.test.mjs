@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createCatalogueService} from '../src/application/catalogue-service.mjs';
+import {createTraktClient} from '../src/infrastructure/trakt/client.mjs';
+import {createClubRepository} from '../src/infrastructure/postgres/club-repository.mjs';
+import {clubAction} from '../src/application/club-service.mjs';
+import {validatePreferences} from '../src/domain/preferences.mjs';
+import {weekKey} from '../src/domain/club.mjs';
+test('specials can draw from a random page beyond the first page',async()=>{const calls=[];const s=createCatalogueService({tmdb:async(path,p)=>{calls.push(p);return path.includes('keyword')?{results:[{id:1,name:p.query}]}:{total_pages:20,results:[{id:Number(p.page)}]};},released:()=>true,tmdbRow:x=>x});const d=await s.seasonalCatalogue(new URL('http://local/?season=christmas&random=1'),()=>0.75);assert.equal(d.page,16);assert.equal(d.items[0].id,16);assert.equal(calls.at(-1).page,'16');});
+test('Trakt exchange uses PKCE and auth host without client secret',async()=>{let request;const c=createTraktClient({client:'test',auth:'https://auth.trakt.tv',fetch:async(url,opts)=>{request={url,body:JSON.parse(opts.body)};return Response.json({access_token:'test',expires_in:100});}});await c.token({grant_type:'authorization_code',code:'example',code_verifier:'verifier',redirect_uri:'https://example.org/auth/callback'});assert.equal(request.url,'https://auth.trakt.tv/oauth/token');assert.equal(request.body.code_verifier,'verifier');assert.equal(request.body.client_secret,undefined);});
+test('music preference is validated',()=>{for(const musicService of ['spotify','tidal','youtube'])assert.equal(validatePreferences({revision:0,data:{musicService}},new Set()).musicService,musicService);assert.equal(validatePreferences({revision:0,data:{musicService:'invalid'}},new Set()).musicService,'spotify');});
+test('club view rolls over the week without database coupling',async()=>{const g={id:'a'.repeat(24),name:'Club',owner:'u:1',members:[{id:'u:1',name:'test'}],week:'2020-01-01',choices:[],votes:{},ratings:{}};const repository={ensure:async()=>{},transaction:async f=>f({lock:async()=>g,save:async()=>{}})};const r=await clubAction(repository,{ids:{trakt:1},username:'test'},{action:'view',id:g.id});assert.equal(r.group.week,weekKey());});
+test('club repository rolls back and releases connections on failure',async()=>{const queries=[];const r=createClubRepository({connect:async()=>({query:async q=>{queries.push(q);},release:()=>queries.push('release')})});await assert.rejects(r.transaction(async()=>{throw Error('failure');}));assert.deepEqual(queries,['BEGIN','ROLLBACK','release']);});

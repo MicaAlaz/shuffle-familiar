@@ -188,6 +188,7 @@ function render() {
     $('historyStatus').textContent = connected ? (historyReady ? ($('unseen').checked ? 'Excluye lo visto en Trakt' : 'Incluye títulos ya vistos') : (syncing ? ($('unseen').checked ? 'Sincronizando historial… esperá o desactivá el filtro' : 'Sincronizando historial… puede incluir vistos') : ($('unseen').checked ? 'Historial no disponible · reintentá o desactivá el filtro' : 'Historial no disponible · puede incluir vistos'))) : demo ? 'Historial de ejemplo' : 'Sin cuenta: no podemos excluir títulos vistos';
     $('connect').textContent = connected ? 'Cerrar sesión' : 'Conectar Trakt ↗';
     $('connect').disabled = busy || loadCount > 0;
+    $('switchTrakt').hidden = !configured || demo; $('switchTrakt').disabled = busy || loadCount > 0;
     $('refresh').hidden = !connected;
     $('refresh').disabled = syncing;
     $('syncNotice').hidden = !syncing && !syncError;
@@ -613,6 +614,7 @@ $('countryAdd').onclick = () => { const c = $('countrySelect').value; if (countr
     renderCountries();
     render();
 } };
+$('switchTrakt').onclick = () => { if (!configured || busy || loadCount) return; if (connected && !confirm('¿Conectar otra cuenta de Trakt?')) return; location.href = '/auth/start?switch=1'; };
 $('connect').addEventListener('click', async () => { if (busy || loadCount || $('connect').disabled)
     return; if (location.protocol === 'file:' || !configured) {
     notice('Para conectar tu cuenta, configurá el servidor con un Client ID de Trakt. Consultá el README incluido en el ZIP.');
@@ -1281,13 +1283,13 @@ $('catalogYear').onchange = () => { if (externalModes.has(discoveryMode))
 $('toggleFilters').onclick = () => { const open = $('toggleFilters').getAttribute('aria-expanded') === 'true'; $('toggleFilters').setAttribute('aria-expanded', String(!open)); $('toggleFilters').textContent = open ? 'Mostrar filtros' : 'Ocultar filtros'; $('filterBody').classList.toggle('mobile-open', !open); };
 function loadPreferences() { if (!profile?.username)
     return; const key = 'shuffle8:' + profile.username.toLowerCase(); if (prefKey === key)
-    return; prefKey = key; savedHistoryKey = key + ':history'; const p = readStore(key, {}); setWarningPrefs(p); applyTheme(p.theme); setNationalPrefs({ ...p, nationalCountry: 'AR' }); subscriptionIds = new Set((Array.isArray(p.subs) ? p.subs : []).filter(x => /^\d+$/.test(String(x))).map(String)); excludedCountries = new Set((Array.isArray(p.countries) ? p.countries : []).filter(c => countryCodes.includes(c))); renderCountries(); $('completeOnly').checked = !!p.complete; onlyPreferred = !!p.only; $('subOnly').checked = onlyPreferred && subscriptionIds.size > 0; history = readStore(savedHistoryKey, []); if (!Array.isArray(history))
+    return; prefKey = key; savedHistoryKey = key + ':history'; const p = readStore(key, {}); setMusicService(p.musicService); setWarningPrefs(p); applyTheme(p.theme); setNationalPrefs({ ...p, nationalCountry: 'AR' }); subscriptionIds = new Set((Array.isArray(p.subs) ? p.subs : []).filter(x => /^\d+$/.test(String(x))).map(String)); excludedCountries = new Set((Array.isArray(p.countries) ? p.countries : []).filter(c => countryCodes.includes(c))); renderCountries(); $('completeOnly').checked = !!p.complete; onlyPreferred = !!p.only; $('subOnly').checked = onlyPreferred && subscriptionIds.size > 0; history = readStore(savedHistoryKey, []); if (!Array.isArray(history))
     history = []; blockedMedia = validBlocked(p.blocked); renderBlocked(); renderSubscriptions(); cloudAccount = ''; cloudRevision = null; cloudConflict = false; cloudLast = ''; if (cloudConfigured)
     loadCloud(); }
 function persistHistory() { if (savedHistoryKey && connected && profile) {
     store(savedHistoryKey, mediaSummary(history, 50));
     queueCloud();
-} }
+} else if (!connected && !demo) store('matine:guest-history', mediaSummary(history, 50)); }
 function savePrefs() { if (prefKey && connected && profile) {
     store(prefKey, preferenceData());
     queueCloud();
@@ -1340,7 +1342,9 @@ function applyTheme(t) { visualTheme = validThemes.includes(t) ? t : 'tinto'; do
 function chooseTheme(t) { applyTheme(t); if (!connected) store('random-media-guest-theme', visualTheme); savePrefs(); }
 MatineGuide.mountThemes($('themeSelect'), $('themeChoices'), chooseTheme);
 $('themeSelect').onchange = () => chooseTheme($('themeSelect').value);
-function preferenceData() { return { avoidWarnings: [...avoidWarnings], avoidUnknown, nationalCountry, nationalGoal, blocked: blockedMedia, subs: [...subscriptionIds], complete: $('completeOnly').checked, only: onlyPreferred, countries: [...excludedCountries], theme: visualTheme }; }
+function setMusicService(v) { $('musicService').value = ['spotify','tidal','youtube'].includes(v) ? v : 'spotify'; }
+$('musicService').onchange = () => { savePrefs(); resultRender(); };
+function preferenceData() { return { musicService: $('musicService').value, avoidWarnings: [...avoidWarnings], avoidUnknown, nationalCountry, nationalGoal, blocked: blockedMedia, subs: [...subscriptionIds], complete: $('completeOnly').checked, only: onlyPreferred, countries: [...excludedCountries], theme: visualTheme }; }
 $('exportPrefs').onclick = () => { const blob = new Blob([JSON.stringify({ format: 'shuffle-preferences-v1', ...preferenceData() }, null, 2)], { type: 'application/json' }); const url = URL.createObjectURL(blob); const a = elem('a'); a.href = url; a.download = 'shuffle-preferencias.json'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); $('backupStatus').textContent = 'Archivo generado. Guardalo en un lugar seguro.'; };
 $('importPrefs').onclick = () => { $('prefFile').click(); };
 $('prefFile').onchange = async () => { const f = $('prefFile').files[0]; $('prefFile').value = ''; if (!f)
@@ -1359,6 +1363,7 @@ $('prefFile').onchange = async () => { const f = $('prefFile').files[0]; $('pref
     $('completeOnly').checked = p.complete;
     onlyPreferred = p.only && subscriptionIds.size > 0;
     applyTheme(p.theme);
+    setMusicService(p.musicService);
     setNationalPrefs(p);
     setWarningPrefs(p);
     if (Array.isArray(p.blocked))
@@ -1457,7 +1462,7 @@ function appendContentWarnings(copy, x, { blind = false } = {}) {
         } };
     }
 }
-function appendResultActions(copy, x) { appendContentWarnings(copy, x); const actions = elem('div', 'result-actions'); const soundtrack = elem('a', 'secondary soundtrack-link', '♫ Soundtrack · Spotify ↗'); soundtrack.href = 'https://open.spotify.com/search/' + encodeURIComponent([x.originalTitle || x.title, x.year, 'soundtrack'].filter(Boolean).join(' ')); soundtrack.target = '_blank'; soundtrack.rel = 'noopener noreferrer'; soundtrack.title = 'Buscar álbumes y playlists; no necesariamente oficiales'; actions.append(soundtrack); let availability = null; if (x.availabilityKnown) {
+function appendResultActions(copy, x) { appendContentWarnings(copy, x); const actions = elem('div', 'result-actions'); const music = {spotify:['Spotify','https://open.spotify.com/search/'],tidal:['TIDAL','https://tidal.com/search?q='],youtube:['YouTube Music','https://music.youtube.com/search?q=']}[$('musicService').value] || ['Spotify','https://open.spotify.com/search/']; const soundtrack = elem('a', 'secondary soundtrack-link', '♫ Soundtrack · '+music[0]+' ↗'); soundtrack.href = music[1] + encodeURIComponent([x.originalTitle || x.title, x.year, 'soundtrack'].filter(Boolean).join(' ')); soundtrack.target = '_blank'; soundtrack.rel = 'noopener noreferrer'; soundtrack.title = 'Buscar álbumes y playlists; no necesariamente oficiales'; actions.append(soundtrack); let availability = null; if (x.availabilityKnown) {
     const p = elem('div', 'availability-line');
     const where = elem('span', 'availability-label', 'Dónde ver');
     const region = elem('sup', 'region-code', 'AR');
@@ -1632,6 +1637,7 @@ async function loadCloud(manual = false) { if (!cloudConfigured || !connected ||
             return;
         }
         const p = d.data;
+        setMusicService(p.musicService);
         setWarningPrefs(p);
         setNationalPrefs({ nationalCountry, nationalGoal: p.nationalGoal ?? nationalGoal });
         subscriptionIds = new Set(p.subs || []);
@@ -2428,13 +2434,13 @@ ShuffleCinema.init({ api, card: nationalCard, configured: () => tmdbConfigured, 
         closeGroup();
         demo = false;
         connected = !!s.connected;
-        if (!connected) restoreGuestPrefs();
         historyReady = false;
         sources = [];
         watched.clear();
         resumeItems = [];
         collections = {};
         history = [];
+        if (!connected) restoreGuestPrefs();
         current = null;
         $('unseen').checked = connected;
         sourceRender();
@@ -2472,5 +2478,5 @@ catch (e) {
     notice('No se pudo consultar el servidor: ' + e.message + ' · Los datos de ejemplo no son tu cuenta.');
 } })();
 
-function restoreGuestPrefs(){const p=readStore('matine:guest-prefs',{}); subscriptionIds=new Set((Array.isArray(p.subs)?p.subs:[]).filter(x=>/^\d+$/.test(String(x))).map(String).slice(0,20)); onlyPreferred=!!p.only&&subscriptionIds.size>0; excludedCountries=new Set((Array.isArray(p.countries)?p.countries:[]).filter(c=>countryCodes.includes(c))); setWarningPrefs(p); blockedMedia=validBlocked(p.blocked); $('completeOnly').checked=!!p.complete; applyTheme(p.theme||readStore('random-media-guest-theme','tinto')); renderCountries();renderBlocked();renderSubscriptions();}
+function restoreGuestPrefs(){history=readStore('matine:guest-history',[]);if(!Array.isArray(history))history=[];const p=readStore('matine:guest-prefs',{}); setMusicService(p.musicService); subscriptionIds=new Set((Array.isArray(p.subs)?p.subs:[]).filter(x=>/^\d+$/.test(String(x))).map(String).slice(0,20)); onlyPreferred=!!p.only&&subscriptionIds.size>0; excludedCountries=new Set((Array.isArray(p.countries)?p.countries:[]).filter(c=>countryCodes.includes(c))); setWarningPrefs(p); blockedMedia=validBlocked(p.blocked); $('completeOnly').checked=!!p.complete; applyTheme(p.theme||readStore('random-media-guest-theme','tinto')); renderCountries();renderBlocked();renderSubscriptions();}
 function applyGuestUI(){const guest=!connected&&!demo; document.documentElement.classList.toggle('guest-mode',guest);for(const e of document.querySelectorAll('[data-trakt-only]'))e.hidden=guest;for(const id of ['guestActivity','guestClub','guestLibrary'])$(id).hidden=!guest;for(const e of document.querySelectorAll('[data-guest-connect]')){e.disabled=!configured||$('connect').disabled;e.title=!configured?'Conexión con Trakt no disponible':'';e.onclick=()=>$('connect').click();}for(const mode of ['lists','resume']){const b=document.querySelector('[data-mode="'+mode+'"]');if(b){b.disabled=guest||busy||loadCount>0;b.title=guest?'Conectá Trakt para usar esta opción':'';}const o=[...$('mobileSource').options].find(x=>x.value===mode);if(o)o.disabled=guest;}for(const v of ['forgotten','recommended']){const o=[...$('quickPreset').options].find(x=>x.value===v);if(o)o.disabled=guest;}for(const id of ['unseen','nationalUnseen','seasonUnseen','groupUnseen']){const e=$(id);if(guest){e.checked=false;e.disabled=true;}const label=e.closest('label');if(label){label.classList.toggle('requires-trakt',guest);label.title=guest?'Conectá Trakt para excluir títulos vistos':'';}}if(guest){$('nextGroup').hidden=true;$('historyStatus').textContent='';}if(typeof MatineOnboarding!=='undefined')MatineOnboarding.updateAccount();}

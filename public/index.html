@@ -17,7 +17,7 @@
       <nav aria-label="Navegación" class="topnav"><a data-view-link="roulette" href="#roulette">Sortear</a><a data-view-link="titleSearch" href="#titleSearch">Buscar</a><a data-view-link="collections" href="#collections">Explorar</a><a data-view-link="mySpace" href="#mySpace">Mi espacio</a><a data-view-link="together" href="#together">Club</a></nav>
       <div class="headright" id="guideAccount" tabindex="-1">
         <div class="account"><span class="status" id="mode"><i></i> Modo demo</span><a hidden="" id="profileLink" rel="noopener noreferrer" target="_blank"></a></div>
-        <button class="secondary" id="connect">Conectar Trakt <span aria-hidden="true">↗</span></button>
+        <button class="textbutton" id="switchTrakt" type="button" hidden>Cambiar cuenta</button><button class="secondary" id="connect">Conectar Trakt <span aria-hidden="true">↗</span></button>
       </div>
     </header>
     <main id="home">
@@ -386,7 +386,7 @@
           <h3>Bingo cinematográfico</h3>
           <div class="bingo-grid" id="bingoGrid"></div>
         </details>
-      </section></div></section><section id="profileSettings" data-profile-section="settings" hidden>        <details class="profile-section" id="subscriptionsPanel" data-guide-focus tabindex="-1">
+      </section></div></section><section id="profileSettings" data-profile-section="settings" hidden><details class="profile-section"><summary>Música y bandas sonoras</summary><label for="musicService">Servicio favorito</label><select id="musicService"><option value="spotify">Spotify</option><option value="tidal">TIDAL</option><option value="youtube">YouTube Music</option></select><p class="small muted">Abrimos una búsqueda en el servicio elegido. No hace falta conectar otra cuenta.</p></details>        <details class="profile-section" id="subscriptionsPanel" data-guide-focus tabindex="-1">
           <summary>Mis plataformas</summary><p class="small muted">Marcá los servicios que usás. El filtro de Matiné los combina (Argentina).</p>
           <div class="subscription-tools">
             <div><label for="subscriptionQuery">Buscar plataformas</label><input autocomplete="off" id="subscriptionQuery" placeholder="Netflix, MUBI…" type="search"/></div>

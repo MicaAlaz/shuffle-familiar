@@ -34,7 +34,8 @@ test('two distinct browser cookies receive independent session objects and cache
 test('late token refresh cannot restore a session after logout', async () => {
     let resolve;
     const c = vm.createContext({ token: () => new Promise(r => resolve = r) });
-    vm.runInContext(part('async function access(s)', 'async function get(s, path'), c);
+    const client = await readFile(new URL('../src/infrastructure/trakt/client.mjs', import.meta.url), 'utf8');
+    vm.runInContext(client.slice(client.indexOf('async function access(s)'),client.indexOf('async function get(s, path')), c);
     const s = { token: { expiresAt: 0, refresh_token: 'old' } };
     const pending = c.access(s);
     delete s.token;

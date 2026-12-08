@@ -58,15 +58,18 @@
         return;
     } drawing = true; update(); try { if (!rows.length)
         await load(); if (version !== run || account.epoch !== deps.account().epoch)
-        return; const eligible = () => rows.filter(x => !deps.blocked(x) && (!unseen || !deps.seen(x, account.watched)) && !drawn.has(deps.identity(x))); let candidates = eligible(); for (let i = 0; i < 3 && !candidates.length && more; i++) {
-        await load(true);
-        if (version !== run || account.epoch !== deps.account().epoch)
-            return;
-        candidates = eligible();
-    } if (!candidates.length) {
+        return; const eligible = () => rows.filter(x => !deps.blocked(x) && (!unseen || !deps.seen(x, account.watched)) && !drawn.has(deps.identity(x))); let candidates = []; if (deps.configured()) {
+        for (let i = 0; i < 4 && !candidates.length; i++) {
+            const d = await deps.api('/api/seasonal?' + new URLSearchParams({season:selected(), random:'1'}));
+            if (version !== run || account.epoch !== deps.account().epoch) return;
+            candidates = d.items.filter(x => !deps.blocked(x) && (!unseen || !deps.seen(x, account.watched)) && !drawn.has(deps.identity(x)));
+        }
+    } else candidates = eligible();
+    if (!candidates.length) candidates = eligible();
+    if (!candidates.length) {
         $('seasonStatus').textContent = 'No hay otro título compatible en las páginas cargadas.';
         return;
-    } const x = candidates[Math.floor(Math.random() * candidates.length)]; last = deps.identity(x); drawn.add(last); deps.onDraw?.(x); renderResult(x); $('seasonStatus').textContent = ''; if (inDetail && deps.detailOpen()) deps.open(x, $('seasonDraw'), true); } finally { if (version === run) { drawing = false; update(); if (inDetail) $('seasonDetailStatus').textContent = $('seasonStatus').textContent; } } }
+    } const x = candidates[Math.floor(Math.random() * candidates.length)]; last = deps.identity(x); drawn.add(last); deps.onDraw?.(x); renderResult(x); $('seasonStatus').textContent = ''; if (inDetail && deps.detailOpen()) deps.open(x, $('seasonDraw'), true); } catch(e) { if (version === run) $('seasonStatus').textContent = e.message; } finally { if (version === run) { drawing = false; update(); if (inDetail) $('seasonDetailStatus').textContent = $('seasonStatus').textContent; } } }
     function renderResult(x) { MatineUI.discoveryCard($('seasonResult'),x,{card:deps.card,open:(item,trigger)=>deps.open(item,trigger,true)}); }
     function resetAccount() { last = null; auth = null; if (deps) {
         reset(); $('seasonUnseen').checked = false;

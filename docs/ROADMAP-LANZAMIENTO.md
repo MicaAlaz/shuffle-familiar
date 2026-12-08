@@ -38,3 +38,6 @@ Estado: 1.16.0, 8 de diciembre de 2026. Producto personal gratuito; aportes volu
 
 ## Actualización v27 (1.17.0)
 Primera fase de arquitectura y rendimiento implementada: preferencias desacopladas, recursos estáticos revalidados sin sesión, proxy acotado, servicio de almacenamiento y CI. Pendientes de esta fase: benchmark en Render, pruebas E2E con credenciales, revisión de índices, modularización restante y lockfile. No considerar la fase completamente cerrada ni iniciar lanzamiento público sin revisión de seguridad y legalidad.
+
+## Actualización 1.17.1
+Cliente Trakt y repositorio Club separados, sorteo especial con páginas aleatorias, cambio de cuenta y preferencias musicales. Ver CAMBIOS-1.17.1 y MIGRAR-REPOSITORIO. Todavía faltan pruebas reales, lockfile, índices y modularización restante; Cafecito no habilitado hasta confirmar licencias.

@@ -104,7 +104,7 @@ async function cinemaCatalogue(u) {
     const items = data.results.filter(x => !x.adult && Number.isSafeInteger(x.id) && x.id > 0 && (x.title || x.original_title)).map(x => tmdbRow({ ...x, title: x.title || x.original_title }, 'movie'));
     return { items, page, more: page < Math.min(500, Number(data.total_pages) || 1), region: 'AR', mode };
 }
-async function seasonalCatalogue(u) {
+async function seasonalCatalogue(u, rand = Math.random) {
     const season = u.searchParams.get('season') || 'christmas', raw = u.searchParams.get('page') || '1';
     const keywords = { christmas: ['christmas', 'christmas eve'], halloween: ['halloween'], romance: ["valentine's day"], summer: ['summer vacation', 'summer holiday'], autumn: ['autumn', 'fall season'], winter: ['winter', 'snow'], spring: ['spring'] };
     if (!Object.hasOwn(keywords, season) || !/^\d+$/.test(raw) || Number(raw) < 1 || Number(raw) > 500)
@@ -114,8 +114,14 @@ async function seasonalCatalogue(u) {
     const ids = [...new Set(results.flatMap(d => (d.results || []).filter(x => names.has(String(x.name).toLowerCase()) && Number.isInteger(x.id) && x.id > 0).map(x => x.id)))];
     if (!ids.length)
         throw fail('No se encontraron etiquetas para esta temporada.', 502);
-    const page = Number(raw), d = await tmdb('/discover/movie', { language: 'es-AR', include_adult: 'false', with_keywords: ids.join('|'), sort_by: 'popularity.desc', 'primary_release_date.lte': new Date().toISOString().slice(0, 10), page: raw });
-    return { items: (d.results || []).filter(released).map(x => tmdbRow(x, 'movie')), page, more: page < Math.min(500, Number(d.total_pages) || 0) };
+    const params = { language: 'es-AR', include_adult: 'false', with_keywords: ids.join('|'), sort_by: 'popularity.desc', 'primary_release_date.lte': new Date().toISOString().slice(0, 10) };
+    let page = Number(raw), d = await tmdb('/discover/movie', { ...params, page: raw });
+    const totalPages = Math.min(500, Number(d.total_pages) || 0);
+    if (u.searchParams.get('random') === '1' && totalPages > 1) {
+        page = 1 + Math.floor(rand() * totalPages);
+        if (page !== Number(raw)) d = await tmdb('/discover/movie', { ...params, page: String(page) });
+    }
+    return { items: (d.results || []).filter(released).map(x => tmdbRow(x, 'movie')), page, totalPages, more: page < totalPages };
 }
 async function nationalCatalogue(u, rand = Math.random) {
     const country = u.searchParams.get('country') || 'AR', decade = u.searchParams.get('decade') || '', rawPage = u.searchParams.get('page');
