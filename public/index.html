@@ -1,292 +1,278 @@
 <!DOCTYPE html>
-<html lang="es">
+
+<html data-theme="after-hours" lang="es">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <meta name="color-scheme" content="dark" />
-  <meta name="theme-color" content="#101525"/><link rel="manifest" href="/manifest.webmanifest"/><link rel="apple-touch-icon" href="/icon-192.png"/><title>Shuffle — ¿Qué vemos hoy?</title>
-  <link rel="stylesheet" href="style.css" />
-  <script defer src="logic.js"></script>
-  <script defer src="groups.js"></script>
-  <script defer src="app.js"></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width,initial-scale=1" name="viewport"/>
+<meta content="dark" name="color-scheme"/>
+<meta content="#171520" name="theme-color"/><link href="/manifest.webmanifest" rel="manifest"/><link href="/icon-192.png" rel="apple-touch-icon"/><title>Shuffle — ¿Qué vemos hoy?</title>
+<link href="style.css" rel="stylesheet"/>
+<script defer="" src="logic.js"></script>
+<script defer="" src="groups.js"></script>
+<script defer="" src="app.js"></script>
 </head>
 <body>
-  <header>
-    <a class="brand" href="./" aria-label="Shuffle, inicio">
-      <span class="brandmark dice-mark" aria-hidden="true">🎲</span>
+<header>
+<a aria-label="Shuffle, inicio" class="brand" href="./">
+<span aria-hidden="true" class="brandmark dice-mark"><svg fill="none" height="30" viewBox="0 0 44 44" width="30"><g transform="rotate(-12 16 16)"><rect height="26" rx="6" stroke="currentColor" stroke-width="2.5" width="26" x="3" y="3"></rect><g fill="currentColor"><circle cx="10" cy="10" r="2"></circle><circle cx="22" cy="10" r="2"></circle><circle cx="16" cy="16" r="2"></circle><circle cx="10" cy="22" r="2"></circle><circle cx="22" cy="22" r="2"></circle></g></g><g transform="rotate(12 30 30)"><rect fill="currentColor" height="22" rx="5" stroke="var(--accent2)" stroke-width="2" width="22" x="20" y="20"></rect><g fill="var(--accent2)"><circle cx="26" cy="26" r="2.1"></circle><circle cx="36" cy="36" r="2.1"></circle></g></g></svg></span>
       shuffle<span class="dot">.</span>
-    </a>
-    <nav class="topnav" aria-label="Navegación">
-      <a href="#roulette">Shuffle</a>
-      <a href="#mySpace">Mi espacio</a>
-      <a href="#collections">Explorar</a><a href="#together">Juntas</a>
-    </nav>
-    <div class="headright">
-      <div class="account"><span class="status" id="mode"><i></i> Modo demo</span><a id="profileLink" hidden target="_blank" rel="noopener noreferrer"></a></div>
-      <button class="secondary" id="connect">Conectar Trakt <span aria-hidden="true">↗</span></button>
-    </div>
-  </header>
-
-  <main id="home">
-    <div id="notice" class="notice" role="status" hidden></div><div id="syncNotice" class="sync-notice" role="status" hidden><span id="syncText"></span><button class="textbutton" id="retrySync">Reintentar</button></div>
-
-    <section id="roulette" class="discover" aria-label="Origen del sorteo">
-      <div class="eyebrow">SHUFFLE RÁPIDO</div>
-      <div class="discover-copy">
-        <h1 class="main-title">¿Qué vemos <em>hoy?</em></h1>
-        <p class="lead">Elegí el origen, ajustá los filtros y dejá que los dados decidan.</p>
-      </div>
-      <div class="discoverhead compact-head">
-        <h2>Elegí de dónde querés sacar la recomendación</h2>
-        <span class="muted tiny"></span>
-      </div>
-      <div class="discovery-grid" role="group" aria-label="Origen del sorteo">
-        <button class="discovery" data-mode="popular" aria-pressed="false"><span class="dicon">✦</span><strong>Explorar</strong><small>Catálogo general · descubrí más</small></button>
-        <button class="discovery" data-mode="trending" aria-pressed="false"><span class="dicon">↗</span><strong>Tendencias</strong><small>Lo más comentado</small></button>
-        <button class="discovery" data-mode="top" aria-pressed="false"><span class="dicon">★</span><strong>Mejor valoradas</strong><small>Películas y series</small></button>
-        <button class="discovery active" data-mode="lists" aria-pressed="true"><span class="dicon">▤</span><strong>Shuffle de listas</strong><small>Tus guardados de Trakt</small></button>
-        <button class="discovery" data-mode="resume" aria-pressed="false"><span class="dicon">↻</span><strong>Retomá una serie</strong><small>Lo que dejaste a medias</small></button>
-        <button class="discovery" data-mode="year" aria-pressed="false"><span class="dicon">✧</span><strong>Películas del <span id="currentYear">2026</span></strong><small>Estrenos del año</small></button>
-        <button class="discovery" data-mode="oscars" aria-pressed="false"><span class="dicon">🏆</span><strong>Oscar 2026</strong><small>Películas nominadas</small></button>
-        <button class="discovery" data-mode="emmys" aria-pressed="false"><span class="dicon">✦</span><strong>Emmy 2026</strong><small>Series nominadas</small></button>
-      </div>
-      <div class="quick-discovery"><label for="quickPreset">¿Qué tenés ganas de ver?</label><select id="quickPreset"><option value="">Elegí una idea (opcional)</option><option value="gems">Joyitas escondidas</option><option value="classics">Clásicos que te faltan</option><option value="nostalgia">Nostalgia · años 90 y 2000</option><option value="comedy">Quiero reírme</option><option value="drama">Quiero emocionarme</option><option value="horror">Quiero pasar miedo</option><option value="mystery">Quiero pensar · misterio</option><option value="family">Algo liviano · familiar</option><option value="short">Tengo poco tiempo · hasta 90 min</option><option value="forgotten">Pendientes olvidados · 6 meses</option><option value="recommended">Para vos · recomendaciones de Trakt</option></select><span id="presetNote" class="tiny muted" role="status"></span></div>
-    </section>
-
-    <div class="layout">
-      <section class="workspace">
-        <div class="panel hero" id="hero">
-          <div class="heroart" id="art"></div>
-          <div class="herooverlay"></div>
-          <div class="herohead">
-            <span class="pill"><span class="spark">🎲</span> <span id="heroMode">EL AZAR DECIDE</span></span>
-            <span id="resultIndex" class="small muted">LISTO PARA SORTEAR</span>
-          </div>
-          <div class="result" id="result" aria-live="polite"></div>
-          <p id="historyStatus" class="history-status tiny" aria-live="polite"></p>
-          <div class="herofooter">
-            <button class="primary" id="draw"><span class="shuffleicon" aria-hidden="true">🎲</span> <span id="drawLabel">Sorprendeme</span></button>
-            <button class="secondary" id="skip" hidden>Descartar</button>
-          </div>
-        </div>
-
-        <div class="stats stable-stats">
-          <div><span id="eligibleLabel">TÍTULOS ELEGIBLES</span><strong id="eligible">00</strong></div>
-          <div><span id="activeLabel">FUENTES ACTIVAS</span><strong id="active">00</strong></div>
-          <div><span id="watchedLabel">VISTOS EXCLUIDOS</span><strong id="watched">00</strong></div>
-        </div>
-
-        <section class="panel personal" id="personal">
-          <div class="personalhead">
-            <div>
-              <span class="eyebrow">TU SHUFFLE DE LISTAS</span>
-              <h2>Elegí qué listas entran al bombo</h2>
-              <p class="small muted" id="personalHint">Marcá las listas que querés usar. Se aplican automáticamente, sin pasos extra.</p>
-            </div>
-            <button class="textbutton" id="refresh" hidden>Actualizar</button>
-          </div>
-          <div class="sources" id="sources"></div>
-          <form id="importForm">
-            <label for="url">Agregar lista de Trakt</label>
-            <div class="inputrow">
-              <input id="url" type="url" placeholder="https://app.trakt.tv/..." required />
-              <button class="square" title="Importar lista" aria-label="Importar lista">+</button>
-            </div>
-            <div class="muted tiny">Pegá una lista pública o propia y se suma al shuffle automáticamente.</div>
-          </form>
-        </section>
-      </section>
-
-      <aside class="panel settings">
-        <div class="filtertop">
-          <div>
-            <span class="eyebrow">AFINÁ TU ELECCIÓN</span>
-            <div class="filter-source" id="sourceHeading">Configuración del sorteo</div>
-          </div>
-          <button class="secondary" id="toggleFilters" aria-controls="filterBody" aria-expanded="false">Mostrar filtros</button>
-        </div>
-        <div id="filterBody">
-          <div id="catalogControls" hidden>
-            <label for="catalogYear">Año de estreno</label>
-            <select id="catalogYear"><option value="">Todos los años</option></select>
-            <p class="tiny muted auto-note">Se actualiza automáticamente al cambiar el año.</p>
-          </div>
-          <p id="runtimeHint" class="tiny muted" hidden>Duración máxima: solo películas. Verificamos la duración antes de elegir.</p>
-          <div id="collectionInfo" class="collection-info" hidden></div>
-          <div id="resumeFilter" hidden>
-            <label for="days">Sin mirar hace al menos</label>
-            <select id="days">
-              <option value="30">30 días</option>
-              <option value="60" selected>60 días</option>
-              <option value="90">90 días</option>
-              <option value="180">180 días</option>
-              <option value="0">Cualquier tiempo</option>
-            </select>
-          </div>
-          <div class="sectionhead"><h2>Filtros</h2></div>
-          <div class="segmented" role="group" aria-label="Tipo de contenido">
-            <button data-type="all" aria-pressed="true">Todo</button>
-            <button data-type="movie" aria-pressed="false">Películas</button>
-            <button data-type="show" aria-pressed="false">Series</button>
-          </div>
-          <label class="toggleline" id="unseenRow">
-            <span><strong>No repetir contenido visto</strong><small>Películas vistas y series empezadas</small></span>
-            <input id="unseen" type="checkbox" checked />
-            <span class="switch" aria-hidden="true"></span>
-          </label>
-          <label for="genre">Género</label><input type="search" id="genreQuery" placeholder="Buscar género…" aria-label="Buscar género" autocomplete="off"/>
-          <select id="genre"><option value="">Cualquiera</option></select>
-          <div class="filtergrid">
-            <div>
-              <label for="runtime">Duración máx.</label>
-              <select id="runtime">
-                <option value="0">Sin límite</option>
-                <option value="90">90 min</option>
-                <option value="120">120 min</option>
-                <option value="150">150 min</option>
-              </select>
-            </div>
-            <div>
-              <label for="rating">Puntuación mín.</label>
-              <select id="rating">
-                <option value="0">Cualquiera</option>
-                <option value="7">7 / 10</option>
-                <option value="8">8 / 10</option>
-                <option value="9">9 / 10</option>
-              </select>
-            </div>
-          </div>
-          <label class="toggleline"><span><strong>Solo fichas completas</strong><small>Con póster y sinopsis</small></span><input id="completeOnly" type="checkbox"/><span class="switch" aria-hidden="true"></span></label>
-          <label class="toggleline"><span><strong>Solo mis plataformas</strong><small id="subFilterHint">Configurá tus servicios en Mi espacio</small></span><input id="subOnly" type="checkbox"/><span class="switch" aria-hidden="true"></span></label>
-          <details class="country-filter"><summary>Excluir países de producción <span id="countryCount"></span></summary><p class="tiny muted">Se aplica al shuffle principal. Excluye también coproducciones y títulos cuyo país no pueda verificarse.</p><label for="countryQuery">Buscar país</label><input id="countryQuery" type="search" placeholder="Ej. India" autocomplete="off"/><div class="country-add"><select id="countrySelect" aria-label="País a excluir"></select><button id="countryAdd" type="button" class="secondary">Excluir</button></div><div id="countryChips" class="country-chips" aria-live="polite"></div></details><div class="footfilter">
-            <span id="excludedCount">0 descartados</span>
-            <button class="textbutton" id="reset">Restablecer</button>
-          </div>
-        </div>
-      </aside>
-    </div>
-
-    <section class="shelves" id="collections" aria-label="Explorar colecciones">
-      <div class="explore-title">
-        <span class="eyebrow">EXPLORAR SIN SABER QUÉ BUSCAR</span>
-        <h2>Descubrí sagas, directores y plataformas desde acá</h2>
-        <p class="small muted" id="shelfStatus">Podés explorar con sugerencias, buscar por nombre o abrir una plataforma.</p>
-      </div>
-
-      <div class="panel explore-hub">
-        <div class="browse-toolbar"><div><span class="eyebrow">DESCUBRÍ SIN BUSCAR UN NOMBRE</span><h3>Encontrá algo distinto</h3></div><div class="browse-controls"><select id="browseGenre" aria-label="Género de colecciones"><option value="">Todos los géneros</option><option value="28">Acción</option><option value="12">Aventura</option><option value="16">Animación</option><option value="35">Comedia</option><option value="18">Drama</option><option value="14">Fantasía</option><option value="27">Terror</option><option value="878">Ciencia ficción</option><option value="53">Suspenso</option></select><select id="browseSort" aria-label="Orden"><option value="popular">Populares</option><option value="top">Mejor valoradas</option></select></div></div>
-        <p class="small muted" id="browseStatus" aria-live="polite">Buscando colecciones y directores…</p>
-        <form class="group-search" id="groupSearch">
-          <label for="groupQuery">Buscá otras sagas, antologías o directores</label>
-          <div class="inputrow">
-            <select id="groupKind" aria-label="Tipo de búsqueda">
-              <option value="collection">Saga o colección</option>
-              <option value="director">Director</option>
-            </select>
-            <input id="groupQuery" required maxlength="80" placeholder="Ej. Alien, Misión Imposible, Sofia Coppola" />
-            <button class="secondary">Buscar</button>
-          </div>
-          <div id="groupMatches" class="group-matches" aria-live="polite"></div>
-        </form>
-      </div>
-
-      <div class="shelf-heading">
-        <div>
-          <span class="eyebrow">PARA MARATONEAR</span>
-          <h2>Sagas para descubrir</h2>
-        </div>
-        <span class="muted tiny">Sagas y antologías</span>
-      </div>
-      <section class="panel saga-discover" aria-labelledby="sagaDiscoverTitle">
- <div class="saga-intro"><span class="eyebrow">UNA HISTORIA NO ALCANZA</span><h3 id="sagaDiscoverTitle">Descubrí una colección</h3><p class="small muted" id="sagaDiscoverHint">Encontrá una saga para empezar o retomar.</p></div>
- <div class="saga-controls"><div><label for="sagaPreference">¿Qué tenés ganas de hacer?</label><select id="sagaPreference"><option value="any">Sorprendeme</option><option value="new">Empezar una saga nueva</option><option value="continue">Retomar una saga empezada</option></select></div><button class="primary" id="discoverSaga">🎲 Descubrir colección</button></div>
- <p id="sagaDiscoverStatus" class="small muted" role="status"></p><div class="saga-suggestion" id="sagaSuggestion" hidden></div>
+</a>
+<nav aria-label="Navegación" class="topnav">
+<a href="#roulette">Shuffle</a>
+<a href="#mySpace">Mi espacio</a>
+<a href="#collections">Explorar</a><a href="#together">Juntas</a>
+</nav>
+<div class="headright">
+<div class="account"><span class="status" id="mode"><i></i> Modo demo</span><a hidden="" id="profileLink" rel="noopener noreferrer" target="_blank"></a></div>
+<button class="secondary" id="connect">Conectar Trakt <span aria-hidden="true">↗</span></button>
+</div>
+</header>
+<main id="home">
+<div class="notice" hidden="" id="notice" role="status"></div><div class="sync-notice" hidden="" id="syncNotice" role="status"><span id="syncText"></span><button class="textbutton" id="retrySync">Reintentar</button></div>
+<section aria-label="Origen del sorteo" class="discover" id="roulette">
+<div class="eyebrow">SHUFFLE RÁPIDO</div>
+<div class="discover-copy">
+<h1 class="main-title">¿Qué vemos <em>hoy?</em></h1>
+<p class="lead">Elegí el origen, ajustá los filtros y dejá que los dados decidan.</p>
+</div>
+<div class="discoverhead compact-head">
+<h2>Elegí de dónde querés sacar la recomendación</h2>
+<span class="muted tiny"></span>
+</div>
+<div aria-label="Origen del sorteo" class="discovery-grid" role="group">
+<button aria-pressed="false" class="discovery" data-mode="popular"><span class="dicon">✦</span><strong>Explorar</strong><small>Catálogo general · descubrí más</small></button>
+<button aria-pressed="false" class="discovery" data-mode="trending"><span class="dicon">↗</span><strong>Tendencias</strong><small>Lo más comentado</small></button>
+<button aria-pressed="false" class="discovery" data-mode="top"><span class="dicon">★</span><strong>Mejor valoradas</strong><small>Películas y series</small></button>
+<button aria-pressed="true" class="discovery active" data-mode="lists"><span class="dicon">▤</span><strong>Shuffle de listas</strong><small>Tus guardados de Trakt</small></button>
+<button aria-pressed="false" class="discovery" data-mode="resume"><span class="dicon">↻</span><strong>Retomá una serie</strong><small>Lo que dejaste a medias</small></button>
+<button aria-pressed="false" class="discovery" data-mode="year"><span class="dicon">✧</span><strong>Películas del <span id="currentYear">2026</span></strong><small>Estrenos del año</small></button>
+<button aria-pressed="false" class="discovery" data-mode="oscars"><span class="dicon">🏆</span><strong>Oscar 2026</strong><small>Películas nominadas</small></button>
+<button aria-pressed="false" class="discovery" data-mode="emmys"><span class="dicon">✦</span><strong>Emmy 2026</strong><small>Series nominadas</small></button>
+</div>
+<div class="quick-discovery"><label for="quickPreset">¿Qué tenés ganas de ver?</label><select id="quickPreset"><option value="">Elegí una idea (opcional)</option><option value="gems">Joyitas escondidas</option><option value="classics">Clásicos que te faltan</option><option value="nostalgia">Nostalgia · años 90 y 2000</option><option value="comedy">Quiero reírme</option><option value="drama">Quiero emocionarme</option><option value="horror">Quiero pasar miedo</option><option value="mystery">Quiero pensar · misterio</option><option value="family">Algo liviano · familiar</option><option value="short">Tengo poco tiempo · hasta 90 min</option><option value="forgotten">Pendientes olvidados · 6 meses</option><option value="recommended">Para vos · recomendaciones de Trakt</option></select><span class="tiny muted" id="presetNote" role="status"></span></div>
+</section>
+<div class="layout">
+<section class="workspace">
+<div class="panel hero" id="hero">
+<div class="heroart" id="art"></div>
+<div class="herooverlay"></div>
+<div class="herohead">
+<span class="pill"><span class="spark">🎲</span> <span id="heroMode">EL AZAR DECIDE</span></span>
+<span class="small muted" id="resultIndex">LISTO PARA SORTEAR</span>
+</div>
+<div aria-live="polite" class="result" id="result"></div>
+<p aria-live="polite" class="history-status tiny" id="historyStatus"></p>
+<div class="herofooter">
+<button class="primary" id="draw"><span aria-hidden="true" class="shuffleicon">🎲</span> <span id="drawLabel">Sorprendeme</span></button>
+<button class="secondary" hidden="" id="skip">Descartar</button>
+</div>
+</div>
+<div class="stats stable-stats">
+<div><span id="eligibleLabel">TÍTULOS ELEGIBLES</span><strong id="eligible">00</strong></div>
+<div><span id="activeLabel">FUENTES ACTIVAS</span><strong id="active">00</strong></div>
+<div><span id="watchedLabel">VISTOS EXCLUIDOS</span><strong id="watched">00</strong></div>
+</div>
+<section class="panel personal" id="personal">
+<div class="personalhead">
+<div>
+<span class="eyebrow">TU SHUFFLE DE LISTAS</span>
+<h2>Elegí qué listas entran al bombo</h2>
+<p class="small muted" id="personalHint">Marcá las listas que querés usar. Se aplican automáticamente, sin pasos extra.</p>
+</div>
+<button class="textbutton" hidden="" id="refresh">Actualizar</button>
+</div>
+<div class="sources" id="sources"></div>
+<form id="importForm">
+<label for="url">Agregar lista de Trakt</label>
+<div class="inputrow">
+<input id="url" placeholder="https://app.trakt.tv/..." required="" type="url"/>
+<button aria-label="Importar lista" class="square" title="Importar lista">+</button>
+</div>
+<div class="muted tiny">Pegá una lista pública o propia y se suma al shuffle automáticamente.</div>
+</form>
+</section>
+</section>
+<aside class="panel settings">
+<div class="filtertop">
+<div>
+<span class="eyebrow">AFINÁ TU ELECCIÓN</span>
+<div class="filter-source" id="sourceHeading">Configuración del sorteo</div>
+</div>
+<button aria-controls="filterBody" aria-expanded="false" class="secondary" id="toggleFilters">Mostrar filtros</button>
+</div>
+<div id="filterBody">
+<div hidden="" id="catalogControls">
+<label for="catalogYear">Año de estreno</label>
+<select id="catalogYear"><option value="">Todos los años</option></select>
+<p class="tiny muted auto-note">Se actualiza automáticamente al cambiar el año.</p>
+</div>
+<p class="tiny muted" hidden="" id="runtimeHint">Duración máxima: solo películas. Verificamos la duración antes de elegir.</p>
+<div class="collection-info" hidden="" id="collectionInfo"></div>
+<div hidden="" id="resumeFilter">
+<label for="days">Sin mirar hace al menos</label>
+<select id="days">
+<option value="30">30 días</option>
+<option selected="" value="60">60 días</option>
+<option value="90">90 días</option>
+<option value="180">180 días</option>
+<option value="0">Cualquier tiempo</option>
+</select>
+</div>
+<div class="sectionhead"><h2>Filtros</h2></div>
+<div aria-label="Tipo de contenido" class="segmented" role="group">
+<button aria-pressed="true" data-type="all">Todo</button>
+<button aria-pressed="false" data-type="movie">Películas</button>
+<button aria-pressed="false" data-type="show">Series</button>
+</div>
+<label class="toggleline" id="unseenRow">
+<span><strong>No repetir contenido visto</strong><small>Películas vistas y series empezadas</small></span>
+<input checked="" id="unseen" type="checkbox"/>
+<span aria-hidden="true" class="switch"></span>
+</label>
+<label for="genre">Género</label><input aria-label="Buscar género" autocomplete="off" id="genreQuery" placeholder="Buscar género…" type="search"/>
+<select id="genre"><option value="">Cualquiera</option></select>
+<div class="filtergrid">
+<div>
+<label for="runtime">Duración máx.</label>
+<select id="runtime">
+<option value="0">Sin límite</option>
+<option value="90">90 min</option>
+<option value="120">120 min</option>
+<option value="150">150 min</option><option value="180">180 min · 3 h</option><option value="210">210 min · 3 h 30</option><option value="240">240 min · 4 h</option><option value="300">300 min · 5 h</option><option value="360">360 min · 6 h</option><option value="480">480 min · 8 h</option><option value="600">600 min · 10 h</option>
+</select>
+</div>
+<div>
+<label for="rating">Puntuación mín.</label>
+<select id="rating">
+<option value="0">Cualquiera</option>
+<option value="7">7 / 10</option>
+<option value="8">8 / 10</option>
+<option value="9">9 / 10</option>
+</select>
+</div>
+</div>
+<label class="toggleline"><span><strong>Solo fichas completas</strong><small>Con póster y sinopsis</small></span><input id="completeOnly" type="checkbox"/><span aria-hidden="true" class="switch"></span></label>
+<label class="toggleline"><span><strong>Solo mis plataformas</strong><small id="subFilterHint">Configurá tus servicios en Mi espacio</small></span><input id="subOnly" type="checkbox"/><span aria-hidden="true" class="switch"></span></label>
+<details class="country-filter"><summary>Excluir países de producción <span id="countryCount"></span></summary><p class="tiny muted">Se aplica al shuffle principal. Excluye también coproducciones y títulos cuyo país no pueda verificarse.</p><label for="countryQuery">Buscar país</label><input autocomplete="off" id="countryQuery" placeholder="Ej. India" type="search"/><div class="country-add"><select aria-label="País a excluir" id="countrySelect"></select><button class="secondary" id="countryAdd" type="button">Excluir</button></div><div aria-live="polite" class="country-chips" id="countryChips"></div></details><div class="footfilter">
+<span id="excludedCount">0 descartados</span>
+<button class="textbutton" id="reset">Restablecer</button>
+</div>
+</div>
+</aside>
+</div>
+<section aria-label="Explorar colecciones" class="shelves" id="collections">
+<div class="explore-title">
+<span class="eyebrow">EXPLORAR SIN SABER QUÉ BUSCAR</span>
+<h2>Descubrí sagas, directores y plataformas desde acá</h2>
+<p class="small muted" id="shelfStatus">Podés explorar con sugerencias, buscar por nombre o abrir una plataforma.</p>
+</div>
+<div class="panel explore-hub">
+<div class="browse-toolbar"><div><span class="eyebrow">DESCUBRÍ SIN BUSCAR UN NOMBRE</span><h3>Encontrá algo distinto</h3></div><div class="browse-controls"><select aria-label="Género de colecciones" id="browseGenre"><option value="">Todos los géneros</option><option value="28">Acción</option><option value="12">Aventura</option><option value="16">Animación</option><option value="35">Comedia</option><option value="18">Drama</option><option value="14">Fantasía</option><option value="27">Terror</option><option value="878">Ciencia ficción</option><option value="53">Suspenso</option></select><select aria-label="Orden" id="browseSort"><option value="popular">Populares</option><option value="top">Mejor valoradas</option></select></div></div>
+<p aria-live="polite" class="small muted" id="browseStatus">Buscando colecciones y directores…</p>
+<form class="group-search" id="groupSearch">
+<label for="groupQuery">Buscá otras sagas, antologías o directores</label>
+<div class="inputrow">
+<select aria-label="Tipo de búsqueda" id="groupKind">
+<option value="collection">Saga o colección</option>
+<option value="director">Director</option>
+</select>
+<input id="groupQuery" maxlength="80" placeholder="Ej. Alien, Misión Imposible, Sofia Coppola" required=""/>
+<button class="secondary">Buscar</button>
+</div>
+<div aria-live="polite" class="group-matches" id="groupMatches"></div>
+</form>
+</div>
+<div class="shelf-heading">
+<div>
+<span class="eyebrow">PARA MARATONEAR</span>
+<h2>Sagas para descubrir</h2>
+</div>
+<span class="muted tiny">Sagas y antologías</span>
+</div>
+<section aria-labelledby="sagaDiscoverTitle" class="panel saga-discover">
+<div class="saga-intro"><span class="eyebrow">UNA HISTORIA NO ALCANZA</span><h3 id="sagaDiscoverTitle">Descubrí una colección</h3><p class="small muted" id="sagaDiscoverHint">Encontrá una saga para empezar o retomar.</p></div>
+<div class="saga-controls"><div><label for="sagaPreference">¿Qué tenés ganas de hacer?</label><select id="sagaPreference"><option value="any">Sorprendeme</option><option value="new">Empezar una saga nueva</option><option value="continue">Retomar una saga empezada</option></select></div><button class="primary" id="discoverSaga">🎲 Descubrir colección</button></div>
+<p class="small muted" id="sagaDiscoverStatus" role="status"></p><div class="saga-suggestion" hidden="" id="sagaSuggestion"></div>
 </section><div class="shelf" id="sagaShelf"></div>
-
-      <div class="shelf-heading">
-        <div>
-          <span class="eyebrow">DETRÁS DE CÁMARA</span>
-          <h2>Directores para descubrir</h2>
-        </div>
-        <span class="muted tiny">Filmografías</span>
-      </div>
-      <div class="shelf" id="directorShelf"></div><div class="browse-actions"><button class="secondary" id="moreGroups">Cargar más sagas y directores</button></div>
-
-      <div class="shelf-heading">
-        <div>
-          <span class="eyebrow">DÓNDE MIRAR</span>
-          <h2>Plataformas en Argentina</h2>
-        </div>
-        <span class="muted tiny">Directorio TMDB / JustWatch</span>
-      </div>
-      <div class="platform-scope panel"><label class="toggleline"><span><strong>Modo general</strong><small id="scopeHint">Todo el catálogo de la plataforma, independientemente de tus listas.</small></span><input id="generalPlatform" type="checkbox" checked/><span class="switch" aria-hidden="true"></span></label></div><div class="provider-tools"><input id="providerQuery" type="search" placeholder="Filtrar plataformas…" aria-label="Filtrar plataformas"/><span class="tiny muted" id="providerCount"></span></div><div class="shelf providers" id="platformShelf"></div><button class="textbutton" id="moreProviders" hidden>Ver todas las plataformas</button>
-      <p class="tiny muted">Directorio regional de TMDB/JustWatch. Puede incluir servicios sin títulos por suscripción, gratis o con publicidad.</p>
-
-      <section class="group-panel panel" id="groupPanel" hidden aria-labelledby="groupTitle">
-        <div class="shelf-heading">
-          <div>
-            <span id="groupTag" class="eyebrow"></span>
-            <h2 id="groupTitle"></h2>
-            <p id="groupSummary" class="small"></p>
-          </div>
-          <button class="secondary" id="closeGroup" aria-label="Cerrar colección">Cerrar ×</button>
-        </div>
-        <div class="collection-toolbar">
-          <div class="collection-preferences">
-            <label class="toggleline"><span><strong>No repetir contenido visto</strong><small>Solo para esta colección</small></span><input id="groupUnseen" type="checkbox"/><span class="switch" aria-hidden="true"></span></label>
-            <p id="groupEligibility" class="small muted" role="status"></p>
-          </div>
-          <div class="collection-buttons">
-            <button class="primary" id="shuffleGroup">⚄ Sortear colección</button>
-            <button class="secondary" id="nextGroup">Siguiente pendiente</button>
-          </div>
-        </div>
-        <div id="groupList" class="group-list" aria-live="polite"></div>
-        <div class="group-actions"><button class="secondary" id="moreTitles" hidden>Cargar más títulos</button><button class="secondary" id="pauseScan" hidden>Pausar búsqueda</button><button class="secondary" id="retryScan" hidden>Reintentar pendientes</button></div><p id="platformProgress" class="small muted" role="status" hidden></p><details id="marathonPlan" hidden><summary>Planificar maratón</summary><label for="marathonRate">Películas por día</label><select id="marathonRate"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select><div id="marathonDays"></div></details>
-      </section>
-    </section>
-
-    <section id="mySpace" class="panel space-panel"><div class="section-intro"><div><span class="eyebrow">TU PERFIL</span><h2>Mi espacio</h2><p id="prefAccount" class="small muted">Preferencias de este navegador.</p></div><button id="goLists" class="secondary">Ir a mis listas ↗</button></div><h3>Mis plataformas</h3><p class="small muted">Marcá los servicios que usás. El filtro de Shuffle los combina (Argentina).</p><div id="subscriptionList" class="subscription-list"></div><p id="prefStatus" class="small muted" role="status"></p><div class="space-actions"><button id="installApp" class="secondary" hidden>Instalar Shuffle</button><button id="installHelp" class="textbutton">Cómo instalar en mi celular</button></div><p id="installInstructions" hidden class="small muted">Android: menú del navegador → Instalar aplicación o Agregar a pantalla principal. iPhone: Safari → Compartir → Agregar a pantalla de inicio. La aplicación necesita internet.</p></section>
-    <section id="together" class="panel space-panel"><span class="eyebrow">DOS HISTORIALES, UNA PELÍCULA</span><h2>¿Qué vemos juntas?</h2><p class="small muted">Modo privado: compartí un código temporal con otra cuenta conectada. Solo se sortean títulos que ninguna haya visto. Al crear o unirte autorizás usar una copia temporal del historial para comparar candidatos, no para mostrarla a la otra persona. Las salas vencen a los 30 minutos.</p><div class="together-actions"><button id="createRoom" class="secondary">Crear sala</button><input id="roomCode" aria-label="Código de sala" placeholder="Código de sala" maxlength="16" autocomplete="off"/><button id="joinRoom" class="secondary">Unirme</button><button id="leaveRoom" class="textbutton" hidden>Salir</button></div><p id="roomStatus" class="small" role="status">Conectá Trakt y sincronizá tu historial para comenzar.</p><button id="drawTogether" class="primary" disabled>⚄ Sortear para las dos</button><div id="togetherResult" class="group-list"></div></section>
-    <section class="candidate-section" id="candidates">
-      <div class="poolhead">
-        <div>
-          <h2>En el bombo <span id="poolCount" class="count"></span></h2>
-          <p class="muted small">Títulos disponibles en la selección actual. El catálogo general renueva la muestra en cada sorteo.</p>
-        </div>
-        <button class="textbutton" id="expand">Ver todos</button>
-      </div>
-      <div class="pool" id="pool"></div>
-      <div class="historyhead">
-        <h2>Últimos sorteos</h2>
-        <button class="textbutton" id="clearHistory">Limpiar</button>
-      </div>
-      <div id="history" class="history muted small">Todavía no hay sorteos.</div>
-    </section>
-  </main>
-
-  <dialog id="collectionResult" class="collection-dialog" aria-labelledby="collectionResultTitle" aria-describedby="collectionResultSource">
-    <div class="collection-dialog-head">
-      <div><span class="eyebrow">EL AZAR DECIDIÓ</span><h2 id="collectionResultTitle">Tu elección</h2><p id="collectionResultSource" class="small muted"></p></div>
-      <button id="closeCollectionResult" class="icon-close secondary" aria-label="Cerrar resultado" autofocus>×</button>
-    </div>
-    <div class="collection-result-body" id="collectionResultBody" aria-busy="false"></div>
-    <p class="collection-result-status small" id="collectionResultStatus" role="status"></p>
-    <div class="collection-dialog-actions">
-      <button class="primary" id="rerollCollection">⚄ Otro título</button>
-      <button class="secondary" id="doneCollection">Volver a la colección</button>
-    </div>
-  </dialog>
-  <footer>
-    <span>SHUFFLE / Hecho para indecisos.</span><span>Computadora compartida: cerrá sesión en Shuffle y Trakt, o usá perfiles separados del navegador.</span>
-    <span>Esta app usa Trakt y no está avalada ni certificada por Trakt.</span>
-    <span>Datos adicionales de TMDB; no avalado ni certificado por TMDB. Disponibilidad: <a href="https://www.justwatch.com/ar" target="_blank" rel="noopener noreferrer">JustWatch</a>.</span>
-  </footer>
-
-  <nav class="mobile-nav" aria-label="Navegación móvil">
-    <a href="#roulette"><span aria-hidden="true">🎲</span>Shuffle</a>
-    <a href="#mySpace"><span aria-hidden="true">▤</span>Mi espacio</a>
-    <a href="#collections"><span aria-hidden="true">▦</span>Explorar</a><a href="#together"><span aria-hidden="true">♡</span>Juntas</a>
-  </nav>
+<div class="shelf-heading">
+<div>
+<span class="eyebrow">DETRÁS DE CÁMARA</span>
+<h2>Directores para descubrir</h2>
+</div>
+<span class="muted tiny">Filmografías</span>
+</div>
+<div class="shelf" id="directorShelf"></div><div class="browse-actions"><button class="secondary" id="moreGroups">Cargar más sagas y directores</button></div>
+<div class="shelf-heading">
+<div>
+<span class="eyebrow">DÓNDE MIRAR</span>
+<h2>Plataformas en Argentina</h2>
+</div>
+<span class="muted tiny">Directorio TMDB / JustWatch</span>
+</div>
+<div class="platform-scope panel"><label class="toggleline"><span><strong>Modo general</strong><small id="scopeHint">Todo el catálogo de la plataforma, independientemente de tus listas.</small></span><input checked="" id="generalPlatform" type="checkbox"/><span aria-hidden="true" class="switch"></span></label></div><div class="provider-tools"><input aria-label="Filtrar plataformas" id="providerQuery" placeholder="Filtrar plataformas…" type="search"/><span class="tiny muted" id="providerCount"></span></div><div class="shelf providers" id="platformShelf"></div><button class="textbutton" hidden="" id="moreProviders">Ver todas las plataformas</button>
+<p class="tiny muted">Directorio regional de TMDB/JustWatch. Puede incluir servicios sin títulos por suscripción, gratis o con publicidad.</p>
+<section aria-labelledby="groupTitle" class="group-panel panel" hidden="" id="groupPanel">
+<div class="shelf-heading">
+<div>
+<span class="eyebrow" id="groupTag"></span>
+<h2 id="groupTitle"></h2>
+<p class="small" id="groupSummary"></p>
+</div>
+<button aria-label="Cerrar colección" class="secondary" id="closeGroup">Cerrar ×</button>
+</div>
+<div class="collection-toolbar">
+<div class="collection-preferences">
+<label class="toggleline"><span><strong>No repetir contenido visto</strong><small>Solo para esta colección</small></span><input id="groupUnseen" type="checkbox"/><span aria-hidden="true" class="switch"></span></label>
+<p class="small muted" id="groupEligibility" role="status"></p>
+</div>
+<div class="collection-buttons">
+<button class="primary" id="shuffleGroup">⚄ Sortear colección</button>
+<button class="secondary" id="nextGroup">Siguiente pendiente</button>
+</div>
+</div>
+<div aria-live="polite" class="group-list" id="groupList"></div>
+<div class="group-actions"><button class="secondary" hidden="" id="moreTitles">Cargar más títulos</button><button class="secondary" hidden="" id="pauseScan">Pausar búsqueda</button><button class="secondary" hidden="" id="retryScan">Reintentar pendientes</button></div><p class="small muted" hidden="" id="platformProgress" role="status"></p><details hidden="" id="marathonPlan"><summary>Planificar maratón</summary><label for="marathonRate">Películas por día</label><select id="marathonRate"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select><div id="marathonDays"></div></details>
+</section>
+</section>
+<section class="panel space-panel" id="mySpace"><div class="section-intro"><div><span class="eyebrow">TU PERFIL</span><h2>Mi espacio</h2><p class="small muted" id="prefAccount">Preferencias de este navegador.</p></div><button class="secondary" id="goLists">Ir a mis listas ↗</button></div><div class="appearance"><div><h3>Apariencia</h3><p class="small muted">Elegí tu identidad visual. Podés cambiarla cuando quieras.</p></div><label class="sr-only" for="themeSelect">Tema visual</label><select id="themeSelect"><option value="after-hours">After Hours · lima y carbón</option><option value="violet">Violeta original</option><option value="cinema-noir">Cinema Noir · crema y carbón</option></select></div><h3>Mis plataformas</h3><p class="small muted">Marcá los servicios que usás. El filtro de Shuffle los combina (Argentina).</p><div class="subscription-tools"><div><label for="subscriptionQuery">Buscar plataformas</label><input autocomplete="off" id="subscriptionQuery" placeholder="Netflix, MUBI…" type="search"/></div><label class="subscription-selected"><input id="subscriptionSelected" type="checkbox"/> Solo mis plataformas</label><span class="tiny muted" id="subscriptionCount" role="status"></span></div><div class="subscription-list" id="subscriptionList"></div><p class="small muted" id="prefStatus" role="status"></p><div class="preference-backup"><div><h3>Mis preferencias, conmigo</h3><p class="small muted">Exportá tus plataformas, países excluidos, tema y opciones para recuperarlos en otro dispositivo. No incluye credenciales ni historial de Trakt.</p></div><div class="space-actions"><button class="secondary" id="exportPrefs" type="button">Exportar preferencias</button><button class="secondary" id="importPrefs" type="button">Importar preferencias</button><input accept="application/json,.json" hidden="" id="prefFile" type="file"/></div><p class="small muted" id="backupStatus" role="status"></p></div><div class="space-actions"><button class="secondary" hidden="" id="installApp">Instalar Shuffle</button><button class="textbutton" id="installHelp">Cómo instalar en mi celular</button></div><p class="small muted" hidden="" id="installInstructions">Android: menú del navegador → Instalar aplicación o Agregar a pantalla principal. iPhone: Safari → Compartir → Agregar a pantalla de inicio. La aplicación necesita internet.</p></section>
+<section class="panel space-panel" id="together"><span class="eyebrow">DOS HISTORIALES, UNA PELÍCULA</span><h2>¿Qué vemos juntas?</h2><p class="small muted">Modo privado: compartí un código temporal con otra cuenta conectada. Solo se sortean títulos que ninguna haya visto. Al crear o unirte autorizás usar una copia temporal del historial para comparar candidatos, no para mostrarla a la otra persona. Las salas vencen a los 30 minutos.</p><div class="together-actions"><button class="secondary" id="createRoom">Crear sala</button><input aria-label="Código de sala" autocomplete="off" id="roomCode" maxlength="16" placeholder="Código de sala"/><button class="secondary" id="joinRoom">Unirme</button><button class="textbutton" hidden="" id="leaveRoom">Salir</button></div><p class="small" id="roomStatus" role="status">Conectá Trakt y sincronizá tu historial para comenzar.</p><button class="primary" disabled="" id="drawTogether">⚄ Sortear para las dos</button><div class="group-list" id="togetherResult"></div></section>
+<section class="candidate-section" id="candidates">
+<div class="poolhead">
+<div>
+<h2>En el bombo <span class="count" id="poolCount"></span></h2>
+<p class="muted small">Títulos disponibles en la selección actual. El catálogo general renueva la muestra en cada sorteo.</p>
+</div>
+<button class="textbutton" id="expand">Ver todos</button>
+</div>
+<div class="pool" id="pool"></div>
+<div class="historyhead">
+<h2>Últimos sorteos</h2>
+<button class="textbutton" id="clearHistory">Limpiar</button>
+</div>
+<div class="history muted small" id="history">Todavía no hay sorteos.</div>
+</section>
+</main>
+<dialog aria-describedby="collectionResultSource" aria-labelledby="collectionResultTitle" class="collection-dialog" id="collectionResult">
+<div class="collection-dialog-head">
+<div><span class="eyebrow">EL AZAR DECIDIÓ</span><h2 id="collectionResultTitle">Tu elección</h2><p class="small muted" id="collectionResultSource"></p></div>
+<button aria-label="Cerrar resultado" autofocus="" class="icon-close secondary" id="closeCollectionResult">×</button>
+</div>
+<div aria-busy="false" class="collection-result-body" id="collectionResultBody"></div>
+<p class="collection-result-status small" id="collectionResultStatus" role="status"></p>
+<div class="collection-dialog-actions">
+<button class="primary" id="rerollCollection">⚄ Otro título</button>
+<button class="secondary" id="doneCollection">Volver a la colección</button>
+</div>
+</dialog>
+<footer>
+<span>SHUFFLE / Hecho para indecisos.</span><span>Computadora compartida: cerrá sesión en Shuffle y Trakt, o usá perfiles separados del navegador.</span>
+<span>Esta app usa Trakt y no está avalada ni certificada por Trakt.</span>
+<span>Datos adicionales de TMDB; no avalado ni certificado por TMDB. Disponibilidad: <a href="https://www.justwatch.com/ar" rel="noopener noreferrer" target="_blank">JustWatch</a>.</span>
+</footer>
+<nav aria-label="Navegación móvil" class="mobile-nav">
+<a href="#roulette"><span aria-hidden="true">🎲</span>Shuffle</a>
+<a href="#mySpace"><span aria-hidden="true">▤</span>Mi espacio</a>
+<a href="#collections"><span aria-hidden="true">▦</span>Explorar</a><a href="#together"><span aria-hidden="true">♡</span>Juntas</a>
+</nav>
 </body>
 </html>

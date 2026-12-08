@@ -1,4 +1,4 @@
-# Shuffle Familiar 8.0 (0.8.1)
+# Shuffle Familiar 8.0 (0.8.2)
 
 Aplicación familiar Node.js sin dependencias npm, con Trakt OAuth PKCE y TMDB. No reproduce contenido.
 
@@ -34,5 +34,13 @@ Explorar toma hasta tres páginas por tipo (máximo teórico 120 antes de filtro
 - Juntas (experimental): salas privadas de dos cuentas, código temporal, copia de los IDs de historial al ingresar, vencimiento de 30 minutos. No muestra el historial de la otra persona. Cada participante puede solicitar un sorteo cruzado; no hay transmisión en vivo del resultado. Se pierde al reiniciar Render. Los IDs ausentes impiden verificar todos los vistos.
 - No incluye estadísticas personales ni base de datos persistente en servidor. Las imágenes dependen de la disponibilidad del CDN externo.
 
-## Filtros 8.1 y alcance
+## Filtros 8.2 y alcance
 Consultar ACTUALIZAR.md para las nuevas reglas de duración, países y pruebas. Las preferencias siguen guardándose localmente; PostgreSQL no está integrado todavía.
+
+
+## 8.2 · After Hours
+- Tema inicial After Hours, alternable con Violeta y Cinema Noir en Mi espacio.
+- Logos reales del directorio TMDB; si faltan se muestra inicial y nombre. Búsqueda y filtro de servicios seleccionados.
+- Duración máxima de hasta 600 minutos (solo películas). Tráiler y guardado antes de la sinopsis.
+- Exportación/importación JSON de preferencias locales, sin credenciales. No sincroniza dispositivos automáticamente.
+- Máximo 8 consultas TMDB simultáneas en todo el servidor y cola acotada; las sesiones siguen separadas en memoria, no hay prueba de carga real ni persistencia de sesiones.

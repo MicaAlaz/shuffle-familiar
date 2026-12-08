@@ -9,7 +9,7 @@ const hostAllowed=new Set([originURL.host,...(!secure?[`127.0.0.1:${port}`,`loca
 const familyCode=process.env.FAMILY_ACCESS_CODE||'';
 if(secure&&!familyCode)console.warn('Recomendado: FAMILY_ACCESS_CODE para limitar acceso familiar.');
 function familyAllowed(req){if(!familyCode)return true;const raw=req.headers.authorization||'';if(!raw.startsWith('Basic '))return false;const a=createHash('sha256').update(Buffer.from(raw.slice(6),'base64')).digest(),b=createHash('sha256').update('shuffle:'+familyCode).digest();return timingSafeEqual(a,b);}
-const client=(process.env.TRAKT_CLIENT_ID||'').trim(); const traktUserAgent='ShuffleFamiliar/0.8.1'; const api='https://api.trakt.tv', auth='https://auth.trakt.tv';
+const client=(process.env.TRAKT_CLIENT_ID||'').trim(); const traktUserAgent='ShuffleFamiliar/0.8.2'; const api='https://api.trakt.tv', auth='https://auth.trakt.tv';
 const awards=JSON.parse(await readFile(new URL('./awards.json',import.meta.url),'utf8'));
 const sessions=new Map(), images=new Map(); const random=()=>randomBytes(32).toString('base64url');
 setInterval(()=>{for(const [id,s] of sessions)if(Date.now()-s.last>7*86400000)sessions.delete(id);},3600000).unref();
@@ -38,7 +38,7 @@ async function token(payload){
   const t=await r.json();if(!t.access_token)throw fail('Trakt no devolvió un token válido.',502);
   return {...t,expiresAt:Date.now()+Number(t.expires_in||3600)*1000};
 }
-async function access(s){if(!s.token)return null;if(s.token.expiresAt<Date.now()+60000){if(!s.refresh)s.refresh=token({grant_type:'refresh_token',refresh_token:s.token.refresh_token}).then(t=>s.token=t).finally(()=>delete s.refresh);await s.refresh;}return s.token.access_token;}
+async function access(s){if(!s.token)return null;if(s.token.expiresAt<Date.now()+60000){if(!s.refresh){const original=s.token;s.refresh=token({grant_type:'refresh_token',refresh_token:original.refresh_token}).then(t=>{if(s.token===original)s.token=t;}).finally(()=>delete s.refresh);}await s.refresh;}return s.token?.access_token||null;}
 async function get(s,path,{privateData=false,allowEmptyList=false}={}){if(!client)throw fail('Configurá TRAKT_CLIENT_ID antes de conectar o importar.',503);const t=await access(s);if(privateData&&!t)throw fail('Conectá tu cuenta de Trakt.',401);const r=await fetch(api+path,{headers:{'Content-Type':'application/json','trakt-api-version':'2','trakt-api-key':client,'User-Agent':traktUserAgent,...(t?{Authorization:`Bearer ${t}`}:{})},signal:AbortSignal.timeout(25000)});if(!r.ok){if(r.status===429)throw fail('Trakt alcanzó su límite de consultas. Intentá más tarde.',429);throw fail(`Trakt devolvió ${r.status}. ${r.status===404?'La lista no existe o no está disponible.':r.status===403?'Revisá los permisos de tu app y de la lista.':''}`,r.status);}if(r.status===204&&allowEmptyList)return {data:[],headers:r.headers,noContent:true};return {data:await readJSON(r,'Trakt',path.split('?')[0]),headers:r.headers};}
 async function pages(s,path,opts={}){const key=path;const cached=s.cache.get(key);if(cached&&Date.now()-cached.at<120000)return cached.data;let all=[];for(let page=1;page<=1000;page++){const {data,headers,noContent}=await get(s,`${path}${path.includes('?')?'&':'?'}page=${page}&limit=100`,opts);if(!Array.isArray(data))throw fail('Respuesta inesperada de Trakt.',502);all.push(...data);const count=Number(headers.get('x-pagination-page-count'));if(noContent||(count>0?page>=count:data.length<100)){s.cache.set(key,{data:all,at:Date.now()});return all;}}throw fail('La lista supera el límite de paginación de esta versión.',422);}
 function normalize(row){let type=row.type||(row.movie?'movie':row.show?'show':'');if(!['movie','show'].includes(type))return null;const m=row[type];if(!m?.ids?.trakt)return null;return {id:m.ids.trakt,tmdb:m.ids.tmdb,type,title:m.title,year:m.year,slug:m.ids.slug,runtime:m.runtime,rating:m.rating,listedAt:row.listed_at||row.created_at||null,genres:m.genres||[],overview:m.overview||'',released:m.released,poster:imageKey(m.images?.poster?.[0]),fanart:imageKey(m.images?.fanart?.[0])};}
@@ -52,12 +52,15 @@ async function awardItems(s,kind){const set=awards[kind];const cacheKey='awards:
 
 const tmdbCache=new Map();
 const tmdbPending=new Map();
+let tmdbActive=0;const tmdbQueue=[];
+async function withTmdbSlot(task){if(tmdbActive>=8){if(tmdbQueue.length>=80)throw fail('Shuffle está recibiendo muchas consultas. Volvé a intentar en unos segundos.',503);await new Promise((resolve,reject)=>{const entry={resolve:()=>{clearTimeout(timer);resolve();}};const timer=setTimeout(()=>{const i=tmdbQueue.indexOf(entry);if(i>=0)tmdbQueue.splice(i,1);reject(fail('La consulta está en espera. Volvé a intentar.',503));},15000);tmdbQueue.push(entry);});}else tmdbActive++;try{return await task();}finally{const next=tmdbQueue.shift();if(next)next.resolve();else tmdbActive--;}}
+
 async function tmdb(path,params={}){
  if(!tmdbToken)throw fail('Configurá TMDB_READ_TOKEN para esta función.',503);
  const key=path+'?'+new URLSearchParams(Object.entries(params).sort());const hit=tmdbCache.get(key);
  if(hit&&Date.now()-hit.at<3600000)return hit.data;
  if(tmdbPending.has(key))return tmdbPending.get(key);
- const job=(async()=>{const r=await fetch('https://api.themoviedb.org/3'+key,{headers:{Authorization:'Bearer '+tmdbToken,Accept:'application/json'},signal:AbortSignal.timeout(10000)});if(!r.ok)throw fail('TMDB devolvió '+r.status,r.status);const data=await readJSON(r,'TMDB',path);if(tmdbCache.size>=1800)tmdbCache.delete(tmdbCache.keys().next().value);tmdbCache.set(key,{data,at:Date.now()});return data;})();
+ const job=withTmdbSlot(async()=>{const r=await fetch('https://api.themoviedb.org/3'+key,{headers:{Authorization:'Bearer '+tmdbToken,Accept:'application/json'},signal:AbortSignal.timeout(10000)});if(!r.ok)throw fail('TMDB devolvió '+r.status,r.status);const data=await readJSON(r,'TMDB',path);if(tmdbCache.size>=1800)tmdbCache.delete(tmdbCache.keys().next().value);tmdbCache.set(key,{data,at:Date.now()});return data;});
  tmdbPending.set(key,job);try{return await job;}finally{tmdbPending.delete(key);}
 }
 const tmdbImage=(p,size)=>typeof p==='string'&&/^\/[a-zA-Z0-9_.-]+$/.test(p)?'https://image.tmdb.org/t/p/'+size+p:null;
@@ -154,7 +157,7 @@ if(p==='/auth/callback'){removeRoomMember(s);const v=s.pending;delete s.pending;
 if(p==='/api/recommendations'){if(!s.token)throw fail('Conectá Trakt para obtener recomendaciones.',401);const out=await Promise.allSettled(['movies','shows'].map(async type=>{const {data}=await get(s,`/recommendations/${type}?limit=100&extended=full`,{privateData:true,allowEmptyList:true});return items(data.map(x=>x.movie||x.show?x:{[type==='movies'?'movie':'show']:x}));}));if(out.every(x=>x.status==='rejected'))throw out[0].reason;return json(res,{items:out.flatMap(x=>x.status==='fulfilled'?x.value:[]),warning:out.some(x=>x.status==='rejected')?'Recomendaciones parciales.':''});}
 if(p==='/api/watchlist-add'&&req.method==='POST'){const t=await access(s);if(!t)throw fail('Conectá Trakt.',401);const b=await body(req);if(!['movie','show'].includes(b.type)||!['trakt','tmdb'].includes(b.kind)||!/^\d{1,10}$/.test(String(b.id)))throw fail('Título inválido.');const r=await fetch(api+'/sync/watchlist',{method:'POST',headers:{'Content-Type':'application/json','trakt-api-version':'2','trakt-api-key':client,'User-Agent':traktUserAgent,Authorization:'Bearer '+t},body:JSON.stringify({[b.type==='movie'?'movies':'shows']:[{ids:{[b.kind]:Number(b.id)}}]}),signal:AbortSignal.timeout(15000)});if(!r.ok)throw fail(r.status===420?'Alcanzaste el límite de tu watchlist.':'Trakt devolvió '+r.status,r.status);const d=await readJSON(r,'Trakt','/sync/watchlist');const n=b.type==='movie'?'movies':'shows';if(!(d.added?.[n]||d.existing?.[n]))throw fail('Trakt no confirmó que se guardó el título.',502);s.cache.clear();return json(res,{ok:true,existing:!!d.existing?.[n]});}
 if(p==='/api/room'&&req.method==='POST')return json(res,await roomAction(s,req));
-if(p==='/api/status')return json(res,{configured:!!client,tmdbConfigured:!!tmdbToken,connected:!!s.token,version:'0.8.1'});
+if(p==='/api/status')return json(res,{configured:!!client,tmdbConfigured:!!tmdbToken,connected:!!s.token,version:'0.8.2'});
 if(p==='/api/logout'&&req.method==='POST'){removeRoomMember(s);delete s.token;delete s.pending;s.cache.clear();return json(res,{ok:true});}
 if(p==='/api/profile'){const {data}=await get(s,'/users/settings',{privateData:true});const u=data.user||data;if(!u.username)throw fail('No se pudo identificar la cuenta.',502);return json(res,{username:u.username,name:u.name||u.username});}
 if(p==='/api/sync-part')return json(res,await syncPart(s,u));
