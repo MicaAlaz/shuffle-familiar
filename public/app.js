@@ -641,7 +641,7 @@ $('connect').addEventListener('click', async () => { if (busy || loadCount || $(
         clearCloud();
         renderBlocked();
         clearExtras();
-        applyTheme('club');
+        applyTheme(readStore('random-media-guest-theme', 'tinto'));
         $('subscriptionQuery').value = '';
         $('subscriptionSelected').checked = false;
         onlyPreferred = false;
