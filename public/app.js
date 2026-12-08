@@ -281,7 +281,7 @@ else {
     bar.max = q.aired;
     bar.value = q.watched;
     bar.setAttribute('aria-label', 'Progreso de la serie');
-    copy.append(bar);
+    copy.append(themedProgress(bar, x));
     if (q.next)
         copy.append(elem('p', 'next-episode', `Siguiente: T${q.next.season} · E${q.next.number}${q.next.title ? ' — ' + q.next.title : ''}`));
     else
@@ -773,7 +773,7 @@ async function openGroup(g, trigger = groupTrigger, force = false) { if (busy ||
     const shelf = trigger.closest('.shelf, .group-matches, .saga-discover');
     if (shelf)
         shelf.after($('groupPanel'));
-} const request = ++groupRequest; personalScan = null; partialProviderPage = false; $('platformProgress').hidden = true; $('pauseScan').hidden = true; $('retryScan').hidden = true; activeGroup = g; groupItems = []; $('groupUnseen').checked = (demo || connected) && $('unseen').checked; groupPage = 1; groupMore = false; groupLoading = true; $('groupPanel').hidden = false; $('groupTitle').textContent = g.name; $('groupTag').textContent = g.kind === 'saga' ? 'MARATÓN' : g.kind === 'director' ? 'FILMOGRAFÍA' : 'STREAMING'; $('groupSummary').textContent = g.description; $('groupList').replaceChildren(elem('p', 'small', 'Cargando colección…')); updateGroupButtons(); $('groupPanel').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); try {
+} const request = ++groupRequest; personalScan = null; partialProviderPage = false; $('platformProgress').hidden = true; $('pauseScan').hidden = true; $('retryScan').hidden = true; activeGroup = g; groupItems = []; $('groupUnseen').checked = (demo || connected) && $('unseen').checked; groupPage = 1; groupMore = false; groupLoading = true; $('groupPanel').hidden = false; $('groupTitle').textContent = g.name; $('groupTag').textContent = g.kind === 'saga' ? 'MARATÓN' : g.kind === 'director' ? 'FILMOGRAFÍA' : 'STREAMING'; $('groupSummary').textContent = g.description; $('groupList').replaceChildren(elem('p', 'small', 'Cargando colección…')); updateGroupButtons(); $('groupPanel').scrollIntoView({ block: 'start', behavior: 'smooth' }); try {
     let data;
     if (!configured && !tmdbConfigured) {
         if (g.dynamic)
@@ -1023,6 +1023,18 @@ $('collectionResult').addEventListener('close', () => { collectionRun++; collect
     collectionInvoker.focus({ preventScroll: true });
 else if (groupTrigger?.isConnected)
     groupTrigger.focus({ preventScroll: true }); collectionInvoker = null; });
+function themedProgress(bar, item) {
+    const name = String(item.name || item.title || '').toLowerCase();
+    const genres = JSON.stringify(item.genres || []).toLowerCase();
+    const themes = [ [/harry potter|fantastic beasts|animales fantásticos/, '⚡', '#d9b56a'], [/star wars|star trek/, '✦', '#88b8f6'], [/lord of the rings|señor de los anillos|hobbit/, '💍', '#d4aa63'], [/jurassic/, '🦕', '#92c98f'], [/spider.man|hombre araña/, '🕸️', '#ed9096'], [/marvel|avengers|vengadores/, '★', '#ed9096'], [/pirat/, '⚓', '#84cbd2'], [/fast.*furious|rápidos|misi.n imposible|mission impossible/, '⚡', '#e8b17b'], [/navidad|christmas|grinch|klaus/, '❄️', '#8dcbb2'], [/halloween|scream|alien/, '🎃', '#e8a16c'] ];
+    const match = themes.find(([re]) => re.test(name));
+    const fallback = /horror|terror/.test(genres) ? ['☾','#d0a1e7'] : /romance/.test(genres) ? ['♥','#e5a2bb'] : /science|ficción|sci-fi/.test(genres) ? ['✦','#88b8f6'] : /animation|animación/.test(genres) ? ['✿','#a9d6a2'] : ['🎬','var(--accent)'];
+    const [symbol, color] = match ? match.slice(1) : fallback;
+    const wrapper = elem('div', 'themed-progress'); wrapper.style.setProperty('--progress-color', color);
+    const icon = elem('span', 'progress-symbol', symbol); icon.setAttribute('aria-hidden','true');
+    icon.style.left = Math.max(0, Math.min(100, bar.max ? 100 * bar.value / bar.max : 0)) + '%';
+    wrapper.append(bar, icon); return wrapper;
+}
 function shelfCard(g, id, dynamic = false) { const b = elem('button', 'shelf-card ' + g.kind); b.style.background = g.gradient || 'linear-gradient(130deg,#29385d,#453d72)'; const art = elem('div', 'shelf-art'); if (g.image) {
     const img = elem('img', g.kind === 'platform' ? 'provider-logo' : 'featured-art');
     img.loading = 'lazy';
@@ -1103,7 +1115,7 @@ function updateSagaDiscovery() {
     $('sagaDiscoverHint').textContent = demo ? 'Probá con el historial de ejemplo.' : verified ? 'Empezá o retomá una saga.' : 'Conectá y sincronizá Trakt para distinguir sagas nuevas y pendientes.';
     $('discoverSaga').disabled = sagaBusy || busy || loadCount > 0 || !demo && !tmdbConfigured;
     $('discoverSaga').textContent = sagaBusy ? 'Buscando una saga…' : sagaPrevious ? 'Otra colección' : 'Descubrir colección';
-    select.disabled = sagaBusy;
+    select.disabled = sagaBusy; const again = $('sagaSuggestion').querySelector('.saga-local-actions .primary'); if (again) again.disabled = $('discoverSaga').disabled;
     $('refreshSagaPool').disabled = sagaBusy || !demo && !tmdbConfigured;
 }
 function showSagaSuggestion(g) { const box = $('sagaSuggestion'); box.replaceChildren(); box.hidden = false; const art = elem('div', 'saga-preview-art', '🎬'); if (g.image) {
@@ -1117,10 +1129,10 @@ function showSagaSuggestion(g) { const box = $('sagaSuggestion'); box.replaceChi
     progress.value = p.seen;
     progress.max = p.total;
     progress.setAttribute('aria-label', 'Progreso de la saga');
-    text.append(progress);
+    text.append(themedProgress(progress, g));
     if (p.next)
         text.append(elem('p', 'small', `Siguiente: ${p.next.title}`));
-} const btn = elem('button', 'secondary', 'Ver títulos de la colección'); btn.type = 'button'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'groupPanel'); btn.onclick = () => openGroup(g, btn); text.append(btn); box.append(art, text); }
+} const btn = elem('button', 'secondary', 'Ver títulos de la colección'); btn.type = 'button'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'groupPanel'); btn.onclick = () => openGroup(g, btn); const again = elem('button', 'primary', '↻ Otra colección'); again.type = 'button'; again.onclick = () => selectSaga(); const actions = elem('div', 'saga-local-actions'); actions.append(btn, again); text.append(actions); box.append(art, text); }
 async function selectSaga(force = false) { if (sagaBusy || busy || loadCount)
     return; const mode = $('sagaPreference').value, account = syncGeneration, run = sagaRun, valid = () => account === syncGeneration && run === sagaRun; const status = $('sagaDiscoverStatus'); sagaBusy = true; updateSagaDiscovery(); try {
     let candidates = eligibleSagas(mode);
@@ -2003,7 +2015,7 @@ function renderTitleDetail(x, loading = false) { const box = $('titleDetailBody'
     link.rel = 'noopener noreferrer';
     box.append(link);
 } }
-async function openTitleDetail(x, trigger) { const run = ++titleDetailRun; titleDetailAbort?.abort(); const abort = new AbortController(); titleDetailAbort = abort; titleReturnFocus = trigger; renderTitleDetail(x, !demo && !!x.tmdb); if (!titleDialog.open)
+async function openTitleDetail(x, trigger, seasonal = false) { $('seasonDetailActions').hidden = !seasonal; $('seasonDetailStatus').textContent = ''; const run = ++titleDetailRun; titleDetailAbort?.abort(); const abort = new AbortController(); titleDetailAbort = abort; titleReturnFocus = trigger; renderTitleDetail(x, !demo && !!x.tmdb); if (!titleDialog.open)
     titleDialog.showModal(); $('titleDetailClose').focus(); if (demo || !x.tmdb)
     return; try {
     const r = await fetch('/api/tmdb-detail?' + new URLSearchParams({ type: x.type, id: String(x.tmdb) }), { signal: abort.signal });
@@ -2410,7 +2422,7 @@ for (const id of ['loadInsights', 'loadAgenda', 'loadAnnual']) {
 }
 for (const button of document.querySelectorAll('[data-dashboard]'))
     button.addEventListener('click', () => { goView('roulette'); const panel = $('dashboard-' + button.dataset.dashboard); panel.open = true; panel.scrollIntoView({ block: 'start' }); });
-RandomSeasonal.init({ api, card: nationalCard, open: openTitleDetail, isDemo: () => demo, configured: () => tmdbConfigured, account: () => ({ connected, historyReady, watched, epoch: syncGeneration }), seen: L.hasSeen, blocked: isBlocked, identity: L.identity });
+RandomSeasonal.init({ api, card: nationalCard, open: openTitleDetail, detailOpen: () => titleDialog.open, isDemo: () => demo, configured: () => tmdbConfigured, account: () => ({ connected, historyReady, watched, epoch: syncGeneration }), seen: L.hasSeen, blocked: isBlocked, identity: L.identity });
 ShuffleCinema.init({ api, card: nationalCard, configured: () => tmdbConfigured, isDemo: () => demo, identity: L.identity });
 (async () => { applyTheme(readStore('random-media-guest-theme', 'tinto')); initDemo(); renderBlocked(); sourceRender(); resultRender(); render(); if (location.protocol === 'file:' || document.documentElement.dataset.standalone === 'true') {
     await chooseMode('popular');

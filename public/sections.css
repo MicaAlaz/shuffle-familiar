@@ -188,3 +188,32 @@
   #nationalCinema .national-controls { margin-top: 14px; }
   #together .club-feature .room-actions-grid { gap: 20px; }
 }
+
+/* 1.7 — consistent controls and local discovery results */
+button, input, select, textarea, summary { font-family: var(--shuffle-font); }
+.settings select, .settings .segmented button, .settings .searchable-picker > summary, .settings input:not([type=checkbox]):not([type=radio]) { font-family: var(--shuffle-font); font-size: 13px; font-weight: 600; line-height: 1.4; }
+.settings select, .settings .searchable-picker > summary { min-height: 44px; }
+.settings .segmented button { min-height: 40px; }
+#collections .explore-title { margin-bottom: 16px; }
+#collections .explore-title h2 { font-size: clamp(26px, 3.2vw, 38px); max-width: none; margin: 4px 0 6px; }
+#collections .saga-discover { margin-bottom: 18px; }
+#collections .explore-hub { margin: 0 0 16px; }
+#collections #browseStatus:empty, #collections #sagaDiscoverStatus:empty { display: none; }
+#collections #groupPanel { scroll-margin-top: 90px; }
+.saga-local-actions, .season-result-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+.season-result { margin: 14px 0; display:grid; grid-template-columns: minmax(80px, 130px) minmax(0,1fr); align-items:center; gap:16px; background:var(--season-dark); color:var(--season-fg); }
+.season-result[hidden], .season-detail-actions[hidden] { display:none!important; }
+.season-result .national-film { width:100%; min-width:0; }
+.season-result .title-search-copy { display:none; }
+.season-result .title-search-art { aspect-ratio:2/3; }
+.season-detail-actions { padding: 0 18px 18px; }
+.season-detail-actions p:empty { display:none; }
+.themed-progress { position:relative; margin: 12px 10px 12px 0; }
+.themed-progress progress { display:block; width:100%; height:8px; margin:0; border:0; border-radius:999px; overflow:hidden; appearance:none; background:var(--border); }
+.themed-progress progress::-webkit-progress-bar { background:var(--border); }
+.themed-progress progress::-webkit-progress-value { background:var(--progress-color); border-radius:999px; }
+.themed-progress progress::-moz-progress-bar { background:var(--progress-color); border-radius:999px; }
+.progress-symbol { position:absolute; top:50%; transform:translate(-50%,-50%); font-size:16px; line-height:1; pointer-events:none; filter:drop-shadow(0 1px 2px #0008); }
+@media(max-width:600px) { .season-result { grid-template-columns: minmax(70px,95px) minmax(0,1fr); gap:10px; } #collections .saga-local-actions > button { flex:1 1 120px; } }
+.settings .genre-picker > summary { font: 600 13px/1.4 var(--shuffle-font); min-height:44px; }
+.season-result .title-search-art img { width:100%; height:100%; object-fit:cover; }
