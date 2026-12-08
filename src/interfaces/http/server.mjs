@@ -28,7 +28,7 @@ function familyAllowed(req) { if (!familyCode)
     return true; const raw = req.headers.authorization || ''; if (!raw.startsWith('Basic '))
     return false; const a = createHash('sha256').update(Buffer.from(raw.slice(6), 'base64')).digest(), b = createHash('sha256').update('shuffle:' + familyCode).digest(); return timingSafeEqual(a, b); }
 const client = (process.env.TRAKT_CLIENT_ID || '').trim();
-const traktUserAgent = 'Shuffle/1.13.0';
+const traktUserAgent = 'Shuffle/1.14.0';
 const api = 'https://api.trakt.tv', auth = 'https://auth.trakt.tv';
 const awards = JSON.parse(await readFile(new URL('../../data/awards.json', import.meta.url), 'utf8'));
 const sessionKeyRaw = process.env.SESSION_ENCRYPTION_KEY || '', sessionKey = /^[a-fA-F0-9]{64}$/.test(sessionKeyRaw) ? Buffer.from(sessionKeyRaw, 'hex') : null;
@@ -657,7 +657,7 @@ const server = http.createServer(async (req, res) => {
         if (p === '/api/match' && req.method === 'POST')
             return json(res, await matchAction(s, req));
         if (p === '/api/status')
-            return json(res, { configured: !!client, tmdbConfigured: !!tmdbToken, connected: !!s.token, databaseConfigured: !!process.env.DATABASE_URL, persistentSessions, version: '1.13.0' });
+            return json(res, { configured: !!client, tmdbConfigured: !!tmdbToken, connected: !!s.token, databaseConfigured: !!process.env.DATABASE_URL, persistentSessions, version: '1.14.0' });
         if (p === '/api/logout' && req.method === 'POST') {
             await revokeSession(s);
             removeRoomMember(s);

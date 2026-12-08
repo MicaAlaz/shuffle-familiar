@@ -9646,21 +9646,40 @@ button[data-loading=true]::before { content:''; display:inline-block; width:12px
 #nationalCinema .national-controls .searchable-picker.open-up .genre-options { top:auto;bottom:calc(100% + 6px); }
 .picker-option:hover { transform:none!important; }
 </style><style>/* Shared theme tokens keep the experience compatible with every palette. */
-.cinema-ticket{display:flex;align-items:stretch;background:var(--accent);color:var(--bg);border-radius:9px;overflow:hidden;max-width:100%;margin:.75rem 0;box-shadow:0 7px 20px #0003;animation:ticket-arrival .35s ease-out}
+.symbolic-draw-ticket{display:flex;align-items:stretch;background:var(--accent);color:var(--bg);border-radius:9px;overflow:hidden;max-width:100%;margin:.75rem 0;box-shadow:0 7px 20px #0003;animation:ticket-arrival .35s ease-out}
 .ticket-copy{display:grid;gap:4px;flex:1;min-width:0;padding:11px 14px}.ticket-copy strong{overflow-wrap:anywhere;font-size:1rem}.ticket-copy small{font-size:.69rem;font-weight:700;letter-spacing:.035em}.ticket-stub{display:grid;place-content:center;text-align:center;padding:8px;border-left:2px dashed currentColor;font-size:.65rem;font-weight:800;min-width:65px}
 @keyframes ticket-arrival{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
-.screening-controls{display:flex;justify-content:flex-end;gap:8px;margin:0 0 10px}.screening-controls button{min-height:44px}.screening-mode .screening-controls #enterScreening{display:none}.screening-mode #home>[data-view]:not(.layout),.screening-mode .workspace>:not(#hero):not(.screening-controls),.screening-mode #guideFilters,.screening-mode body>footer,.screening-mode>footer,.screening-mode>.mobile-nav,.screening-mode>header{display:none!important}.screening-mode .layout:not([hidden]){display:block!important;max-width:1050px;margin:0 auto}.screening-mode .hero{min-height:min(650px,80vh);box-shadow:0 18px 80px #0007}.screening-mode #home{padding-top:18px}.screening-mode .result{max-width:none}.screening-mode .herofooter{justify-content:center}.screening-mode .herohead{padding-top:8px}
+.screening-controls{display:flex;justify-content:flex-end;gap:8px;margin:0 0 10px}.screening-controls button{min-height:44px}.screening-mode .screening-controls #enterScreening{display:none}.screening-mode #home>[data-view]:not(.layout):not(.screening-controls),.screening-mode .workspace>:not(#hero):not(.screening-controls),.screening-mode #guideFilters,.screening-mode body>footer,.screening-mode>footer,.screening-mode>.mobile-nav,.screening-mode>header{display:none!important}.screening-mode .layout:not([hidden]){display:block!important;max-width:1050px;margin:0 auto}.screening-mode .hero{min-height:min(650px,80vh);box-shadow:0 18px 80px #0007}.screening-mode #home{padding-top:18px}.screening-mode .result{max-width:none}.screening-mode .herofooter{justify-content:center}.screening-mode .herohead{padding-top:8px}
 .cinema-loading{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid var(--border);border-radius:12px;background:var(--panel);color:var(--fg);margin:8px 0;position:relative;z-index:2}.cinema-loading[hidden]{display:none}.projector-reel{width:30px;height:30px;border:3px solid var(--accent);border-radius:50%;background:radial-gradient(circle at 50% 21%,var(--accent) 0 3px,transparent 4px),radial-gradient(circle at 79% 50%,var(--accent) 0 3px,transparent 4px),radial-gradient(circle at 50% 79%,var(--accent) 0 3px,transparent 4px),radial-gradient(circle at 21% 50%,var(--accent) 0 3px,transparent 4px);animation:reel-spin 1.1s linear infinite;flex:none}.projector-beam{height:5px;flex:1;max-width:100px;background:linear-gradient(90deg,var(--accent),transparent);transform-origin:left;animation:beam-breathe 1.6s ease-in-out infinite alternate}@keyframes reel-spin{to{transform:rotate(360deg)}}@keyframes beam-breathe{from{opacity:.35;transform:scaleX(.55)}to{opacity:1;transform:scaleX(1)}}
 .member-card{background:linear-gradient(125deg,var(--panel),color-mix(in srgb,var(--accent) 12%,var(--panel)));border:1px solid var(--border);border-radius:18px;box-shadow:0 10px 28px #0003;padding:20px;margin:0 0 18px;display:grid;gap:12px}.member-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.member-mark{font-size:1.3rem;font-weight:800;color:var(--accent);letter-spacing:-.05em}.member-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.member-metrics>div{border-top:1px dashed var(--border);padding-top:8px;display:grid;gap:4px}.member-metrics strong{font-size:1.45rem;color:var(--accent)}.member-card p{margin:0}.member-card button{justify-self:start}.member-card h3{overflow-wrap:anywhere;margin:0}.member-card .eyebrow{font-size:.7rem}
 @media(max-width:600px){.screening-mode .hero{min-height:0}.screening-mode #home{padding:10px}.ticket-copy{padding:8px}.ticket-stub{min-width:50px}.member-card{padding:14px}.member-metrics strong{font-size:1.2rem}.member-metrics small{font-size:.7rem}}
-@media(prefers-reduced-motion:reduce){.cinema-ticket,.projector-reel,.projector-beam{animation:none!important}}
-.main-detail{align-self:flex-start;margin:0 0 8px}.national-copy .cinema-ticket,.collection-result-copy .cinema-ticket{max-width:420px}.screening-mode .screening-controls{position:relative;z-index:3}.screening-mode .herofooter{flex-wrap:wrap}.collection-result-body[aria-busy="true"]+.collection-result-status:not(:empty)::before{content:'◉';display:inline-block;color:var(--accent);margin-right:8px;animation:reel-spin 1.1s linear infinite}@media(prefers-reduced-motion:reduce){.collection-result-body[aria-busy="true"]+.collection-result-status:not(:empty)::before{animation:none}}
+@media(prefers-reduced-motion:reduce){.symbolic-draw-ticket,.projector-reel,.projector-beam{animation:none!important}}
+.main-detail{align-self:flex-start;margin:0 0 8px}.national-copy .symbolic-draw-ticket,.collection-result-copy .symbolic-draw-ticket{max-width:420px}.screening-mode .screening-controls{position:relative;z-index:3}.screening-mode .herofooter{flex-wrap:wrap}.collection-result-body[aria-busy="true"]+.collection-result-status:not(:empty)::before{content:'◉';display:inline-block;color:var(--accent);margin-right:8px;animation:reel-spin 1.1s linear infinite}@media(prefers-reduced-motion:reduce){.collection-result-body[aria-busy="true"]+.collection-result-status:not(:empty)::before{animation:none}}
+
+/* 1.14: compact screening toolbar, visible on both sides of the mode toggle. */
+.screening-controls{position:relative;justify-content:flex-end;align-items:center;margin:0 0 10px;min-width:0}
+.screening-controls .screening-toggle{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--accent);border-radius:999px;padding:9px 17px;box-shadow:0 5px 18px color-mix(in srgb,var(--accent) 18%,transparent);transition:transform .2s ease,box-shadow .2s ease,background .2s ease}
+.screening-controls .screening-toggle[hidden],.screening-tip[hidden]{display:none!important}
+.screening-toggle:hover,.screening-toggle:focus-visible{transform:translateY(-2px);box-shadow:0 8px 24px color-mix(in srgb,var(--accent) 35%,transparent)}
+.screening-icon{display:inline-block;color:var(--accent);animation:screening-glow 2.5s ease-in-out infinite}
+@keyframes screening-glow{0%,100%{transform:scale(1);opacity:.8}50%{transform:scale(1.18);opacity:1}}
+.screening-tip{position:absolute;right:0;top:calc(100% + 6px);z-index:20;background:var(--panel);color:var(--fg);border:1px solid var(--border);border-radius:8px;padding:9px 12px;max-width:min(280px,100%);font-size:.8rem;box-shadow:0 6px 18px #0005;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s ease}
+#enterScreening:hover+.screening-tip,#enterScreening:focus-visible+.screening-tip{opacity:1;visibility:visible}
+.screening-mode #home>.screening-controls{max-width:1050px;margin:0 auto 12px}
+@media(prefers-reduced-motion:reduce){.screening-icon{animation:none}.screening-toggle,.screening-tip{transition:none!important;transform:none!important}}
+
+.screening-icon svg{display:block}.hero .resultcopy{overflow-wrap:anywhere}.screening-mode #home>.screening-controls{z-index:4}
 </style><style>/* Last layer: shared control repairs and retro personal space. */
 select:not([multiple]):not([size]),#nationalCinema .national-controls select:not([multiple]):not([size]),#seasonCinema select:not([multiple]):not([size]),.inner-page select:not([multiple]):not([size]){appearance:none!important;-webkit-appearance:none!important;background-image:var(--chevron)!important;background-repeat:no-repeat!important;background-position:right 12px center!important;background-size:16px!important;padding-right:36px!important;}
 .resultcopy>.textbutton,.resultcopy>.result-external{display:block;align-self:flex-start;width:max-content;max-width:100%;margin-top:10px;line-height:1.5}.resultcopy>.result-external{font-size:.85rem;margin-bottom:4px}.resultcopy>.textbutton{padding:5px 0;}
 .welcome-banner{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 16px;margin:14px 0;background:linear-gradient(110deg,var(--panel),color-mix(in srgb,var(--accent) 10%,var(--panel)));border:1px dashed var(--accent);border-radius:12px}.welcome-banner[hidden]{display:none}.welcome-banner p{margin:3px 0}.retro-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.retro-section{padding:18px;margin:14px 0;min-width:0}.retro-section h3{margin:0 0 5px}.retro-section>summary{cursor:pointer;font-weight:750;font-size:1.1rem}.retro-section>summary+div{margin-top:12px}.vhs-shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:12px;padding:12px 6px 18px;border-bottom:8px solid color-mix(in srgb,var(--accent) 20%,var(--panel));box-shadow:0 8px 12px -8px #0008;}.vhs-case{display:flex;flex-direction:column;gap:5px;text-align:left;min-width:0;background:var(--bg);color:var(--fg);border:1px solid var(--border);border-radius:5px;padding:5px;box-shadow:4px 4px 0 color-mix(in srgb,var(--accent) 20%,var(--panel));}.vhs-case strong{font-size:.82rem;overflow-wrap:anywhere}.vhs-case small{color:var(--muted)}.vhs-art{aspect-ratio:2/3;position:relative;background:linear-gradient(150deg,var(--panel),var(--bg));overflow:hidden;border-radius:3px;display:grid;place-items:center}.vhs-art img{position:absolute;width:100%;height:100%;object-fit:cover}.vhs-spine{position:absolute;bottom:0;left:0;right:0;padding:5px;background:var(--bg);color:var(--accent);font-size:.62rem;font-weight:800;letter-spacing:.07em}.ticket-album{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:10px;margin:12px 0;max-height:420px;overflow:auto;padding:2px}.album-ticket{display:grid;gap:5px;align-content:start;background:var(--accent);color:var(--bg);padding:13px 18px;border-radius:8px;border-right:5px dotted var(--bg);overflow-wrap:anywhere;box-shadow:0 5px 12px #0003}.album-ticket small{font-size:.72rem;font-weight:650}.marquee{border:2px solid var(--accent);outline:1px dashed var(--accent2);outline-offset:-7px;background:linear-gradient(130deg,var(--panel),var(--bg));padding:22px;text-align:center;display:grid;gap:7px;border-radius:14px;box-shadow:0 0 24px color-mix(in srgb,var(--accent) 16%,transparent)}.marquee strong{color:var(--accent);font-size:1.25rem;overflow-wrap:anywhere}.marquee p{margin:0}.welcome-dialog{width:min(760px,calc(100% - 24px));max-height:calc(100dvh - 24px);padding:24px;border:1px solid var(--accent);background:var(--panel);color:var(--fg);border-radius:16px;box-shadow:0 20px 70px #0008}.welcome-dialog::backdrop{background:#0009}.welcome-dialog h2{margin:8px 0}.welcome-dialog .retro-actions{margin-top:18px}.profile-help{margin:8px 0 18px}.profile-help a{color:var(--accent)}
 @media(max-width:480px){.retro-section{padding:12px}.vhs-shelf{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.welcome-dialog{padding:16px}.welcome-banner .retro-actions{width:100%}.welcome-banner button{flex:1}}
 #collections .saga-discover{row-gap:12px}#collections .saga-discover #sagaDiscoverStatus:empty{display:none}#collections .saga-suggestion:not([hidden]){margin-bottom:0}
+
+/* Keep reading and keyboard order aligned with the visual navigation. */
+.herofooter #previousTitle,.collection-dialog-actions #previousCollection{order:0}.herofooter #skip,.collection-dialog-actions #doneCollection{order:1}.herofooter #draw,.collection-dialog-actions #rerollCollection{order:2}
+@media(max-width:760px){.herofooter #draw,.collection-dialog-actions #rerollCollection{grid-column:1/-1;grid-row:2}.herofooter #previousTitle,.collection-dialog-actions #previousCollection{grid-column:1;grid-row:1}.herofooter #skip,.collection-dialog-actions #doneCollection{grid-column:2;grid-row:1}.collection-dialog-actions #rerollCollection{margin-bottom:0}}
+#eligiblePool[data-user-collapsed="true"]{display:none!important}
 </style></head>
   <body>
     <header>
@@ -9674,6 +9693,7 @@ select:not([multiple]):not([size]),#nationalCinema .national-controls select:not
     <main id="home">
       <div class="notice" hidden="" id="notice" role="status"></div>
       <div class="sync-notice" hidden="" id="syncNotice" role="status"><span id="syncText"></span><button class="textbutton" id="retrySync">Reintentar</button></div>
+      <section class="screening-controls" data-view="roulette" aria-label="Modo de visualización"><button class="secondary screening-toggle" id="enterScreening" aria-pressed="false" aria-describedby="screeningTip" type="button"><span class="screening-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4m-4 6h4m10-6h4m-4 6h4"/><path d="m10 9 5 3-5 3z"/></svg></span> Modo función</button><span class="screening-tip" id="screeningTip" role="tooltip">Concentrate en el sorteo, sin distracciones.</span><button class="secondary screening-toggle" id="exitScreening" hidden type="button">← Salir del modo función</button></section>
       <section aria-label="Origen del sorteo" class="discover" data-view="roulette" id="roulette">
         <div class="eyebrow">TU CLUB DE CINE</div>
         <div class="discover-copy">
@@ -9698,7 +9718,7 @@ select:not([multiple]):not([size]),#nationalCinema .national-controls select:not
       </section>
       <div class="layout" data-view="roulette">
         <section class="workspace">
-          <div class="screening-controls"><button class="secondary" id="enterScreening" aria-pressed="false" type="button">▣ Modo función</button><button class="secondary" id="exitScreening" hidden type="button">← Salir del modo función</button></div><div class="panel hero" id="hero">
+          <div class="panel hero" id="hero">
             <div class="heroart" id="art"></div>
             <div class="herooverlay"></div>
             <div class="herohead">
@@ -9709,8 +9729,7 @@ select:not([multiple]):not([size]),#nationalCinema .national-controls select:not
             <p aria-live="polite" class="history-status tiny" id="historyStatus"></p>
 <label class="blind-control"><input id="blindMode" type="checkbox"/> Ocultar sinopsis</label>
             <div class="herofooter">
-<button class="primary" id="draw"><span aria-hidden="true" class="shuffleicon"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24" width="18"><path d="M12 3c0 5-4 9-9 9 5 0 9 4 9 9 0-5 4-9 9-9-5 0-9-4-9-9Z M20 2v4M18 4h4"></path></svg></span> <span id="drawLabel">Sorprendeme</span></button>
-<button aria-label="Volver al título anterior" class="secondary previous-title" disabled="" id="previousTitle">← Anterior</button><button class="secondary" hidden="" id="skip">Descartar</button>
+<button aria-label="Volver al título anterior" class="secondary previous-title" disabled="" id="previousTitle">← Anterior</button><button class="secondary" hidden="" id="skip">Descartar</button><button class="primary" id="draw"><span aria-hidden="true" class="shuffleicon"><svg aria-hidden="true" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.9" viewbox="0 0 24 24" width="18"><path d="M12 3c0 5-4 9-9 9 5 0 9 4 9 9 0-5 4-9 9-9-5 0-9-4-9-9Z M20 2v4M18 4h4"></path></svg></span> <span id="drawLabel">Sorprendeme</span></button>
 </div>
           </div>
           <div class="stats stable-stats">
@@ -10106,16 +10125,16 @@ select:not([multiple]):not([size]),#nationalCinema .national-controls select:not
           <div hidden="" id="clubDetail"></div>
         </details>
       </section>
-      <section class="inner-page" id="guide" data-view="guide" hidden aria-labelledby="guideTitle"><div class="page-heading"><span class="eyebrow">TU PRIMERA FUNCIÓN</span><h2 id="guideTitle">El manual de <em>Matiné.</em></h2><p class="muted">Prepará tu experiencia y encontrá todo lo que necesitás, sin perderte entre pantallas.</p></div><div class="panel guide-hero"><h3>Tu noche de cine empieza acá</h3><ol><li>Conectá tu cuenta de Trakt (opcional para explorar).</li><li>Elegí tus plataformas y personalizá tus filtros.</li><li>Volvé a Sortear y dejá que Matiné elija.</li></ol><a class="primary" data-guide-view="roulette" href="#roulette">Empezar a sortear</a></div><div class="guide-grid"><article class="panel guide-card"><span class="guide-number">01 / TU CUENTA</span><h3>Conectá Trakt</h3><p class="small muted">Usá Conectar Trakt en el encabezado y autorizá el acceso. Así Matiné puede consultar tus listas e historial. Sin cuenta podés explorar el catálogo si está habilitado.</p><a class="secondary" data-guide-view="roulette" data-guide-target="guideAccount" href="#roulette">Ir a la cuenta →</a></article><article class="panel guide-card"><span class="guide-number">02 / TU STREAMING</span><h3>Elegí tus plataformas</h3><p class="small muted">En Mi espacio → Mis plataformas, marcá los servicios que usás. Luego activá Solo mis plataformas en el sorteo de catálogo general. La disponibilidad corresponde a Argentina.</p><a class="secondary" data-guide-view="mySpace" data-guide-target="subscriptionsPanel" href="#mySpace">Configurar plataformas →</a></article><article class="panel guide-card"><span class="guide-number">03 / TU FUNCIÓN</span><h3>Personalizá el sorteo</h3><p class="small muted">Elegí el origen y ajustá género, tipo, año, duración (solo películas), puntuación y países excluidos. Activá No repetir contenido visto para usar tu historial.</p><a class="secondary" data-guide-view="roulette" data-guide-target="guideFilters" href="#roulette">Abrir filtros →</a></article><article class="panel guide-card"><span class="guide-number">04 / TU VIDEOTECA</span><h3>Explorá y continuá sagas</h3><p class="small muted">En Explorar podés descubrir colecciones, buscar por saga o director y continuar las empezadas. Siguiente pendiente respeta el orden de estreno; Sortear colección elige al azar.</p><a class="secondary" data-guide-view="collections" data-guide-target="" href="#collections">Explorar colecciones →</a></article><article class="panel guide-card"><span class="guide-number">05 / TU ESTILO</span><h3>Elegí el look de Matiné</h3><p class="small muted">En Mi espacio → Apariencia, elegí entre las paletas y mirá sus colores. El tema se aplica inmediatamente y se guarda en tus preferencias.</p><a class="secondary" data-guide-view="mySpace" data-guide-target="appearance" href="#mySpace">Cambiar apariencia →</a></article><article class="panel guide-card"><span class="guide-number">06 / TUS LÍMITES</span><h3>Contenido que preferís evitar</h3><p class="small muted">Elegí etiquetas sensibles en Mi espacio. Se aplican al sorteo principal según datos disponibles; no garantizan ausencia de contenido sensible.</p><a class="secondary" data-guide-view="mySpace" data-guide-target="contentPreferences" href="#mySpace">Configurar avisos →</a></article><article class="panel guide-card"><span class="guide-number">07 / JUNTOS</span><h3>Armá tu club</h3><p class="small muted">Creá o unite a una sala con código para sortear coincidencias o votar en privado. Los clubes permanentes necesitan Trakt y una base de datos configurada.</p><a class="secondary" data-guide-view="together" data-guide-target="" href="#together">Ir al Club →</a></article><article class="panel guide-card"><span class="guide-number">08 / TUS DATOS</span><h3>Guardá tus preferencias</h3><p class="small muted">Exportá o importá un archivo de preferencias desde Mi espacio. No incluye credenciales ni historial de Trakt. La sincronización entre dispositivos depende de la cuenta y la base de datos.</p><a class="secondary" data-guide-view="mySpace" data-guide-target="preferenceBackup" href="#mySpace">Ver respaldo →</a></article><article class="panel guide-card"><span class="guide-number">09 / EN TU CELULAR</span><h3>Instalá Matiné</h3><p class="small muted">Podés agregar la web a la pantalla de inicio desde el navegador compatible. Matiné necesita internet para consultar sus datos.</p><a class="secondary" data-guide-view="mySpace" data-guide-target="guideInstall" href="#mySpace">Ver cómo instalar →</a></article></div><article class="panel guide-card"><span class="guide-number">10 / MODO FUNCIÓN</span><h3>Tu cine sin distracciones</h3><p>En Sortear, elegí tus filtros y activá Modo función. Conserva el sorteo y la ficha; salí para cambiar los filtros. La entrada es simbólica y no sirve para acceder a una sala.</p><a class="secondary" data-guide-view="roulette" href="#roulette">Ir a Sortear →</a></article><h3>Preguntas frecuentes</h3><details class="panel guide-faq"><summary>¿Dónde veo una película o serie?</summary><p>Abrí su ficha y consultá Dónde ver. Los proveedores y horarios pueden cambiar; confirmá en el servicio. Matiné no reproduce películas ni series.</p></details><details class="panel guide-faq"><summary>¿Qué pasa si no conecto Trakt?</summary><p>Podés usar las funciones de catálogo habilitadas, pero tu historial y tus listas personales necesitan una cuenta conectada. El modo demo utiliza datos de ejemplo.</p></details><details class="panel guide-faq"><summary>¿Por qué no aparecen resultados?</summary><p>Probá ampliar los filtros, revisá el origen del sorteo y actualizá tu historial. Algunas búsquedas necesitan que el servidor tenga TMDB habilitado.</p></details><details class="panel guide-faq"><summary>¿Dónde encuentro cine por país o temporada?</summary><p>En Sortear, debajo del sorteo principal. Elegí el país o la época y descubrí películas; en cine por país podés distinguir producciones nacionales y coproducciones.</p></details><details class="panel guide-faq"><summary>¿Cómo cambio de cuenta?</summary><p>Cerrá sesión desde el encabezado y también en Trakt antes de conectar otra cuenta, o utilizá otro perfil del navegador.</p></details><details class="panel guide-faq"><summary>¿Los avisos de contenido son completos?</summary><p>No. Las etiquetas pueden faltar o estar incompletas. Revisá fuentes adicionales si necesitás evitar contenido específico.</p></details></section>
+      <section class="inner-page" id="guide" data-view="guide" hidden aria-labelledby="guideTitle"><div class="page-heading"><span class="eyebrow">TU PRIMERA FUNCIÓN</span><h2 id="guideTitle">El manual de <em>Matiné.</em></h2><p class="muted">Prepará tu experiencia y encontrá todo lo que necesitás, sin perderte entre pantallas.</p></div><div class="panel guide-hero"><h3>Tu noche de cine empieza acá</h3><ol><li>Conectá tu cuenta de Trakt (opcional para explorar).</li><li>Elegí tus plataformas y personalizá tus filtros.</li><li>Volvé a Sortear y dejá que Matiné elija.</li></ol><a class="primary" data-guide-view="roulette" href="#roulette">Empezar a sortear</a></div><div class="guide-grid"><article class="panel guide-card"><span class="guide-number">01 / TU CUENTA</span><h3>Conectá Trakt</h3><p class="small muted">Usá Conectar Trakt en el encabezado y autorizá el acceso. Así Matiné puede consultar tus listas e historial. Sin cuenta podés explorar el catálogo si está habilitado.</p><a class="secondary" data-guide-view="roulette" data-guide-target="guideAccount" href="#roulette">Ir a la cuenta →</a></article><article class="panel guide-card"><span class="guide-number">02 / TU STREAMING</span><h3>Elegí tus plataformas</h3><p class="small muted">En Mi espacio → Mis plataformas, marcá los servicios que usás. Luego activá Solo mis plataformas en el sorteo de catálogo general. La disponibilidad corresponde a Argentina.</p><a class="secondary" data-guide-view="mySpace" data-guide-target="subscriptionsPanel" href="#mySpace">Configurar plataformas →</a></article><article class="panel guide-card"><span class="guide-number">03 / TU FUNCIÓN</span><h3>Personalizá el sorteo</h3><p class="small muted">Elegí el origen y ajustá género, tipo, año, duración (solo películas), puntuación y países excluidos. Activá No repetir contenido visto para usar tu historial.</p><a class="secondary" data-guide-view="roulette" data-guide-target="guideFilters" href="#roulette">Abrir filtros →</a></article><article class="panel guide-card"><span class="guide-number">04 / TU VIDEOTECA</span><h3>Explorá y continuá sagas</h3><p class="small muted">En Explorar podés descubrir colecciones, buscar por saga o director y continuar las empezadas. Siguiente pendiente respeta el orden de estreno; Sortear colección elige al azar.</p><a class="secondary" data-guide-view="collections" data-guide-target="" href="#collections">Explorar colecciones →</a></article><article class="panel guide-card"><span class="guide-number">05 / TU ESTILO</span><h3>Elegí el look de Matiné</h3><p class="small muted">En Mi espacio → Apariencia, elegí entre las paletas y mirá sus colores. El tema se aplica inmediatamente y se guarda en tus preferencias.</p><a class="secondary" data-guide-view="mySpace" data-guide-target="appearance" href="#mySpace">Cambiar apariencia →</a></article><article class="panel guide-card"><span class="guide-number">06 / TUS LÍMITES</span><h3>Contenido que preferís evitar</h3><p class="small muted">Elegí etiquetas sensibles en Mi espacio. Se aplican al sorteo principal según datos disponibles; no garantizan ausencia de contenido sensible.</p><a class="secondary" data-guide-view="mySpace" data-guide-target="contentPreferences" href="#mySpace">Configurar avisos →</a></article><article class="panel guide-card"><span class="guide-number">07 / JUNTOS</span><h3>Armá tu club</h3><p class="small muted">Creá o unite a una sala con código para sortear coincidencias o votar en privado. Los clubes permanentes necesitan Trakt y una base de datos configurada.</p><a class="secondary" data-guide-view="together" data-guide-target="" href="#together">Ir al Club →</a></article><article class="panel guide-card"><span class="guide-number">08 / TUS DATOS</span><h3>Guardá tus preferencias</h3><p class="small muted">Exportá o importá un archivo de preferencias desde Mi espacio. No incluye credenciales ni historial de Trakt. La sincronización entre dispositivos depende de la cuenta y la base de datos.</p><a class="secondary" data-guide-view="mySpace" data-guide-target="preferenceBackup" href="#mySpace">Ver respaldo →</a></article><article class="panel guide-card"><span class="guide-number">09 / EN TU CELULAR</span><h3>Instalá Matiné</h3><p class="small muted">Podés agregar la web a la pantalla de inicio desde el navegador compatible. Matiné necesita internet para consultar sus datos.</p><a class="secondary" data-guide-view="mySpace" data-guide-target="guideInstall" href="#mySpace">Ver cómo instalar →</a></article></div><article class="panel guide-card"><span class="guide-number">10 / MODO FUNCIÓN</span><h3>Tu cine sin distracciones</h3><p>En Sortear, elegí tus filtros y activá Modo función. Conserva el sorteo y la ficha; salí para cambiar los filtros. Las entradas se guardan en Mi espacio → Álbum de entradas; son simbólicas y no sirven para acceder a una sala.</p><a class="secondary" data-guide-view="roulette" href="#roulette">Ir a Sortear →</a></article><h3>Preguntas frecuentes</h3><details class="panel guide-faq"><summary>¿Dónde veo una película o serie?</summary><p>Abrí su ficha y consultá Dónde ver. Los proveedores y horarios pueden cambiar; confirmá en el servicio. Matiné no reproduce películas ni series.</p></details><details class="panel guide-faq"><summary>¿Qué pasa si no conecto Trakt?</summary><p>Podés usar las funciones de catálogo habilitadas, pero tu historial y tus listas personales necesitan una cuenta conectada. El modo demo utiliza datos de ejemplo.</p></details><details class="panel guide-faq"><summary>¿Por qué no aparecen resultados?</summary><p>Probá ampliar los filtros, revisá el origen del sorteo y actualizá tu historial. Algunas búsquedas necesitan que el servidor tenga TMDB habilitado.</p></details><details class="panel guide-faq"><summary>¿Dónde encuentro cine por país o temporada?</summary><p>En Sortear, debajo del sorteo principal. Elegí el país o la época y descubrí películas; en cine por país podés distinguir producciones nacionales y coproducciones.</p></details><details class="panel guide-faq"><summary>¿Cómo cambio de cuenta?</summary><p>Cerrá sesión desde el encabezado y también en Trakt antes de conectar otra cuenta, o utilizá otro perfil del navegador.</p></details><details class="panel guide-faq"><summary>¿Los avisos de contenido son completos?</summary><p>No. Las etiquetas pueden faltar o estar incompletas. Revisá fuentes adicionales si necesitás evitar contenido específico.</p></details></section>
       <section class="candidate-section" data-view="roulette" id="candidates">
-        <div class="poolhead">
+        <div id="eligiblePool" data-user-collapsed="true"><div class="poolhead">
           <div>
-<h2>En el bombo <span class="count" id="poolCount"></span></h2>
+<h2>Muestra de títulos elegibles <span class="count" id="poolCount"></span></h2>
 <p class="muted small">Títulos disponibles en la selección actual. El catálogo general renueva la muestra en cada sorteo.</p>
 </div>
           <button class="textbutton" id="expand">Ver todos</button>
         </div>
-        <div class="pool" id="pool"></div>
+        <div class="pool" id="pool"></div></div>
         <div class="historyhead">
 <h2>Últimos sorteos</h2>
 <button class="textbutton" id="clearHistory">Limpiar</button>
@@ -10131,8 +10150,7 @@ select:not([multiple]):not([size]),#nationalCinema .national-controls select:not
       <div aria-busy="false" class="collection-result-body" id="collectionResultBody"></div>
       <p class="collection-result-status small" id="collectionResultStatus" role="status"></p>
       <div class="collection-dialog-actions">
-<button class="primary" id="rerollCollection">Otro título</button>
-<button class="secondary" disabled="" id="previousCollection">← Anterior</button><button class="secondary" id="doneCollection">Volver a la colección</button>
+<button class="secondary" disabled="" id="previousCollection">← Anterior</button><button class="secondary" id="doneCollection">Volver a la colección</button><button class="primary" id="rerollCollection">Otro título</button>
 </div>
     </dialog>
     <footer>
@@ -10142,7 +10160,8 @@ select:not([multiple]):not([size]),#nationalCinema .national-controls select:not
 </footer>
     <nav aria-label="Navegación móvil" class="mobile-nav"><a data-view-link="roulette" href="#roulette"><span aria-hidden="true"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="22"><path d="M12 3c0 5-4 9-9 9 5 0 9 4 9 9 0-5 4-9 9-9-5 0-9-4-9-9Z M20 2v4M18 4h4"></path></svg></span>Sortear</a><a data-view-link="titleSearch" href="#titleSearch"><span aria-hidden="true"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="22"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></svg></span>Buscar</a><a data-view-link="collections" href="#collections"><span aria-hidden="true"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="22"><circle cx="12" cy="12" r="9"></circle><path d="m15 9-2 4-4 2 2-4z"></path></svg></span>Explorar</a><a data-view-link="mySpace" href="#mySpace"><span aria-hidden="true"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="22"><circle cx="12" cy="8" r="4"></circle><path d="M4 21v-2a8 8 0 0 1 16 0v2"></path></svg></span>Mi espacio</a><a data-view-link="together" href="#together"><span aria-hidden="true"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="22"><circle cx="9" cy="8" r="3.5"></circle><path d="M2 21v-2a7 7 0 0 1 14 0v2M16 5a4 4 0 0 1 0 8M18 15a6 6 0 0 1 4 6"></path></svg></span>Club</a></nav>
   <dialog id="welcomeDialog" class="welcome-dialog" aria-labelledby="welcomeTitle"><span class="eyebrow" id="welcomeStep"></span><h2 id="welcomeTitle"></h2><p id="welcomeText"></p><div class="retro-actions"><button class="primary" id="welcomeAction" type="button"></button><button class="secondary" id="welcomeBack" type="button">← Anterior</button><button class="secondary" id="welcomeNext" type="button">Siguiente →</button><button class="textbutton" id="welcomeClose" type="button">Omitir</button></div></dialog>
-<script>(function (global) {
+<script>
+(function (global) {
     const key = x => `${x.type}:${x.id}`;
     const identity = x => x.tmdb ? `${x.type}:tmdb-${x.tmdb}` : key(x);
     const hasSeen = (x, watched) => watched.has(key(x)) || watched.has(identity(x));
@@ -10198,8 +10217,10 @@ select:not([multiple]):not([size]),#nationalCinema .national-controls select:not
     }
     global.ShuffleLogic = { sequentialNext, nationalCatalogueProgress, nationalMilestone, warningEligible, mergeSagaPool, pushPrevious, nationalPreferences, verifiedMetadata, sagaProgress, sagaCandidates, collectionCandidates, collectionPick, key, unique, candidates, resumeCandidates, nextUnseen, pick, hasSeen, identity };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
+
 </script>
-<script>(function (g) {
+<script>
+(function (g) {
     const raw = [
         ['it-universe', 'IT', 'saga', 'Universo mixto · continuidad de las películas de 2017 y 2019; orden de estreno', 'linear-gradient(120deg,#361d29,#171520)', [['movie', 'It', 2017, 346364], ['movie', 'It Chapter Two', 2019, 474350], ['show', 'IT: Welcome to Derry', 2025, 200875]]],
         ['star-wars-universe', 'Star Wars', 'saga', 'Selección editorial de películas y series · orden de estreno', 'linear-gradient(120deg,#262735,#171520)', [['movie', 'Star Wars', 1977, 11], ['movie', 'The Empire Strikes Back', 1980, 1891], ['movie', 'Return of the Jedi', 1983, 1892], ['show', 'The Mandalorian', 2019, 82856], ['show', 'Andor', 2022, 83867]]],
@@ -10218,8 +10239,10 @@ select:not([multiple]):not([size]),#nationalCinema .national-controls select:not
     ];
     g.ShuffleGroups = raw.map(([id, name, kind, description, gradient, rows, provider]) => ({ id, name, kind, description, gradient, provider, items: rows.map(([type, title, year, tmdb]) => ({ type, title, year, tmdb })) }));
 })(globalThis);
+
 </script>
-<script>/* Presentation helpers: no network, authentication, or application state. */
+<script>
+/* Presentation helpers: no network, authentication, or application state. */
 (function (global) {
     'use strict';
     const palettes = {
@@ -10448,8 +10471,10 @@ select:not([multiple]):not([size]),#nationalCinema .national-controls select:not
     }
     global.RandomPresentation = { flagIcon, applyCountry, metric, insights, months, agenda };
 })(globalThis);
+
 </script>
-<script>/* Independent seasonal discovery. Public catalogue only; account history is read on draw. */
+<script>
+/* Independent seasonal discovery. Public catalogue only; account history is read on draw. */
 (function (global) {
     'use strict';
     const themes = {
@@ -10545,8 +10570,10 @@ select:not([multiple]):not([size]),#nationalCinema .national-controls select:not
     } }
     global.RandomSeasonal = { init, refresh, resetAccount, defaultSeason };
 })(globalThis);
+
 </script>
-<script>/* Regional theatrical listings. No private data, no new credentials. */
+<script>
+/* Regional theatrical listings. No private data, no new credentials. */
 (function (global) {
     'use strict';
     const $ = id => document.getElementById(id);
@@ -10644,8 +10671,10 @@ select:not([multiple]):not([size]),#nationalCinema .national-controls select:not
     }
     global.ShuffleCinema = { init, refresh };
 })(globalThis);
+
 </script>
-<script>async function api(path, opts = {}) { const r = await fetch(path, { ...opts, cache: 'no-store', headers: { 'Content-Type': 'application/json', ...opts.headers } }); let d; try {
+<script>
+async function api(path, opts = {}) { const r = await fetch(path, { ...opts, cache: 'no-store', headers: { 'Content-Type': 'application/json', ...opts.headers } }); let d; try {
     const raw = await r.text();
     if (!raw.trim())
         throw Error('empty');
@@ -10655,8 +10684,10 @@ catch {
     throw Error(`El servidor devolvió una respuesta vacía o incompleta (HTTP ${r.status}).`);
 } if (!r.ok)
     throw Error(d.error || `Error ${r.status}`); return d; }
+
 </script>
-<script>/* Shared presentation helpers: no credentials or personal data stored. */
+<script>
+/* Shared presentation helpers: no credentials or personal data stored. */
 (function(global){
   const palettes = new Map();
   function palette(url) {
@@ -10678,11 +10709,13 @@ catch {
   function skeleton(node){const el=document.createElement('div');el.className='loading-skeleton';el.setAttribute('aria-hidden','true');node.append(el);return el;}
   function node(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!=null)el.textContent=text;return el;}
   function mediaCard(x,{state='',open}={}){const card=node('button','title-search-card national-film');card.type='button';const art=node('div','title-search-art');if(x.poster){const img=node('img');img.src=x.poster;img.alt='';img.loading='lazy';img.onerror=()=>{img.remove();art.textContent='Sin póster';};art.append(img);}else art.textContent='Sin póster';const copy=node('div','title-search-copy');copy.append(node('strong','',x.title),node('span','small muted',String(x.year||'')));if(state){card.classList.toggle('is-seen',state!=='Pendiente');copy.append(node('span','tiny media-state'+(state==='Pendiente'?' pending':''),state));}card.append(art,copy);card.onclick=()=>open?.(x,card);return card;}
-  function discoveryCard(box,x,{card,open,after}={}){box.replaceChildren();box.hidden=false;const art=card?card(x):mediaCard(x,{open});art.onclick=()=>open?.(x,art);const copy=node('div','national-copy');copy.append(node('strong','',x.title),node('p','small muted',[x.year,x.runtime?x.runtime+' min':'',x.rating?'★ '+Number(x.rating).toFixed(1):''].filter(Boolean).join(' · ')),node('p','small',x.overview||'Sin sinopsis disponible.'));const actions=node('div','season-result-actions'),detail=node('button','secondary','Ver ficha');detail.type='button';detail.onclick=()=>open?.(x,detail);actions.append(detail);copy.append(actions);after?.(copy,x);if(global.MatineExperience)copy.append(global.MatineExperience.ticket(x));box.append(art,copy);}
+  function discoveryCard(box,x,{card,open,after}={}){box.replaceChildren();box.hidden=false;const art=card?card(x):mediaCard(x,{open});art.onclick=()=>open?.(x,art);const copy=node('div','national-copy');copy.append(node('strong','',x.title),node('p','small muted',[x.year,x.runtime?x.runtime+' min':'',x.rating?'★ '+Number(x.rating).toFixed(1):''].filter(Boolean).join(' · ')),node('p','small',x.overview||'Sin sinopsis disponible.'));const actions=node('div','season-result-actions'),detail=node('button','secondary','Ver ficha');detail.type='button';detail.onclick=()=>open?.(x,detail);actions.append(detail);copy.append(actions);after?.(copy,x);box.append(art,copy);}
   global.MatineUI={applyPalette,skeleton,mediaCard,discoveryCard};
 })(globalThis);
+
 </script>
-<script>// Shared immutable catalogue: browser preferences and server validation.
+<script>
+// Shared immutable catalogue: browser preferences and server validation.
 (function(g){
   g.MatineThemes = Object.freeze([
   {
@@ -10867,8 +10900,10 @@ catch {
   }
 ].map(Object.freeze));
 })(globalThis);
+
 </script>
-<script>/* UI-only guide and palette previews. */
+<script>
+/* UI-only guide and palette previews. */
 (function(g){
   function mountThemes(select, container, onChange) {
     select.replaceChildren(); container.replaceChildren();
@@ -10896,21 +10931,25 @@ catch {
   }
   g.MatineGuide={mountThemes,markTheme,mountGuide};
 })(globalThis);
+
 </script>
-<script>/* Presentation only: the existing draw engine and account state remain authoritative. */
+<script>
+/* Presentation only: the existing draw engine and account state remain authoritative. */
 (function(g){
  const byId=id=>document.getElementById(id);
  const dateLabel=(date=new Date())=>new Intl.DateTimeFormat('es-AR',{day:'2-digit',month:'short',year:'numeric'}).format(date);
- function ticket(item){const el=document.createElement('div');el.className='cinema-ticket';const left=document.createElement('div'),right=document.createElement('span');left.className='ticket-copy';const kicker=document.createElement('small');kicker.textContent='MATINÉ / ENTRADA SIMBÓLICA';const title=document.createElement('strong');title.textContent=item.title;const meta=document.createElement('small');meta.textContent=[item.type==='show'?'Serie':'Película',item.year||null,dateLabel()].filter(Boolean).join(' · ');left.append(kicker,title,meta);right.className='ticket-stub';right.textContent='FUNCIÓN ✦';el.append(left,right);return el;}
+ function ticket(item){const el=document.createElement('div');el.className='symbolic-draw-ticket';const left=document.createElement('div'),right=document.createElement('span');left.className='ticket-copy';const kicker=document.createElement('small');kicker.textContent='MATINÉ / ENTRADA SIMBÓLICA';const title=document.createElement('strong');title.textContent=item.title;const meta=document.createElement('small');meta.textContent=[item.type==='show'?'Serie':'Película',item.year||null,dateLabel()].filter(Boolean).join(' · ');left.append(kicker,title,meta);right.className='ticket-stub';right.textContent='FUNCIÓN ✦';el.append(left,right);return el;}
  function loading(active){const hero=byId('hero'),indicator=byId('cinemaLoading');if(!hero||!indicator)return;indicator.hidden=!active;hero.classList.toggle('projecting',!!active);byId('result').setAttribute('aria-busy',String(!!active));}
  function member({profile,connected,demo,stats}){const name=byId('memberName');if(!name)return;name.textContent=connected?(profile?.username?'@'+profile.username:'Cuenta Trakt'):demo?'Cinéfilo de ejemplo':'Invitado';byId('memberRefresh').disabled=!connected||byId('memberRefresh').dataset.busy==='true';byId('memberStatus').textContent=connected?(stats?'Historial de Trakt':'Consultá tus estadísticas para completar el carnet'):demo?'Modo demo · sin estadísticas personales':'Conectá Trakt para conocer tu actividad';for(const [id,value] of [['memberMovies',stats?.movies],['memberShows',stats?.shows],['memberHours',Number.isFinite(stats?.minutes)?Math.round(stats.minutes/60):null]])byId(id).textContent=connected&&Number.isFinite(value)?String(value):'—';}
  let enabled=false,previousFocus=null;
- function setMode(on,{focus=true}={}){on=!!on;if(on===enabled)return;enabled=on;document.body.classList.toggle('screening-mode',on);const enter=byId('enterScreening'),exit=byId('exitScreening');enter.setAttribute('aria-pressed',String(on));exit.hidden=!on;if(on){previousFocus=document.activeElement;exit.scrollIntoView({block:'start',behavior:'instant'});if(focus)exit.focus({preventScroll:true});}else if(focus&&previousFocus?.isConnected){previousFocus.focus();} }
+ function setMode(on,{focus=true}={}){on=!!on;if(on===enabled)return;enabled=on;document.body.classList.toggle('screening-mode',on);const enter=byId('enterScreening'),exit=byId('exitScreening');enter.setAttribute('aria-pressed',String(on));exit.hidden=!on;byId('screeningTip').hidden=on;if(on){previousFocus=document.activeElement;exit.scrollIntoView({block:'start',behavior:'instant'});if(focus)exit.focus({preventScroll:true});}else if(focus&&previousFocus?.isConnected){previousFocus.focus();} }
  function mount(){byId('enterScreening').addEventListener('click',()=>setMode(true));byId('exitScreening').addEventListener('click',()=>setMode(false));document.addEventListener('keydown',e=>{if(e.key==='Escape'&&enabled&&!document.querySelector('dialog[open]'))setMode(false);});}
  g.MatineExperience={ticket,loading,member,mount,leave:()=>setMode(false,{focus:false}),dateLabel};
 })(globalThis);
+
 </script>
-<script>/* Personal cinema shelf. No credentials, network requests or cloud writes. */
+<script>
+/* Personal cinema shelf. No credentials, network requests or cloud writes. */
 (function(g){
  const $=id=>document.getElementById(id), node=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;};
  const LIMIT=100, prefix='matine-ticket-album:';
@@ -10933,8 +10972,10 @@ catch {
  function mount(state,open,goView){getState=state;openDetail=open;const d=$('welcomeDialog');const paint=()=>{const [title,desc,label]=steps[step];$('welcomeStep').textContent=`ENTRADA DE BIENVENIDA · ${step+1}/${steps.length}`;$('welcomeTitle').textContent=title;$('welcomeText').textContent=desc;$('welcomeAction').textContent=label;$('welcomeBack').disabled=step===0;$('welcomeNext').textContent=step===steps.length-1?'Terminar':'Siguiente →';};const dismiss=()=>{try{localStorage.setItem('matine-welcome-seen','1');}catch{}$('welcomeBanner').hidden=true;};const launch=()=>{step=0;paint();if(!d.open)d.showModal();};for(const id of ['welcomeStart','welcomeReplay'])$(id).onclick=launch;$('welcomeSkip').onclick=dismiss;$('welcomeClose').onclick=()=>{dismiss();d.close();};d.addEventListener('cancel',dismiss);$('welcomeBack').onclick=()=>{if(step>0){step--;paint();}};$('welcomeNext').onclick=()=>{if(step===steps.length-1){dismiss();d.close();}else{step++;paint();}};$('welcomeAction').onclick=()=>{const [, , ,view,target]=steps[step];dismiss();d.close();goView(view);const el=$(target);if(el.tagName==='DETAILS')el.open=true;if(target==='guideFilters'&&$('toggleFilters').getAttribute('aria-expanded')!=='true')$('toggleFilters').click();requestAnimationFrame(()=>{el.scrollIntoView({block:'start'});el.focus({preventScroll:true});});};try{$('welcomeBanner').hidden=localStorage.getItem('matine-welcome-seen')==='1';}catch{$('welcomeBanner').hidden=false;}$('clearTicketAlbum').onclick=()=>{const k=scope();if(k&&confirm('¿Borrar todas las entradas de este álbum local?')){if(write(k,[])){lastKey='';refresh();}else $('albumStatus').textContent='No se pudo borrar el álbum.';}};}
  g.MatineVideoclub={entry,read,write,record,refresh,mount};
 })(globalThis);
+
 </script>
-<script>'use strict';
+<script>
+'use strict';
 const $ = id => document.getElementById(id), L = globalThis.ShuffleLogic;
 const demoRows = [['movie', 1, 'Interstellar', 2014, 169, 8.8, ['science-fiction', 'drama'], 'Un grupo de exploradores viaja más allá de la galaxia en busca de un futuro para la humanidad.'], ['movie', 2, 'Arrival', 2016, 116, 8.1, ['science-fiction', 'drama'], 'Una lingüista intenta comunicarse con visitantes de otro mundo.'], ['show', 3, 'Severance', 2022, 0, 8.8, ['science-fiction', 'thriller'], 'Un procedimiento separa los recuerdos laborales de la vida personal.'], ['movie', 4, 'The Grand Budapest Hotel', 2014, 99, 8.1, ['comedy', 'drama'], 'Las aventuras de un conserje y su protegido en un hotel europeo.'], ['show', 5, 'The Bear', 2022, 0, 8.3, ['drama', 'comedy'], 'Un chef vuelve a Chicago para dirigir el negocio familiar.'], ['movie', 6, 'Past Lives', 2023, 106, 7.9, ['romance', 'drama'], 'Dos amigos de infancia se reencuentran después de muchos años.'], ['movie', 7, 'Parasite', 2019, 132, 8.5, ['thriller', 'drama'], 'Dos familias de mundos muy distintos terminan entrelazadas.'], ['show', 8, 'Dark', 2017, 0, 8.8, ['science-fiction', 'thriller'], 'La desaparición de un niño revela secretos de un pequeño pueblo.'], ['movie', 9, 'Dune: Part Two', 2024, 166, 8.6, ['science-fiction', 'adventure'], 'Paul Atreides enfrenta una decisión que cambiará el destino del universo.'], ['movie', 10, 'Aftersun', 2022, 102, 7.7, ['drama'], 'Una mujer recuerda unas vacaciones con su padre.'], ['show', 11, 'Fleabag', 2016, 0, 8.6, ['comedy', 'drama'], 'Una joven londinense intenta navegar su vida y sus vínculos.'], ['movie', 12, 'Knives Out', 2019, 130, 7.9, ['mystery', 'comedy'], 'Un detective investiga una muerte en una familia excéntrica.']];
 const demoItems = demoRows.map(([type, id, title, year, runtime, rating, genres, overview]) => ({ type, id, title, year, runtime, rating, genres, overview, listedAt: new Date(Date.now() - (id % 2 ? 240 : 90) * 86400000).toISOString() }));
@@ -11197,7 +11238,7 @@ function resultRender() { const r = $('result'), a = $('art'); r.replaceChildren
     img.alt = 'Póster de ' + x.title;
     img.onerror = () => img.remove();
     frame.append(img);
-} r.append(frame); const meta = [x.type === 'movie' ? 'PELÍCULA' : 'SERIE', x.year, x.runtime ? `${x.runtime} min${x.type === 'show' ? '/episodio' : ''}` : '', x.rating ? `★ ${Number(x.rating).toFixed(1)}${demo ? ' (demo)' : x.tmdbOnly ? ' (TMDB)' : ''}` : ''].filter(Boolean).join('  ·  '); copy.append(elem('div', 'meta', meta), elem('h3', '', x.title)); copy.append(MatineExperience.ticket(x)); const detailButton = elem('button', 'secondary main-detail', 'Ver ficha completa'); detailButton.type = 'button'; detailButton.onclick = () => openTitleDetail(x, detailButton); copy.append(detailButton); appendResultActions(copy, x); if (!$('blindMode').checked)
+} r.append(frame); const meta = [x.type === 'movie' ? 'PELÍCULA' : 'SERIE', x.year, x.runtime ? `${x.runtime} min${x.type === 'show' ? '/episodio' : ''}` : '', x.rating ? `★ ${Number(x.rating).toFixed(1)}${demo ? ' (demo)' : x.tmdbOnly ? ' (TMDB)' : ''}` : ''].filter(Boolean).join('  ·  '); copy.append(elem('div', 'meta', meta), elem('h3', '', x.title)); const detailButton = elem('button', 'secondary main-detail', 'Ver ficha completa'); detailButton.type = 'button'; detailButton.onclick = () => openTitleDetail(x, detailButton); copy.append(detailButton); appendResultActions(copy, x); if (!$('blindMode').checked)
     copy.append(elem('p', 'synopsis', x.overview || 'No hay sinopsis disponible.'));
 else {
     const reveal = elem('button', 'textbutton', 'Mostrar sinopsis');
@@ -11855,7 +11896,6 @@ function renderCollectionResult(x) {
     }
     const copy = elem('div', 'collection-result-copy');
     copy.append(elem('div', 'eyebrow', [x.type === 'movie' ? 'PELÍCULA' : 'SERIE', x.year, x.runtime ? x.runtime + ' min' : '', x.rating ? '★ ' + Number(x.rating).toFixed(1) : ''].filter(Boolean).join(' · ')), elem('h3', '', x.title));
-    if (!collectionSequential) copy.append(MatineExperience.ticket(x));
     appendResultActions(copy, x);
     copy.append(elem('p', 'synopsis', x.overview || 'Sin sinopsis disponible.'));
     if (groupHistoryReady())
@@ -13422,20 +13462,23 @@ ShuffleCinema.init({ api, card: nationalCard, configured: () => tmdbConfigured, 
 catch (e) {
     notice('No se pudo consultar el servidor: ' + e.message + ' · Los datos de ejemplo no son tu cuenta.');
 } })();
+
 </script>
-<script>(function(){
- const items={guideFilters:'Filtros del sorteo',quickPreset:'Selector de ánimo',nationalResult:'Resultado de cine por país',seasonResult:'Resultado de temporada',nationalCinema:'Cine por país',seasonCinema:'Temporadas',cinemaFeature:'Cartelera',homeDashboard:'Mi actividad',sagaSuggestion:'Resultado de colección',groupPanel:'Detalle de colección'};
+<script>
+(function(){
+ const items={eligiblePool:'Mostrar muestra de títulos elegibles',guideFilters:'Filtros del sorteo',quickPreset:'Selector de ánimo',nationalResult:'Resultado de cine por país',seasonResult:'Resultado de temporada',nationalCinema:'Cine por país',seasonCinema:'Temporadas',cinemaFeature:'Cartelera',homeDashboard:'Mi actividad',sagaSuggestion:'Resultado de colección',groupPanel:'Detalle de colección'};
  const key='matine:visible-sections:v1'; let prefs={}; try{prefs=JSON.parse(localStorage.getItem(key)||'{}')||{};}catch{}
  function apply(id,on){ const node=document.getElementById(id),el=id==='quickPreset'?node?.closest('.quick-discovery'):node;if(el)el.dataset.userCollapsed=String(!on); }
  // Approved assets may be registered here after checking each brand's usage rules.
  const approvedBrands={};
  function decorateBrands(root){for(const el of root.querySelectorAll('a,button')){if(el.querySelector('img, .brand-inline-logo'))continue;const name=Object.keys(approvedBrands).find(n=>el.textContent.toLowerCase().includes(n.toLowerCase()));if(!name)continue;const img=document.createElement('img');img.className='brand-inline-logo';img.alt='';img.src=approvedBrands[name];img.onerror=()=>img.remove();el.prepend(img);}}
- function mount(){ decorateBrands(document); for(const host of document.querySelectorAll('[data-visibility-options]')) {for(const [id,label] of Object.entries(items)){if((host.dataset.visibilityOptions==='collections')!==(['sagaSuggestion','groupPanel'].includes(id)))continue;const row=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=prefs[id]!==false;row.append(c,document.createTextNode(label));host.append(row);apply(id,c.checked);c.onchange=()=>{prefs[id]=c.checked;apply(id,c.checked);try{localStorage.setItem(key,JSON.stringify(prefs));}catch{}};}}
+ function mount(){ decorateBrands(document); for(const host of document.querySelectorAll('[data-visibility-options]')) {for(const [id,label] of Object.entries(items)){if((host.dataset.visibilityOptions==='collections')!==(['sagaSuggestion','groupPanel'].includes(id)))continue;const row=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=id==='eligiblePool'?prefs[id]===true:prefs[id]!==false;row.append(c,document.createTextNode(label));host.append(row);apply(id,c.checked);c.onchange=()=>{prefs[id]=c.checked;apply(id,c.checked);try{localStorage.setItem(key,JSON.stringify(prefs));}catch{}};}}
  const drawIds=['draw','nationalDraw','seasonDraw','discoverSaga'];for(const id of drawIds){const b=document.getElementById(id);if(!b)continue;b.addEventListener('click',()=>{queueMicrotask(()=>{if(b.disabled)b.dataset.loading='true';});});new MutationObserver(()=>{if(!b.disabled)delete b.dataset.loading;}).observe(b,{attributes:true,attributeFilter:['disabled']});}
  document.addEventListener('click',e=>{for(const d of document.querySelectorAll('.genre-picker[open]'))if(!d.contains(e.target))d.open=false;});
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();
 })();
+
 </script>
 </body>
 </html>

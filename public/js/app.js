@@ -261,7 +261,7 @@ function resultRender() { const r = $('result'), a = $('art'); r.replaceChildren
     img.alt = 'Póster de ' + x.title;
     img.onerror = () => img.remove();
     frame.append(img);
-} r.append(frame); const meta = [x.type === 'movie' ? 'PELÍCULA' : 'SERIE', x.year, x.runtime ? `${x.runtime} min${x.type === 'show' ? '/episodio' : ''}` : '', x.rating ? `★ ${Number(x.rating).toFixed(1)}${demo ? ' (demo)' : x.tmdbOnly ? ' (TMDB)' : ''}` : ''].filter(Boolean).join('  ·  '); copy.append(elem('div', 'meta', meta), elem('h3', '', x.title)); copy.append(MatineExperience.ticket(x)); const detailButton = elem('button', 'secondary main-detail', 'Ver ficha completa'); detailButton.type = 'button'; detailButton.onclick = () => openTitleDetail(x, detailButton); copy.append(detailButton); appendResultActions(copy, x); if (!$('blindMode').checked)
+} r.append(frame); const meta = [x.type === 'movie' ? 'PELÍCULA' : 'SERIE', x.year, x.runtime ? `${x.runtime} min${x.type === 'show' ? '/episodio' : ''}` : '', x.rating ? `★ ${Number(x.rating).toFixed(1)}${demo ? ' (demo)' : x.tmdbOnly ? ' (TMDB)' : ''}` : ''].filter(Boolean).join('  ·  '); copy.append(elem('div', 'meta', meta), elem('h3', '', x.title)); const detailButton = elem('button', 'secondary main-detail', 'Ver ficha completa'); detailButton.type = 'button'; detailButton.onclick = () => openTitleDetail(x, detailButton); copy.append(detailButton); appendResultActions(copy, x); if (!$('blindMode').checked)
     copy.append(elem('p', 'synopsis', x.overview || 'No hay sinopsis disponible.'));
 else {
     const reveal = elem('button', 'textbutton', 'Mostrar sinopsis');
@@ -919,7 +919,6 @@ function renderCollectionResult(x) {
     }
     const copy = elem('div', 'collection-result-copy');
     copy.append(elem('div', 'eyebrow', [x.type === 'movie' ? 'PELÍCULA' : 'SERIE', x.year, x.runtime ? x.runtime + ' min' : '', x.rating ? '★ ' + Number(x.rating).toFixed(1) : ''].filter(Boolean).join(' · ')), elem('h3', '', x.title));
-    if (!collectionSequential) copy.append(MatineExperience.ticket(x));
     appendResultActions(copy, x);
     copy.append(elem('p', 'synopsis', x.overview || 'Sin sinopsis disponible.'));
     if (groupHistoryReady())

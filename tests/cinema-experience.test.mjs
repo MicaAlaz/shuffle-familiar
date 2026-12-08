@@ -7,7 +7,7 @@ const ui=globalThis.MatineExperience;
 test('symbolic ticket uses text nodes and includes title and medium',()=>{
  const old=globalThis.document;
  globalThis.document={createElement(tag){return {tag,children:[],textContent:'',append(...items){this.children.push(...items);}};}};
- try { const t=ui.ticket({title:'<script>película</script>',type:'movie',year:2024});assert.equal(t.className,'cinema-ticket');assert.equal(t.children[0].children[1].textContent,'<script>película</script>');assert.match(t.children[0].children[2].textContent,/Película · 2024/);assert.match(t.children[0].children[0].textContent,/SIMBÓLICA/); }
+ try { const t=ui.ticket({title:'<script>película</script>',type:'movie',year:2024});assert.equal(t.className,'symbolic-draw-ticket');assert.equal(t.children[0].children[1].textContent,'<script>película</script>');assert.match(t.children[0].children[2].textContent,/Película · 2024/);assert.match(t.children[0].children[0].textContent,/SIMBÓLICA/); }
  finally {globalThis.document=old;}
 });
 test('cinema experience assets are public and HTML has reversible mode controls',async()=>{
