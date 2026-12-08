@@ -1,0 +1,185 @@
+// Shared immutable catalogue: browser preferences and server validation.
+(function(g){
+  g.MatineThemes = Object.freeze([
+  {
+    "id": "tinto",
+    "name": "Tinto",
+    "description": "Vino y marfil",
+    "bg": "#171217",
+    "panel": "#241c24",
+    "border": "#4b3945",
+    "fg": "#fff3e9",
+    "muted": "#c6b7c3",
+    "accent": "#f2a5a7",
+    "accent2": "#f4c9a6"
+  },
+  {
+    "id": "midnight-show",
+    "name": "Trasnoche",
+    "description": "Tinta y rosa viejo",
+    "bg": "#16151f",
+    "panel": "#252331",
+    "border": "#494357",
+    "fg": "#fbf4ee",
+    "muted": "#c3b9cb",
+    "accent": "#f1bab5",
+    "accent2": "#f4cfb8"
+  },
+  {
+    "id": "video-90",
+    "name": "Video Club ’90",
+    "description": "Carbón y ámbar",
+    "bg": "#17191d",
+    "panel": "#262932",
+    "border": "#414653",
+    "fg": "#f8f2e7",
+    "muted": "#c3c6d0",
+    "accent": "#edbd72",
+    "accent2": "#f5d8aa"
+  },
+  {
+    "id": "club",
+    "name": "Club de cine",
+    "description": "Petróleo y rosa",
+    "bg": "#122023",
+    "panel": "#1d3034",
+    "border": "#3b5155",
+    "fg": "#f8f3ec",
+    "muted": "#b8cbc8",
+    "accent": "#efbaa9",
+    "accent2": "#f6d5bc"
+  },
+  {
+    "id": "after-hours",
+    "name": "After Hours",
+    "description": "Lima y carbón",
+    "bg": "#181720",
+    "panel": "#262631",
+    "border": "#464652",
+    "fg": "#f8f6ed",
+    "muted": "#bfc0c7",
+    "accent": "#cfdf9b",
+    "accent2": "#e2ebbc"
+  },
+  {
+    "id": "violet",
+    "name": "Violeta",
+    "description": "Noche azul y lavanda",
+    "bg": "#10131e",
+    "panel": "#1b2030",
+    "border": "#373d55",
+    "fg": "#f7f4ff",
+    "muted": "#b4bdd1",
+    "accent": "#b9abf6",
+    "accent2": "#d0c6ff"
+  },
+  {
+    "id": "cinema-noir",
+    "name": "Cinema Noir",
+    "description": "Crema y carbón",
+    "bg": "#151514",
+    "panel": "#242321",
+    "border": "#44413b",
+    "fg": "#f9f3e8",
+    "muted": "#c8c0b4",
+    "accent": "#dfcda7",
+    "accent2": "#f1e0bd"
+  },
+  {
+    "id": "velvet",
+    "name": "Terciopelo rojo",
+    "description": "Butacas de teatro y dorado",
+    "bg": "#211015",
+    "panel": "#352027",
+    "border": "#66434b",
+    "fg": "#fff2df",
+    "muted": "#d8bfc3",
+    "accent": "#e5b86e",
+    "accent2": "#f2c9be"
+  },
+  {
+    "id": "technicolor",
+    "name": "Technicolor ’50",
+    "description": "Petróleo, menta y coral",
+    "bg": "#102524",
+    "panel": "#203b39",
+    "border": "#47645d",
+    "fg": "#fff6dc",
+    "muted": "#c2d4ca",
+    "accent": "#f4a491",
+    "accent2": "#a9dfc5"
+  },
+  {
+    "id": "drive-in",
+    "name": "Autocine ’60",
+    "description": "Azul noche y neón rosa",
+    "bg": "#171b35",
+    "panel": "#292e49",
+    "border": "#515779",
+    "fg": "#fff1de",
+    "muted": "#c8c7df",
+    "accent": "#f6abce",
+    "accent2": "#9bdde6"
+  },
+  {
+    "id": "super8",
+    "name": "Súper 8",
+    "description": "Sepia, oliva y miel",
+    "bg": "#282118",
+    "panel": "#393224",
+    "border": "#6a5e43",
+    "fg": "#fff1d6",
+    "muted": "#d5c9a9",
+    "accent": "#e9bb79",
+    "accent2": "#bbce99"
+  },
+  {
+    "id": "grindhouse",
+    "name": "Grindhouse ’70",
+    "description": "Óxido y mostaza",
+    "bg": "#241915",
+    "panel": "#382821",
+    "border": "#705342",
+    "fg": "#fff0d8",
+    "muted": "#d8c4b1",
+    "accent": "#edaa70",
+    "accent2": "#e3cb75"
+  },
+  {
+    "id": "vhs-neon",
+    "name": "VHS ’80",
+    "description": "Ciruela y turquesa",
+    "bg": "#20152f",
+    "panel": "#352447",
+    "border": "#674978",
+    "fg": "#fff0ff",
+    "muted": "#d4c1e5",
+    "accent": "#9ee2d6",
+    "accent2": "#f3a9db"
+  },
+  {
+    "id": "art-deco",
+    "name": "Art Déco",
+    "description": "Esmeralda y champán",
+    "bg": "#12221c",
+    "panel": "#21372e",
+    "border": "#496556",
+    "fg": "#fff5de",
+    "muted": "#c8d4c1",
+    "accent": "#e5c58b",
+    "accent2": "#a9d4b8"
+  },
+  {
+    "id": "cine-paris",
+    "name": "Ciné-Paris",
+    "description": "Azul ahumado y terracota",
+    "bg": "#1b2530",
+    "panel": "#293747",
+    "border": "#536576",
+    "fg": "#fff0df",
+    "muted": "#c5ced8",
+    "accent": "#f1ad90",
+    "accent2": "#d7c5a0"
+  }
+].map(Object.freeze));
+})(globalThis);

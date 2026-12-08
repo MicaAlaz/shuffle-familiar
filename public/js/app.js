@@ -1360,11 +1360,11 @@ function renderSubscriptions() { const box = $('subscriptionList'); if (!box)
     box.append(elem('p', 'small muted', 'No encontramos plataformas con esos filtros.')); }
 $('subscriptionQuery').oninput = renderSubscriptions;
 $('subscriptionSelected').onchange = renderSubscriptions;
-const validThemes = ['tinto', 'midnight-show', 'video-90', 'club', 'after-hours', 'violet', 'cinema-noir'];
-function applyTheme(t) { visualTheme = validThemes.includes(t) ? t : 'tinto'; document.documentElement.dataset.theme = visualTheme; $('themeSelect').value = visualTheme; const meta = document.querySelector('meta[name="theme-color"]'); if (meta)
-    meta.content = visualTheme === 'tinto' ? '#19121c' : visualTheme === 'midnight-show' ? '#14121d' : visualTheme === 'video-90' ? '#16191e' : visualTheme === 'club' ? '#10272B' : visualTheme === 'violet' ? '#101525' : visualTheme === 'cinema-noir' ? '#111110' : '#171520'; }
-$('themeSelect').onchange = () => { applyTheme($('themeSelect').value); if (!connected)
-    store('random-media-guest-theme', visualTheme); savePrefs(); };
+const validThemes = MatineThemes.map(t=>t.id);
+function applyTheme(t) { visualTheme = validThemes.includes(t) ? t : 'tinto'; document.documentElement.dataset.theme = visualTheme; $('themeSelect').value = visualTheme; MatineGuide.markTheme($('themeChoices'), visualTheme); const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = MatineThemes.find(x=>x.id===visualTheme).bg; }
+function chooseTheme(t) { applyTheme(t); if (!connected) store('random-media-guest-theme', visualTheme); savePrefs(); }
+MatineGuide.mountThemes($('themeSelect'), $('themeChoices'), chooseTheme);
+$('themeSelect').onchange = () => chooseTheme($('themeSelect').value);
 function preferenceData() { return { avoidWarnings: [...avoidWarnings], avoidUnknown, nationalCountry, nationalGoal, blocked: blockedMedia, subs: [...subscriptionIds], complete: $('completeOnly').checked, only: onlyPreferred, countries: [...excludedCountries], theme: visualTheme }; }
 $('exportPrefs').onclick = () => { const blob = new Blob([JSON.stringify({ format: 'shuffle-preferences-v1', ...preferenceData() }, null, 2)], { type: 'application/json' }); const url = URL.createObjectURL(blob); const a = elem('a'); a.href = url; a.download = 'shuffle-preferencias.json'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); $('backupStatus').textContent = 'Archivo generado. Guardalo en un lugar seguro.'; };
 $('importPrefs').onclick = () => { $('prefFile').click(); };
@@ -2051,7 +2051,7 @@ async function ensureExploreArt() { if (!tmdbConfigured || featuredArtRequested)
 catch {
     featuredArtRequested = false;
 } }
-const viewIds = ['roulette', 'titleSearch', 'collections', 'mySpace', 'together'];
+const viewIds = ['roulette', 'titleSearch', 'collections', 'mySpace', 'together', 'guide'];
 function goView(view, { scroll = true, updateHash = true } = {}) { if (!viewIds.includes(view))
     view = 'roulette'; for (const e of document.querySelectorAll('[data-view]'))
     e.hidden = e.dataset.view !== view; for (const a of document.querySelectorAll('[data-view-link]')) {
@@ -2071,6 +2071,7 @@ function historyReplace(view) { try {
 catch { } }
 for (const a of document.querySelectorAll('[data-view-link]'))
     a.onclick = e => { e.preventDefault(); goView(a.dataset.viewLink); };
+MatineGuide.mountGuide(goView);
 window.addEventListener('hashchange', () => goView(location.hash.slice(1), { updateHash: false }));
 goView(location.hash.slice(1), { scroll: false, updateHash: false });
 const warningLabels = ['Muerte o daño a animales', 'Suicidio', 'Autolesiones', 'Violencia sexual', 'Violencia doméstica', 'Maltrato infantil', 'Muerte de un menor', 'Duelo o pérdida', 'Violencia gráfica o tortura', 'Trastornos de la conducta alimentaria', 'Consumo problemático de sustancias', 'Discriminación', 'Pérdida gestacional', 'Luces intermitentes'];

@@ -17,7 +17,7 @@ test('catalogue service accepts an injected TMDB client and returns mapped movie
 });
 
 test('public URLs still serve the moved assets and deny private paths', async () => {
-    for (const path of ['/', '/app.js', '/api.js', '/logic.js', '/groups.js', '/seasonal.js', '/cinema.js', '/presentation.js', '/style.css', '/editorial.css', '/sections.css', '/sw.js', '/manifest.webmanifest', '/icon.svg', '/icon-192.png', '/icon-512.png']) {
+    for (const path of ['/', '/app.js', '/api.js', '/logic.js', '/groups.js', '/seasonal.js', '/cinema.js', '/presentation.js', '/style.css', '/editorial.css', '/sections.css', '/themes-guide.css', '/themes.js', '/guide.js', '/sw.js', '/manifest.webmanifest', '/icon.svg', '/icon-192.png', '/icon-512.png']) {
         let status, data;
         const res = { writeHead: code => { status = code; }, end: bytes => { data = bytes; } };
         assert.equal(await serveStatic(path, res), true, path);

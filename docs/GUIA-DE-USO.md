@@ -1,0 +1,48 @@
+# Guía de uso de Matiné
+
+## Conectá Trakt
+Usá Conectar Trakt en el encabezado y autorizá el acceso. Así Matiné puede consultar tus listas e historial. Sin cuenta podés explorar el catálogo si está habilitado.
+
+Ruta: roulette → Ir a la cuenta
+
+## Elegí tus plataformas
+En Mi espacio → Mis plataformas, marcá los servicios que usás. Luego activá Solo mis plataformas en el sorteo de catálogo general. La disponibilidad corresponde a Argentina.
+
+Ruta: mySpace → Configurar plataformas
+
+## Personalizá el sorteo
+Elegí el origen y ajustá género, tipo, año, duración (solo películas), puntuación y países excluidos. Activá No repetir contenido visto para usar tu historial.
+
+Ruta: roulette → Abrir filtros
+
+## Explorá y continuá sagas
+En Explorar podés descubrir colecciones, buscar por saga o director y continuar las empezadas. Siguiente pendiente respeta el orden de estreno; Sortear colección elige al azar.
+
+Ruta: collections
+
+## Elegí el look de Matiné
+En Mi espacio → Apariencia, elegí entre las paletas y mirá sus colores. El tema se aplica inmediatamente y se guarda en tus preferencias.
+
+Ruta: mySpace → Cambiar apariencia
+
+## Contenido que preferís evitar
+Elegí etiquetas sensibles en Mi espacio. Se aplican al sorteo principal según datos disponibles; no garantizan ausencia de contenido sensible.
+
+Ruta: mySpace → Configurar avisos
+
+## Armá tu club
+Creá o unite a una sala con código para sortear coincidencias o votar en privado. Los clubes permanentes necesitan Trakt y una base de datos configurada.
+
+Ruta: together
+
+## Guardá tus preferencias
+Exportá o importá un archivo de preferencias desde Mi espacio. No incluye credenciales ni historial de Trakt. La sincronización entre dispositivos depende de la cuenta y la base de datos.
+
+Ruta: mySpace → Ver respaldo
+
+## Instalá Matiné
+Podés agregar la web a la pantalla de inicio desde el navegador compatible. Matiné necesita internet para consultar sus datos.
+
+Ruta: mySpace → Ver cómo instalar
+
+La guía está disponible desde la navegación principal y móvil, sin cuenta. Las opciones que requieren APIs o sincronización dependen de la instalación.

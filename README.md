@@ -1,4 +1,4 @@
-# Matiné 1.9.0
+# Matiné 1.10.0
 
 Aplicación de descubrimiento de películas y series.
 
@@ -8,6 +8,8 @@ npm test
 npm start
 ```
 
+- [Guía de usuario](docs/GUIA-DE-USO.md)
+- [Cambios de la versión 1.10](docs/changelog/CAMBIOS-1.10.md)
 - [Arquitectura y dependencias](docs/ARQUITECTURA.md)
 - [Cambios de la versión 1.9](docs/changelog/CAMBIOS-1.9.md)
 - [Actualización a 1.9](docs/operacion/ACTUALIZAR.md)

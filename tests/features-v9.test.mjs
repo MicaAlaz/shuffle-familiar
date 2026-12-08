@@ -2,6 +2,8 @@ import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import '../public/js/data/themes.js';
+const validThemes = new Set(globalThis.MatineThemes.map(t => t.id));
 const src = await readFile(new URL('../src/interfaces/http/server.mjs', import.meta.url), 'utf8');
 const part = (a, b) => src.slice(src.indexOf(a), src.indexOf(b, src.indexOf(a)));
 const fail = (message, status = 400) => Object.assign(new Error(message), { status });
@@ -16,13 +18,14 @@ test('mixed editorial universe queries movie and series separately', async () =>
 });
 test('preferences queries are scoped to authenticated account, not request body', async () => {
     const queries = [];
-    const ctx = vm.createContext({ accountIdentity: async () => ({ username: 'Alice', ids: { uuid: 'alice-uuid' } }), database: async () => ({ query: async (sql, args) => { queries.push(args); return { rows: [], rowCount: 0 }; } }), fail, body: async () => ({ account: 'bob', revision: 0, data: { subs: ['8'], countries: ['IN'] } }) });
+    const ctx = vm.createContext({ validThemes, accountIdentity: async () => ({ username: 'Alice', ids: { uuid: 'alice-uuid' } }), database: async () => ({ query: async (sql, args) => { queries.push(args); return { rows: [], rowCount: 0 }; } }), fail, body: async () => ({ account: 'bob', revision: 0, data: { subs: ['8'], countries: ['IN'], theme: 'velvet' } }) });
     vm.runInContext(part('async function cloudPreferences(s, req)', 'async function insights(s)'), ctx);
     assert.equal((await ctx.cloudPreferences({}, { method: 'GET' })).revision, 0);
     assert.deepEqual(Array.from(queries[0]), ['alice-uuid']);
     await assert.rejects(ctx.cloudPreferences({}, { method: 'POST' }), { status: 409 });
     assert.equal(queries[1][0], 'alice-uuid');
     assert.equal(JSON.parse(queries[1][1]).countries[0], 'IN');
+    assert.equal(JSON.parse(queries[1][1]).theme, 'velvet');
 });
 test('match votes are private until both vote; only room members can act', async () => {
     const a = { token: {} }, b = { token: {} }, outsider = { token: {} };

@@ -8536,6 +8536,1078 @@ dialog.title-details[open],dialog.collection-dialog[open] { display:flex; flex-d
 #collections #continueSagas { grid-column:1/-1; justify-self:start; }
 #collections #refreshSagaPool[hidden] { display:none; }
 #seasonCinema .season-header { background-image:radial-gradient(ellipse at 80% 15%,color-mix(in srgb,var(--season-accent) 23%,transparent),transparent 55%),linear-gradient(100deg,var(--season-bg),var(--season-dark)); }
+</style><style>/* Retro themes: semantic tokens plus legacy component compatibility. */
+:root[data-theme="velvet"] {
+  --bg: #211015;
+  --panel: #352027;
+  --border: #66434b;
+  --fg: #fff2df;
+  --muted: #d8bfc3;
+  --accent: #e5b86e;
+  --accent2: #f2c9be;
+  --tone-10111a: #211015;
+  --tone-191b28: #352027;
+  --tone-303346: #66434b;
+  --tone-f4f3fc: #fff2df;
+  --tone-a9acc0: #d8bfc3;
+  --tone-9c99ff: #e5b86e;
+  --tone-b9b1ff: #e5b86e;
+  --tone-494d63: #66434b;
+  --tone-242739: #352027;
+  --tone-34394d: #66434b;
+  --tone-777d96: #66434b;
+  --tone-5c5796: #66434b;
+  --tone-25243e: #352027;
+  --tone-5e59a3: #e5b86e;
+  --tone-111315: #211015;
+  --tone-3b4056: #66434b;
+  --tone-35345a: #66434b;
+  --tone-dedaff: #f2c9be;
+  --tone-484b61: #66434b;
+  --tone-776cde: #66434b;
+  --tone-1c1b30: #352027;
+  --tone-514cb0: #e5b86e;
+  --tone-343c85: #66434b;
+  --tone-17192c: #211015;
+  --tone-a7a3ff22: #f2c9be22;
+  --tone-12131d: #211015;
+  --tone-161726dc: #211015dc;
+  --tone-191b3033: #35202733;
+  --tone-12131f: #211015;
+  --tone-7771b4: #e5b86e;
+  --tone-28263ec9: #352027c9;
+  --tone-c4c5ff: #f2c9be;
+  --tone-d0d2e5: #fff2df;
+  --tone-18152f: #211015;
+  --tone-d0caff: #e5b86e;
+  --tone-25273bd9: #352027d9;
+  --tone-e0ddff: #f2c9be;
+  --tone-6156b1: #e5b86e;
+  --tone-292743: #352027;
+  --tone-416ba5: #66434b;
+  --tone-202d45: #352027;
+  --tone-7250a2: #66434b;
+  --tone-302641: #352027;
+  --tone-555b98: #66434b;
+  --tone-242741: #352027;
+  --tone-d1d6ff: #f2c9be;
+  --tone-27263f: #352027;
+  --tone-9c99ff30: #e5b86e30;
+  --tone-202238: #352027;
+  --tone-33345c: #66434b;
+  --tone-d1cbff: #f2c9be;
+  --tone-090e20: #211015;
+  --tone-141b30: #352027;
+  --tone-2b3554: #66434b;
+  --tone-a9a7ff: #f2c9be;
+  --tone-c3bbff: #f2c9be;
+  --tone-b2bad1: #d8bfc3;
+  --tone-1e2850: #352027;
+  --tone-090e20ed: #211015ed;
+  --tone-10172df5: #211015f5;
+  --tone-10172da0: #211015a0;
+  --tone-10172d45: #21101545;
+  --tone-575095: #66434b;
+  --tone-25335a: #66434b;
+  --tone-10172d: #211015;
+  --tone-3c4669: #66434b;
+  --tone-4c5279: #66434b;
+  --tone-71789b65: #66434b65;
+  --tone-080d20f2: #211015f2;
+  --tone-080d2050: #21101550;
+  --tone-dce0f6: #fff2df;
+  --tone-10172c: #211015;
+  --tone-10172a: #211015;
+  --tone-293961: #66434b;
+  --tone-171e36: #352027;
+  --tone-bdb9ff: #f2c9be;
+  --tone-9491c650: #e5b86e50;
+  --tone-10172d99: #21101599;
+  --tone-10172de8: #211015e8;
+  --tone-10172d44: #21101544;
+  --tone-11182ef5: #211015f5;
+  --tone-353f63: #66434b;
+  --tone-d6d1ff: #f2c9be;
+  --tone-b8adff: #e5b86e;
+  --tone-7b77e8: #e5b86e;
+  --tone-171627: #211015;
+  --tone-131a34: #352027;
+  --tone-10162b: #211015;
+  --tone-25203d: #352027;
+  --tone-161b35: #352027;
+  --tone-11172b: #211015;
+  --tone-eff1ff: #f2c9be;
+  --tone-1b2140: #352027;
+  --tone-504d7b: #66434b;
+  --tone-1e223a: #352027;
+  --tone-e0dcff: #f2c9be;
+  --tone-101629: #211015;
+  --tone-404968: #66434b;
+  --tone-414969: #66434b;
+  --tone-202843: #352027;
+  --tone-f2f1ff: #f2c9be;
+  --tone-151c31: #352027;
+  --tone-151b30: #352027;
+  --tone-42496b: #66434b;
+  --tone-050815b8: #211015b8;
+  --tone-a99fff55: #e5b86e55;
+  --tone-555478: #66434b;
+  --tone-515a7d: #66434b;
+  --tone-141a2e: #211015;
+  --tone-050816bf: #211015bf;
+  --tone-42496a: #66434b;
+  --tone-34345a: #66434b;
+  --tone-1c2541: #352027;
+  --tone-171d35: #352027;
+  --tone-202340: #352027;
+  --tone-11182d: #211015;
+  --tone-282b4c: #352027;
+  --tone-292645: #352027;
+  --tone-181e32: #352027;
+  --tone-535a77: #66434b;
+  --tone-131b31: #352027;
+}
+:root[data-theme="technicolor"] {
+  --bg: #102524;
+  --panel: #203b39;
+  --border: #47645d;
+  --fg: #fff6dc;
+  --muted: #c2d4ca;
+  --accent: #f4a491;
+  --accent2: #a9dfc5;
+  --tone-10111a: #102524;
+  --tone-191b28: #203b39;
+  --tone-303346: #47645d;
+  --tone-f4f3fc: #fff6dc;
+  --tone-a9acc0: #c2d4ca;
+  --tone-9c99ff: #f4a491;
+  --tone-b9b1ff: #f4a491;
+  --tone-494d63: #47645d;
+  --tone-242739: #203b39;
+  --tone-34394d: #47645d;
+  --tone-777d96: #47645d;
+  --tone-5c5796: #47645d;
+  --tone-25243e: #203b39;
+  --tone-5e59a3: #f4a491;
+  --tone-111315: #102524;
+  --tone-3b4056: #47645d;
+  --tone-35345a: #47645d;
+  --tone-dedaff: #a9dfc5;
+  --tone-484b61: #47645d;
+  --tone-776cde: #47645d;
+  --tone-1c1b30: #203b39;
+  --tone-514cb0: #f4a491;
+  --tone-343c85: #47645d;
+  --tone-17192c: #102524;
+  --tone-a7a3ff22: #a9dfc522;
+  --tone-12131d: #102524;
+  --tone-161726dc: #102524dc;
+  --tone-191b3033: #203b3933;
+  --tone-12131f: #102524;
+  --tone-7771b4: #f4a491;
+  --tone-28263ec9: #203b39c9;
+  --tone-c4c5ff: #a9dfc5;
+  --tone-d0d2e5: #fff6dc;
+  --tone-18152f: #102524;
+  --tone-d0caff: #f4a491;
+  --tone-25273bd9: #203b39d9;
+  --tone-e0ddff: #a9dfc5;
+  --tone-6156b1: #f4a491;
+  --tone-292743: #203b39;
+  --tone-416ba5: #47645d;
+  --tone-202d45: #203b39;
+  --tone-7250a2: #47645d;
+  --tone-302641: #203b39;
+  --tone-555b98: #47645d;
+  --tone-242741: #203b39;
+  --tone-d1d6ff: #a9dfc5;
+  --tone-27263f: #203b39;
+  --tone-9c99ff30: #f4a49130;
+  --tone-202238: #203b39;
+  --tone-33345c: #47645d;
+  --tone-d1cbff: #a9dfc5;
+  --tone-090e20: #102524;
+  --tone-141b30: #203b39;
+  --tone-2b3554: #47645d;
+  --tone-a9a7ff: #a9dfc5;
+  --tone-c3bbff: #a9dfc5;
+  --tone-b2bad1: #c2d4ca;
+  --tone-1e2850: #203b39;
+  --tone-090e20ed: #102524ed;
+  --tone-10172df5: #102524f5;
+  --tone-10172da0: #102524a0;
+  --tone-10172d45: #10252445;
+  --tone-575095: #47645d;
+  --tone-25335a: #47645d;
+  --tone-10172d: #102524;
+  --tone-3c4669: #47645d;
+  --tone-4c5279: #47645d;
+  --tone-71789b65: #47645d65;
+  --tone-080d20f2: #102524f2;
+  --tone-080d2050: #10252450;
+  --tone-dce0f6: #fff6dc;
+  --tone-10172c: #102524;
+  --tone-10172a: #102524;
+  --tone-293961: #47645d;
+  --tone-171e36: #203b39;
+  --tone-bdb9ff: #a9dfc5;
+  --tone-9491c650: #f4a49150;
+  --tone-10172d99: #10252499;
+  --tone-10172de8: #102524e8;
+  --tone-10172d44: #10252444;
+  --tone-11182ef5: #102524f5;
+  --tone-353f63: #47645d;
+  --tone-d6d1ff: #a9dfc5;
+  --tone-b8adff: #f4a491;
+  --tone-7b77e8: #f4a491;
+  --tone-171627: #102524;
+  --tone-131a34: #203b39;
+  --tone-10162b: #102524;
+  --tone-25203d: #203b39;
+  --tone-161b35: #203b39;
+  --tone-11172b: #102524;
+  --tone-eff1ff: #a9dfc5;
+  --tone-1b2140: #203b39;
+  --tone-504d7b: #47645d;
+  --tone-1e223a: #203b39;
+  --tone-e0dcff: #a9dfc5;
+  --tone-101629: #102524;
+  --tone-404968: #47645d;
+  --tone-414969: #47645d;
+  --tone-202843: #203b39;
+  --tone-f2f1ff: #a9dfc5;
+  --tone-151c31: #203b39;
+  --tone-151b30: #203b39;
+  --tone-42496b: #47645d;
+  --tone-050815b8: #102524b8;
+  --tone-a99fff55: #f4a49155;
+  --tone-555478: #47645d;
+  --tone-515a7d: #47645d;
+  --tone-141a2e: #102524;
+  --tone-050816bf: #102524bf;
+  --tone-42496a: #47645d;
+  --tone-34345a: #47645d;
+  --tone-1c2541: #203b39;
+  --tone-171d35: #203b39;
+  --tone-202340: #203b39;
+  --tone-11182d: #102524;
+  --tone-282b4c: #203b39;
+  --tone-292645: #203b39;
+  --tone-181e32: #203b39;
+  --tone-535a77: #47645d;
+  --tone-131b31: #203b39;
+}
+:root[data-theme="drive-in"] {
+  --bg: #171b35;
+  --panel: #292e49;
+  --border: #515779;
+  --fg: #fff1de;
+  --muted: #c8c7df;
+  --accent: #f6abce;
+  --accent2: #9bdde6;
+  --tone-10111a: #171b35;
+  --tone-191b28: #292e49;
+  --tone-303346: #515779;
+  --tone-f4f3fc: #fff1de;
+  --tone-a9acc0: #c8c7df;
+  --tone-9c99ff: #f6abce;
+  --tone-b9b1ff: #f6abce;
+  --tone-494d63: #515779;
+  --tone-242739: #292e49;
+  --tone-34394d: #515779;
+  --tone-777d96: #515779;
+  --tone-5c5796: #515779;
+  --tone-25243e: #292e49;
+  --tone-5e59a3: #f6abce;
+  --tone-111315: #171b35;
+  --tone-3b4056: #515779;
+  --tone-35345a: #515779;
+  --tone-dedaff: #9bdde6;
+  --tone-484b61: #515779;
+  --tone-776cde: #515779;
+  --tone-1c1b30: #292e49;
+  --tone-514cb0: #f6abce;
+  --tone-343c85: #515779;
+  --tone-17192c: #171b35;
+  --tone-a7a3ff22: #9bdde622;
+  --tone-12131d: #171b35;
+  --tone-161726dc: #171b35dc;
+  --tone-191b3033: #292e4933;
+  --tone-12131f: #171b35;
+  --tone-7771b4: #f6abce;
+  --tone-28263ec9: #292e49c9;
+  --tone-c4c5ff: #9bdde6;
+  --tone-d0d2e5: #fff1de;
+  --tone-18152f: #171b35;
+  --tone-d0caff: #f6abce;
+  --tone-25273bd9: #292e49d9;
+  --tone-e0ddff: #9bdde6;
+  --tone-6156b1: #f6abce;
+  --tone-292743: #292e49;
+  --tone-416ba5: #515779;
+  --tone-202d45: #292e49;
+  --tone-7250a2: #515779;
+  --tone-302641: #292e49;
+  --tone-555b98: #515779;
+  --tone-242741: #292e49;
+  --tone-d1d6ff: #9bdde6;
+  --tone-27263f: #292e49;
+  --tone-9c99ff30: #f6abce30;
+  --tone-202238: #292e49;
+  --tone-33345c: #515779;
+  --tone-d1cbff: #9bdde6;
+  --tone-090e20: #171b35;
+  --tone-141b30: #292e49;
+  --tone-2b3554: #515779;
+  --tone-a9a7ff: #9bdde6;
+  --tone-c3bbff: #9bdde6;
+  --tone-b2bad1: #c8c7df;
+  --tone-1e2850: #292e49;
+  --tone-090e20ed: #171b35ed;
+  --tone-10172df5: #171b35f5;
+  --tone-10172da0: #171b35a0;
+  --tone-10172d45: #171b3545;
+  --tone-575095: #515779;
+  --tone-25335a: #515779;
+  --tone-10172d: #171b35;
+  --tone-3c4669: #515779;
+  --tone-4c5279: #515779;
+  --tone-71789b65: #51577965;
+  --tone-080d20f2: #171b35f2;
+  --tone-080d2050: #171b3550;
+  --tone-dce0f6: #fff1de;
+  --tone-10172c: #171b35;
+  --tone-10172a: #171b35;
+  --tone-293961: #515779;
+  --tone-171e36: #292e49;
+  --tone-bdb9ff: #9bdde6;
+  --tone-9491c650: #f6abce50;
+  --tone-10172d99: #171b3599;
+  --tone-10172de8: #171b35e8;
+  --tone-10172d44: #171b3544;
+  --tone-11182ef5: #171b35f5;
+  --tone-353f63: #515779;
+  --tone-d6d1ff: #9bdde6;
+  --tone-b8adff: #f6abce;
+  --tone-7b77e8: #f6abce;
+  --tone-171627: #171b35;
+  --tone-131a34: #292e49;
+  --tone-10162b: #171b35;
+  --tone-25203d: #292e49;
+  --tone-161b35: #292e49;
+  --tone-11172b: #171b35;
+  --tone-eff1ff: #9bdde6;
+  --tone-1b2140: #292e49;
+  --tone-504d7b: #515779;
+  --tone-1e223a: #292e49;
+  --tone-e0dcff: #9bdde6;
+  --tone-101629: #171b35;
+  --tone-404968: #515779;
+  --tone-414969: #515779;
+  --tone-202843: #292e49;
+  --tone-f2f1ff: #9bdde6;
+  --tone-151c31: #292e49;
+  --tone-151b30: #292e49;
+  --tone-42496b: #515779;
+  --tone-050815b8: #171b35b8;
+  --tone-a99fff55: #f6abce55;
+  --tone-555478: #515779;
+  --tone-515a7d: #515779;
+  --tone-141a2e: #171b35;
+  --tone-050816bf: #171b35bf;
+  --tone-42496a: #515779;
+  --tone-34345a: #515779;
+  --tone-1c2541: #292e49;
+  --tone-171d35: #292e49;
+  --tone-202340: #292e49;
+  --tone-11182d: #171b35;
+  --tone-282b4c: #292e49;
+  --tone-292645: #292e49;
+  --tone-181e32: #292e49;
+  --tone-535a77: #515779;
+  --tone-131b31: #292e49;
+}
+:root[data-theme="super8"] {
+  --bg: #282118;
+  --panel: #393224;
+  --border: #6a5e43;
+  --fg: #fff1d6;
+  --muted: #d5c9a9;
+  --accent: #e9bb79;
+  --accent2: #bbce99;
+  --tone-10111a: #282118;
+  --tone-191b28: #393224;
+  --tone-303346: #6a5e43;
+  --tone-f4f3fc: #fff1d6;
+  --tone-a9acc0: #d5c9a9;
+  --tone-9c99ff: #e9bb79;
+  --tone-b9b1ff: #e9bb79;
+  --tone-494d63: #6a5e43;
+  --tone-242739: #393224;
+  --tone-34394d: #6a5e43;
+  --tone-777d96: #6a5e43;
+  --tone-5c5796: #6a5e43;
+  --tone-25243e: #393224;
+  --tone-5e59a3: #e9bb79;
+  --tone-111315: #282118;
+  --tone-3b4056: #6a5e43;
+  --tone-35345a: #6a5e43;
+  --tone-dedaff: #bbce99;
+  --tone-484b61: #6a5e43;
+  --tone-776cde: #6a5e43;
+  --tone-1c1b30: #393224;
+  --tone-514cb0: #e9bb79;
+  --tone-343c85: #6a5e43;
+  --tone-17192c: #282118;
+  --tone-a7a3ff22: #bbce9922;
+  --tone-12131d: #282118;
+  --tone-161726dc: #282118dc;
+  --tone-191b3033: #39322433;
+  --tone-12131f: #282118;
+  --tone-7771b4: #e9bb79;
+  --tone-28263ec9: #393224c9;
+  --tone-c4c5ff: #bbce99;
+  --tone-d0d2e5: #fff1d6;
+  --tone-18152f: #282118;
+  --tone-d0caff: #e9bb79;
+  --tone-25273bd9: #393224d9;
+  --tone-e0ddff: #bbce99;
+  --tone-6156b1: #e9bb79;
+  --tone-292743: #393224;
+  --tone-416ba5: #6a5e43;
+  --tone-202d45: #393224;
+  --tone-7250a2: #6a5e43;
+  --tone-302641: #393224;
+  --tone-555b98: #6a5e43;
+  --tone-242741: #393224;
+  --tone-d1d6ff: #bbce99;
+  --tone-27263f: #393224;
+  --tone-9c99ff30: #e9bb7930;
+  --tone-202238: #393224;
+  --tone-33345c: #6a5e43;
+  --tone-d1cbff: #bbce99;
+  --tone-090e20: #282118;
+  --tone-141b30: #393224;
+  --tone-2b3554: #6a5e43;
+  --tone-a9a7ff: #bbce99;
+  --tone-c3bbff: #bbce99;
+  --tone-b2bad1: #d5c9a9;
+  --tone-1e2850: #393224;
+  --tone-090e20ed: #282118ed;
+  --tone-10172df5: #282118f5;
+  --tone-10172da0: #282118a0;
+  --tone-10172d45: #28211845;
+  --tone-575095: #6a5e43;
+  --tone-25335a: #6a5e43;
+  --tone-10172d: #282118;
+  --tone-3c4669: #6a5e43;
+  --tone-4c5279: #6a5e43;
+  --tone-71789b65: #6a5e4365;
+  --tone-080d20f2: #282118f2;
+  --tone-080d2050: #28211850;
+  --tone-dce0f6: #fff1d6;
+  --tone-10172c: #282118;
+  --tone-10172a: #282118;
+  --tone-293961: #6a5e43;
+  --tone-171e36: #393224;
+  --tone-bdb9ff: #bbce99;
+  --tone-9491c650: #e9bb7950;
+  --tone-10172d99: #28211899;
+  --tone-10172de8: #282118e8;
+  --tone-10172d44: #28211844;
+  --tone-11182ef5: #282118f5;
+  --tone-353f63: #6a5e43;
+  --tone-d6d1ff: #bbce99;
+  --tone-b8adff: #e9bb79;
+  --tone-7b77e8: #e9bb79;
+  --tone-171627: #282118;
+  --tone-131a34: #393224;
+  --tone-10162b: #282118;
+  --tone-25203d: #393224;
+  --tone-161b35: #393224;
+  --tone-11172b: #282118;
+  --tone-eff1ff: #bbce99;
+  --tone-1b2140: #393224;
+  --tone-504d7b: #6a5e43;
+  --tone-1e223a: #393224;
+  --tone-e0dcff: #bbce99;
+  --tone-101629: #282118;
+  --tone-404968: #6a5e43;
+  --tone-414969: #6a5e43;
+  --tone-202843: #393224;
+  --tone-f2f1ff: #bbce99;
+  --tone-151c31: #393224;
+  --tone-151b30: #393224;
+  --tone-42496b: #6a5e43;
+  --tone-050815b8: #282118b8;
+  --tone-a99fff55: #e9bb7955;
+  --tone-555478: #6a5e43;
+  --tone-515a7d: #6a5e43;
+  --tone-141a2e: #282118;
+  --tone-050816bf: #282118bf;
+  --tone-42496a: #6a5e43;
+  --tone-34345a: #6a5e43;
+  --tone-1c2541: #393224;
+  --tone-171d35: #393224;
+  --tone-202340: #393224;
+  --tone-11182d: #282118;
+  --tone-282b4c: #393224;
+  --tone-292645: #393224;
+  --tone-181e32: #393224;
+  --tone-535a77: #6a5e43;
+  --tone-131b31: #393224;
+}
+:root[data-theme="grindhouse"] {
+  --bg: #241915;
+  --panel: #382821;
+  --border: #705342;
+  --fg: #fff0d8;
+  --muted: #d8c4b1;
+  --accent: #edaa70;
+  --accent2: #e3cb75;
+  --tone-10111a: #241915;
+  --tone-191b28: #382821;
+  --tone-303346: #705342;
+  --tone-f4f3fc: #fff0d8;
+  --tone-a9acc0: #d8c4b1;
+  --tone-9c99ff: #edaa70;
+  --tone-b9b1ff: #edaa70;
+  --tone-494d63: #705342;
+  --tone-242739: #382821;
+  --tone-34394d: #705342;
+  --tone-777d96: #705342;
+  --tone-5c5796: #705342;
+  --tone-25243e: #382821;
+  --tone-5e59a3: #edaa70;
+  --tone-111315: #241915;
+  --tone-3b4056: #705342;
+  --tone-35345a: #705342;
+  --tone-dedaff: #e3cb75;
+  --tone-484b61: #705342;
+  --tone-776cde: #705342;
+  --tone-1c1b30: #382821;
+  --tone-514cb0: #edaa70;
+  --tone-343c85: #705342;
+  --tone-17192c: #241915;
+  --tone-a7a3ff22: #e3cb7522;
+  --tone-12131d: #241915;
+  --tone-161726dc: #241915dc;
+  --tone-191b3033: #38282133;
+  --tone-12131f: #241915;
+  --tone-7771b4: #edaa70;
+  --tone-28263ec9: #382821c9;
+  --tone-c4c5ff: #e3cb75;
+  --tone-d0d2e5: #fff0d8;
+  --tone-18152f: #241915;
+  --tone-d0caff: #edaa70;
+  --tone-25273bd9: #382821d9;
+  --tone-e0ddff: #e3cb75;
+  --tone-6156b1: #edaa70;
+  --tone-292743: #382821;
+  --tone-416ba5: #705342;
+  --tone-202d45: #382821;
+  --tone-7250a2: #705342;
+  --tone-302641: #382821;
+  --tone-555b98: #705342;
+  --tone-242741: #382821;
+  --tone-d1d6ff: #e3cb75;
+  --tone-27263f: #382821;
+  --tone-9c99ff30: #edaa7030;
+  --tone-202238: #382821;
+  --tone-33345c: #705342;
+  --tone-d1cbff: #e3cb75;
+  --tone-090e20: #241915;
+  --tone-141b30: #382821;
+  --tone-2b3554: #705342;
+  --tone-a9a7ff: #e3cb75;
+  --tone-c3bbff: #e3cb75;
+  --tone-b2bad1: #d8c4b1;
+  --tone-1e2850: #382821;
+  --tone-090e20ed: #241915ed;
+  --tone-10172df5: #241915f5;
+  --tone-10172da0: #241915a0;
+  --tone-10172d45: #24191545;
+  --tone-575095: #705342;
+  --tone-25335a: #705342;
+  --tone-10172d: #241915;
+  --tone-3c4669: #705342;
+  --tone-4c5279: #705342;
+  --tone-71789b65: #70534265;
+  --tone-080d20f2: #241915f2;
+  --tone-080d2050: #24191550;
+  --tone-dce0f6: #fff0d8;
+  --tone-10172c: #241915;
+  --tone-10172a: #241915;
+  --tone-293961: #705342;
+  --tone-171e36: #382821;
+  --tone-bdb9ff: #e3cb75;
+  --tone-9491c650: #edaa7050;
+  --tone-10172d99: #24191599;
+  --tone-10172de8: #241915e8;
+  --tone-10172d44: #24191544;
+  --tone-11182ef5: #241915f5;
+  --tone-353f63: #705342;
+  --tone-d6d1ff: #e3cb75;
+  --tone-b8adff: #edaa70;
+  --tone-7b77e8: #edaa70;
+  --tone-171627: #241915;
+  --tone-131a34: #382821;
+  --tone-10162b: #241915;
+  --tone-25203d: #382821;
+  --tone-161b35: #382821;
+  --tone-11172b: #241915;
+  --tone-eff1ff: #e3cb75;
+  --tone-1b2140: #382821;
+  --tone-504d7b: #705342;
+  --tone-1e223a: #382821;
+  --tone-e0dcff: #e3cb75;
+  --tone-101629: #241915;
+  --tone-404968: #705342;
+  --tone-414969: #705342;
+  --tone-202843: #382821;
+  --tone-f2f1ff: #e3cb75;
+  --tone-151c31: #382821;
+  --tone-151b30: #382821;
+  --tone-42496b: #705342;
+  --tone-050815b8: #241915b8;
+  --tone-a99fff55: #edaa7055;
+  --tone-555478: #705342;
+  --tone-515a7d: #705342;
+  --tone-141a2e: #241915;
+  --tone-050816bf: #241915bf;
+  --tone-42496a: #705342;
+  --tone-34345a: #705342;
+  --tone-1c2541: #382821;
+  --tone-171d35: #382821;
+  --tone-202340: #382821;
+  --tone-11182d: #241915;
+  --tone-282b4c: #382821;
+  --tone-292645: #382821;
+  --tone-181e32: #382821;
+  --tone-535a77: #705342;
+  --tone-131b31: #382821;
+}
+:root[data-theme="vhs-neon"] {
+  --bg: #20152f;
+  --panel: #352447;
+  --border: #674978;
+  --fg: #fff0ff;
+  --muted: #d4c1e5;
+  --accent: #9ee2d6;
+  --accent2: #f3a9db;
+  --tone-10111a: #20152f;
+  --tone-191b28: #352447;
+  --tone-303346: #674978;
+  --tone-f4f3fc: #fff0ff;
+  --tone-a9acc0: #d4c1e5;
+  --tone-9c99ff: #9ee2d6;
+  --tone-b9b1ff: #9ee2d6;
+  --tone-494d63: #674978;
+  --tone-242739: #352447;
+  --tone-34394d: #674978;
+  --tone-777d96: #674978;
+  --tone-5c5796: #674978;
+  --tone-25243e: #352447;
+  --tone-5e59a3: #9ee2d6;
+  --tone-111315: #20152f;
+  --tone-3b4056: #674978;
+  --tone-35345a: #674978;
+  --tone-dedaff: #f3a9db;
+  --tone-484b61: #674978;
+  --tone-776cde: #674978;
+  --tone-1c1b30: #352447;
+  --tone-514cb0: #9ee2d6;
+  --tone-343c85: #674978;
+  --tone-17192c: #20152f;
+  --tone-a7a3ff22: #f3a9db22;
+  --tone-12131d: #20152f;
+  --tone-161726dc: #20152fdc;
+  --tone-191b3033: #35244733;
+  --tone-12131f: #20152f;
+  --tone-7771b4: #9ee2d6;
+  --tone-28263ec9: #352447c9;
+  --tone-c4c5ff: #f3a9db;
+  --tone-d0d2e5: #fff0ff;
+  --tone-18152f: #20152f;
+  --tone-d0caff: #9ee2d6;
+  --tone-25273bd9: #352447d9;
+  --tone-e0ddff: #f3a9db;
+  --tone-6156b1: #9ee2d6;
+  --tone-292743: #352447;
+  --tone-416ba5: #674978;
+  --tone-202d45: #352447;
+  --tone-7250a2: #674978;
+  --tone-302641: #352447;
+  --tone-555b98: #674978;
+  --tone-242741: #352447;
+  --tone-d1d6ff: #f3a9db;
+  --tone-27263f: #352447;
+  --tone-9c99ff30: #9ee2d630;
+  --tone-202238: #352447;
+  --tone-33345c: #674978;
+  --tone-d1cbff: #f3a9db;
+  --tone-090e20: #20152f;
+  --tone-141b30: #352447;
+  --tone-2b3554: #674978;
+  --tone-a9a7ff: #f3a9db;
+  --tone-c3bbff: #f3a9db;
+  --tone-b2bad1: #d4c1e5;
+  --tone-1e2850: #352447;
+  --tone-090e20ed: #20152fed;
+  --tone-10172df5: #20152ff5;
+  --tone-10172da0: #20152fa0;
+  --tone-10172d45: #20152f45;
+  --tone-575095: #674978;
+  --tone-25335a: #674978;
+  --tone-10172d: #20152f;
+  --tone-3c4669: #674978;
+  --tone-4c5279: #674978;
+  --tone-71789b65: #67497865;
+  --tone-080d20f2: #20152ff2;
+  --tone-080d2050: #20152f50;
+  --tone-dce0f6: #fff0ff;
+  --tone-10172c: #20152f;
+  --tone-10172a: #20152f;
+  --tone-293961: #674978;
+  --tone-171e36: #352447;
+  --tone-bdb9ff: #f3a9db;
+  --tone-9491c650: #9ee2d650;
+  --tone-10172d99: #20152f99;
+  --tone-10172de8: #20152fe8;
+  --tone-10172d44: #20152f44;
+  --tone-11182ef5: #20152ff5;
+  --tone-353f63: #674978;
+  --tone-d6d1ff: #f3a9db;
+  --tone-b8adff: #9ee2d6;
+  --tone-7b77e8: #9ee2d6;
+  --tone-171627: #20152f;
+  --tone-131a34: #352447;
+  --tone-10162b: #20152f;
+  --tone-25203d: #352447;
+  --tone-161b35: #352447;
+  --tone-11172b: #20152f;
+  --tone-eff1ff: #f3a9db;
+  --tone-1b2140: #352447;
+  --tone-504d7b: #674978;
+  --tone-1e223a: #352447;
+  --tone-e0dcff: #f3a9db;
+  --tone-101629: #20152f;
+  --tone-404968: #674978;
+  --tone-414969: #674978;
+  --tone-202843: #352447;
+  --tone-f2f1ff: #f3a9db;
+  --tone-151c31: #352447;
+  --tone-151b30: #352447;
+  --tone-42496b: #674978;
+  --tone-050815b8: #20152fb8;
+  --tone-a99fff55: #9ee2d655;
+  --tone-555478: #674978;
+  --tone-515a7d: #674978;
+  --tone-141a2e: #20152f;
+  --tone-050816bf: #20152fbf;
+  --tone-42496a: #674978;
+  --tone-34345a: #674978;
+  --tone-1c2541: #352447;
+  --tone-171d35: #352447;
+  --tone-202340: #352447;
+  --tone-11182d: #20152f;
+  --tone-282b4c: #352447;
+  --tone-292645: #352447;
+  --tone-181e32: #352447;
+  --tone-535a77: #674978;
+  --tone-131b31: #352447;
+}
+:root[data-theme="art-deco"] {
+  --bg: #12221c;
+  --panel: #21372e;
+  --border: #496556;
+  --fg: #fff5de;
+  --muted: #c8d4c1;
+  --accent: #e5c58b;
+  --accent2: #a9d4b8;
+  --tone-10111a: #12221c;
+  --tone-191b28: #21372e;
+  --tone-303346: #496556;
+  --tone-f4f3fc: #fff5de;
+  --tone-a9acc0: #c8d4c1;
+  --tone-9c99ff: #e5c58b;
+  --tone-b9b1ff: #e5c58b;
+  --tone-494d63: #496556;
+  --tone-242739: #21372e;
+  --tone-34394d: #496556;
+  --tone-777d96: #496556;
+  --tone-5c5796: #496556;
+  --tone-25243e: #21372e;
+  --tone-5e59a3: #e5c58b;
+  --tone-111315: #12221c;
+  --tone-3b4056: #496556;
+  --tone-35345a: #496556;
+  --tone-dedaff: #a9d4b8;
+  --tone-484b61: #496556;
+  --tone-776cde: #496556;
+  --tone-1c1b30: #21372e;
+  --tone-514cb0: #e5c58b;
+  --tone-343c85: #496556;
+  --tone-17192c: #12221c;
+  --tone-a7a3ff22: #a9d4b822;
+  --tone-12131d: #12221c;
+  --tone-161726dc: #12221cdc;
+  --tone-191b3033: #21372e33;
+  --tone-12131f: #12221c;
+  --tone-7771b4: #e5c58b;
+  --tone-28263ec9: #21372ec9;
+  --tone-c4c5ff: #a9d4b8;
+  --tone-d0d2e5: #fff5de;
+  --tone-18152f: #12221c;
+  --tone-d0caff: #e5c58b;
+  --tone-25273bd9: #21372ed9;
+  --tone-e0ddff: #a9d4b8;
+  --tone-6156b1: #e5c58b;
+  --tone-292743: #21372e;
+  --tone-416ba5: #496556;
+  --tone-202d45: #21372e;
+  --tone-7250a2: #496556;
+  --tone-302641: #21372e;
+  --tone-555b98: #496556;
+  --tone-242741: #21372e;
+  --tone-d1d6ff: #a9d4b8;
+  --tone-27263f: #21372e;
+  --tone-9c99ff30: #e5c58b30;
+  --tone-202238: #21372e;
+  --tone-33345c: #496556;
+  --tone-d1cbff: #a9d4b8;
+  --tone-090e20: #12221c;
+  --tone-141b30: #21372e;
+  --tone-2b3554: #496556;
+  --tone-a9a7ff: #a9d4b8;
+  --tone-c3bbff: #a9d4b8;
+  --tone-b2bad1: #c8d4c1;
+  --tone-1e2850: #21372e;
+  --tone-090e20ed: #12221ced;
+  --tone-10172df5: #12221cf5;
+  --tone-10172da0: #12221ca0;
+  --tone-10172d45: #12221c45;
+  --tone-575095: #496556;
+  --tone-25335a: #496556;
+  --tone-10172d: #12221c;
+  --tone-3c4669: #496556;
+  --tone-4c5279: #496556;
+  --tone-71789b65: #49655665;
+  --tone-080d20f2: #12221cf2;
+  --tone-080d2050: #12221c50;
+  --tone-dce0f6: #fff5de;
+  --tone-10172c: #12221c;
+  --tone-10172a: #12221c;
+  --tone-293961: #496556;
+  --tone-171e36: #21372e;
+  --tone-bdb9ff: #a9d4b8;
+  --tone-9491c650: #e5c58b50;
+  --tone-10172d99: #12221c99;
+  --tone-10172de8: #12221ce8;
+  --tone-10172d44: #12221c44;
+  --tone-11182ef5: #12221cf5;
+  --tone-353f63: #496556;
+  --tone-d6d1ff: #a9d4b8;
+  --tone-b8adff: #e5c58b;
+  --tone-7b77e8: #e5c58b;
+  --tone-171627: #12221c;
+  --tone-131a34: #21372e;
+  --tone-10162b: #12221c;
+  --tone-25203d: #21372e;
+  --tone-161b35: #21372e;
+  --tone-11172b: #12221c;
+  --tone-eff1ff: #a9d4b8;
+  --tone-1b2140: #21372e;
+  --tone-504d7b: #496556;
+  --tone-1e223a: #21372e;
+  --tone-e0dcff: #a9d4b8;
+  --tone-101629: #12221c;
+  --tone-404968: #496556;
+  --tone-414969: #496556;
+  --tone-202843: #21372e;
+  --tone-f2f1ff: #a9d4b8;
+  --tone-151c31: #21372e;
+  --tone-151b30: #21372e;
+  --tone-42496b: #496556;
+  --tone-050815b8: #12221cb8;
+  --tone-a99fff55: #e5c58b55;
+  --tone-555478: #496556;
+  --tone-515a7d: #496556;
+  --tone-141a2e: #12221c;
+  --tone-050816bf: #12221cbf;
+  --tone-42496a: #496556;
+  --tone-34345a: #496556;
+  --tone-1c2541: #21372e;
+  --tone-171d35: #21372e;
+  --tone-202340: #21372e;
+  --tone-11182d: #12221c;
+  --tone-282b4c: #21372e;
+  --tone-292645: #21372e;
+  --tone-181e32: #21372e;
+  --tone-535a77: #496556;
+  --tone-131b31: #21372e;
+}
+:root[data-theme="cine-paris"] {
+  --bg: #1b2530;
+  --panel: #293747;
+  --border: #536576;
+  --fg: #fff0df;
+  --muted: #c5ced8;
+  --accent: #f1ad90;
+  --accent2: #d7c5a0;
+  --tone-10111a: #1b2530;
+  --tone-191b28: #293747;
+  --tone-303346: #536576;
+  --tone-f4f3fc: #fff0df;
+  --tone-a9acc0: #c5ced8;
+  --tone-9c99ff: #f1ad90;
+  --tone-b9b1ff: #f1ad90;
+  --tone-494d63: #536576;
+  --tone-242739: #293747;
+  --tone-34394d: #536576;
+  --tone-777d96: #536576;
+  --tone-5c5796: #536576;
+  --tone-25243e: #293747;
+  --tone-5e59a3: #f1ad90;
+  --tone-111315: #1b2530;
+  --tone-3b4056: #536576;
+  --tone-35345a: #536576;
+  --tone-dedaff: #d7c5a0;
+  --tone-484b61: #536576;
+  --tone-776cde: #536576;
+  --tone-1c1b30: #293747;
+  --tone-514cb0: #f1ad90;
+  --tone-343c85: #536576;
+  --tone-17192c: #1b2530;
+  --tone-a7a3ff22: #d7c5a022;
+  --tone-12131d: #1b2530;
+  --tone-161726dc: #1b2530dc;
+  --tone-191b3033: #29374733;
+  --tone-12131f: #1b2530;
+  --tone-7771b4: #f1ad90;
+  --tone-28263ec9: #293747c9;
+  --tone-c4c5ff: #d7c5a0;
+  --tone-d0d2e5: #fff0df;
+  --tone-18152f: #1b2530;
+  --tone-d0caff: #f1ad90;
+  --tone-25273bd9: #293747d9;
+  --tone-e0ddff: #d7c5a0;
+  --tone-6156b1: #f1ad90;
+  --tone-292743: #293747;
+  --tone-416ba5: #536576;
+  --tone-202d45: #293747;
+  --tone-7250a2: #536576;
+  --tone-302641: #293747;
+  --tone-555b98: #536576;
+  --tone-242741: #293747;
+  --tone-d1d6ff: #d7c5a0;
+  --tone-27263f: #293747;
+  --tone-9c99ff30: #f1ad9030;
+  --tone-202238: #293747;
+  --tone-33345c: #536576;
+  --tone-d1cbff: #d7c5a0;
+  --tone-090e20: #1b2530;
+  --tone-141b30: #293747;
+  --tone-2b3554: #536576;
+  --tone-a9a7ff: #d7c5a0;
+  --tone-c3bbff: #d7c5a0;
+  --tone-b2bad1: #c5ced8;
+  --tone-1e2850: #293747;
+  --tone-090e20ed: #1b2530ed;
+  --tone-10172df5: #1b2530f5;
+  --tone-10172da0: #1b2530a0;
+  --tone-10172d45: #1b253045;
+  --tone-575095: #536576;
+  --tone-25335a: #536576;
+  --tone-10172d: #1b2530;
+  --tone-3c4669: #536576;
+  --tone-4c5279: #536576;
+  --tone-71789b65: #53657665;
+  --tone-080d20f2: #1b2530f2;
+  --tone-080d2050: #1b253050;
+  --tone-dce0f6: #fff0df;
+  --tone-10172c: #1b2530;
+  --tone-10172a: #1b2530;
+  --tone-293961: #536576;
+  --tone-171e36: #293747;
+  --tone-bdb9ff: #d7c5a0;
+  --tone-9491c650: #f1ad9050;
+  --tone-10172d99: #1b253099;
+  --tone-10172de8: #1b2530e8;
+  --tone-10172d44: #1b253044;
+  --tone-11182ef5: #1b2530f5;
+  --tone-353f63: #536576;
+  --tone-d6d1ff: #d7c5a0;
+  --tone-b8adff: #f1ad90;
+  --tone-7b77e8: #f1ad90;
+  --tone-171627: #1b2530;
+  --tone-131a34: #293747;
+  --tone-10162b: #1b2530;
+  --tone-25203d: #293747;
+  --tone-161b35: #293747;
+  --tone-11172b: #1b2530;
+  --tone-eff1ff: #d7c5a0;
+  --tone-1b2140: #293747;
+  --tone-504d7b: #536576;
+  --tone-1e223a: #293747;
+  --tone-e0dcff: #d7c5a0;
+  --tone-101629: #1b2530;
+  --tone-404968: #536576;
+  --tone-414969: #536576;
+  --tone-202843: #293747;
+  --tone-f2f1ff: #d7c5a0;
+  --tone-151c31: #293747;
+  --tone-151b30: #293747;
+  --tone-42496b: #536576;
+  --tone-050815b8: #1b2530b8;
+  --tone-a99fff55: #f1ad9055;
+  --tone-555478: #536576;
+  --tone-515a7d: #536576;
+  --tone-141a2e: #1b2530;
+  --tone-050816bf: #1b2530bf;
+  --tone-42496a: #536576;
+  --tone-34345a: #536576;
+  --tone-1c2541: #293747;
+  --tone-171d35: #293747;
+  --tone-202340: #293747;
+  --tone-11182d: #1b2530;
+  --tone-282b4c: #293747;
+  --tone-292645: #293747;
+  --tone-181e32: #293747;
+  --tone-535a77: #536576;
+  --tone-131b31: #293747;
+}
+/* Use the same contrast-safe primary action in every retro palette. */
+.theme-choices { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)); gap:10px; margin-top:14px; }
+#mySpace .appearance { display:block; }
+.theme-heading { display:flex; align-items:center; justify-content:space-between; gap:14px; flex-wrap:wrap; }
+.theme-heading select { width:min(100%,360px); }
+.theme-choice { display:flex; flex-direction:column; text-align:left; align-items:stretch; gap:8px; background:var(--bg); color:var(--fg); border:1px solid var(--border); border-radius:12px; padding:12px; min-width:0; font:inherit; }
+.theme-choice:hover,.theme-choice[aria-pressed=true] { border-color:var(--accent); }
+.theme-choice[aria-pressed=true] { outline:2px solid var(--accent); outline-offset:-2px; }
+.theme-choice:focus-visible { outline:2px solid var(--accent2); outline-offset:3px; }
+.theme-swatches { display:flex; height:28px; border-radius:6px; overflow:hidden; border:1px solid var(--border); }
+.theme-swatches span { flex:1; }
+.theme-choice-name { font-weight:750; display:flex; align-items:center; justify-content:space-between; gap:4px; }
+.theme-choice-description { color:var(--muted); font-size:12px; }
+.theme-selected { font-size:10px; color:var(--accent); }
+.guide-hero { padding:clamp(18px,3vw,30px); margin-bottom:20px; background:linear-gradient(135deg,var(--panel),color-mix(in srgb,var(--panel) 82%,var(--accent)))!important; }
+.guide-hero h3 { font-size:clamp(20px,2.5vw,28px); }
+.guide-hero ol { padding-left:20px; margin:10px 0; }
+.guide-hero li { margin:8px 0; }
+.guide-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr)); gap:14px; margin-bottom:22px; }
+.guide-card { padding:20px; display:flex; flex-direction:column; align-items:flex-start; gap:10px; min-width:0; }
+.guide-card p,.guide-card h3 { margin:0; }
+.guide-card a { margin-top:auto; }
+.guide-number { color:var(--accent2); font-size:11px; font-weight:800; letter-spacing:.14em; }
+.guide-faq { padding:12px 18px; margin:10px 0; }
+.guide-faq summary { cursor:pointer; font-weight:750; }
+.guide-faq p { color:var(--muted); }
+.guide-shortcut { color:var(--accent2); }
+[data-guide-focus] { scroll-margin-top:100px; }
+@media(max-width:700px) { .theme-choices { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; } .theme-choice { padding:10px; } .theme-heading select { width:100%; } .mobile-nav a { font-size:10px; min-width:0; } .guide-grid { grid-template-columns:1fr; } }
+
+@media(min-width:980px) { .guide-grid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
 </style>
 
 
@@ -8544,8 +9616,8 @@ dialog.title-details[open],dialog.collection-dialog[open] { display:flex; flex-d
   <body>
     <header>
       <a aria-label="Matiné, inicio" class="brand" href="./"><span class="brand-name">matiné<span class="dot">.</span></span></a>
-      <nav aria-label="Navegación" class="topnav"><a data-view-link="roulette" href="#roulette">Sortear</a><a data-view-link="titleSearch" href="#titleSearch">Buscar</a><a data-view-link="collections" href="#collections">Explorar</a><a data-view-link="mySpace" href="#mySpace">Mi espacio</a><a data-view-link="together" href="#together">Club</a></nav>
-      <div class="headright">
+      <nav aria-label="Navegación" class="topnav"><a data-view-link="roulette" href="#roulette">Sortear</a><a data-view-link="titleSearch" href="#titleSearch">Buscar</a><a data-view-link="collections" href="#collections">Explorar</a><a data-view-link="mySpace" href="#mySpace">Mi espacio</a><a data-view-link="together" href="#together">Club</a><a data-view-link="guide" href="#guide">Guía</a></nav>
+      <div class="headright" id="guideAccount" tabindex="-1">
         <div class="account"><span class="status" id="mode"><i></i> Modo demo</span><a hidden="" id="profileLink" rel="noopener noreferrer" target="_blank"></a></div>
         <button class="secondary" id="connect">Conectar Trakt <span aria-hidden="true">↗</span></button>
       </div>
@@ -8617,7 +9689,7 @@ dialog.title-details[open],dialog.collection-dialog[open] { display:flex; flex-d
             </form>
           </section>
         </section>
-        <aside class="panel settings">
+        <aside class="panel settings" id="guideFilters" data-guide-focus tabindex="-1">
           <div class="filtertop">
             <div>
               <div class="filter-source" id="sourceHeading">Filtros del sorteo</div>
@@ -8924,15 +9996,15 @@ dialog.title-details[open],dialog.collection-dialog[open] { display:flex; flex-d
           <div><span class="eyebrow">TU PERFIL</span><h2>Mi <em>espacio.</em></h2><p class="small muted" id="prefAccount">Preferencias de este navegador.</p></div>
           <button class="secondary" id="goLists">Ir a mis listas ↗</button>
         </div>
-        <div class="appearance">
+        <div class="appearance" id="appearance" data-guide-focus tabindex="-1"><div class="theme-heading">
           <div><h3>Apariencia</h3><p class="small muted">Tu tema se guarda con tus preferencias. Cambialo cuando quieras.</p></div>
-          <label class="sr-only" for="themeSelect">Tema visual</label><select id="themeSelect"><option value="tinto">Tinto · vino y marfil</option><option value="midnight-show">Trasnoche · tinta, rosa viejo y crema</option><option value="video-90">Video Club ’90 · carbón, ámbar y azul</option><option value="club">Club de cine · petróleo y rosa</option><option value="after-hours">After Hours · lima y carbón</option><option value="violet">Violeta · noche azul y lavanda</option><option value="cinema-noir">Cinema Noir · crema y carbón</option></select>
+          <label class="sr-only" for="themeSelect">Tema visual</label><select id="themeSelect"><option value="tinto">Tinto · vino y marfil</option><option value="midnight-show">Trasnoche · tinta, rosa viejo y crema</option><option value="video-90">Video Club ’90 · carbón, ámbar y azul</option><option value="club">Club de cine · petróleo y rosa</option><option value="after-hours">After Hours · lima y carbón</option><option value="violet">Violeta · noche azul y lavanda</option><option value="cinema-noir">Cinema Noir · crema y carbón</option></select></div><div class="theme-choices" id="themeChoices" role="group" aria-label="Elegir paleta de colores"></div>
         </div>
         <div class="profile-shortcuts">
           <h3>Tu actividad</h3>
           <div class="profile-shortcut-row"><button class="secondary" data-dashboard="loadInsights">Estadísticas</button><button class="secondary" data-dashboard="loadAgenda">Agenda</button><button class="secondary" data-dashboard="loadAnnual">Mi año en cine</button></div>
         </div>
-        <details class="profile-section" id="subscriptionsPanel">
+        <details class="profile-section" id="subscriptionsPanel" data-guide-focus tabindex="-1">
           <summary>Mis plataformas</summary><p class="small muted">Marcá los servicios que usás. El filtro de Matiné los combina (Argentina).</p>
           <div class="subscription-tools">
             <div><label for="subscriptionQuery">Buscar plataformas</label><input autocomplete="off" id="subscriptionQuery" placeholder="Netflix, MUBI…" type="search"/></div>
@@ -8946,14 +10018,14 @@ dialog.title-details[open],dialog.collection-dialog[open] { display:flex; flex-d
           <div class="extra-list" id="blockedTitles"></div>
         </details>
         <details class="profile-section"><summary>Sincronización entre dispositivos</summary><p class="small muted" id="cloudStatus" role="status">Preferencias locales. Configurá PostgreSQL para sincronizarlas.</p><button class="secondary" id="cloudRetry">Sincronizar ahora</button></details>
-        <div class="preference-backup">
+        <div class="preference-backup" id="preferenceBackup" data-guide-focus tabindex="-1">
           <div><h3>Mis preferencias, conmigo</h3><p class="small muted">Exportá tus plataformas, países excluidos, tema y opciones para recuperarlos en otro dispositivo. No incluye credenciales ni historial de Trakt.</p></div>
           <div class="space-actions"><button class="secondary" id="exportPrefs" type="button">Exportar preferencias</button><button class="secondary" id="importPrefs" type="button">Importar preferencias</button><input accept="application/json,.json" hidden="" id="prefFile" type="file"/></div>
           <p class="small muted" id="backupStatus" role="status"></p>
         </div>
-        <div class="space-actions"><button class="secondary" hidden="" id="installApp">Instalar Matiné</button><button class="textbutton" id="installHelp">Cómo instalar en mi celular</button></div>
+        <div class="space-actions" id="guideInstall" data-guide-focus tabindex="-1"><button class="secondary" hidden="" id="installApp">Instalar Matiné</button><button class="textbutton" id="installHelp">Cómo instalar en mi celular</button></div>
         <p class="small muted" hidden="" id="installInstructions">Android: menú del navegador → Instalar aplicación o Agregar a pantalla principal. iPhone: Safari → Compartir → Agregar a pantalla de inicio. La aplicación necesita internet.</p>
-        <details class="profile-section">
+        <details class="profile-section" id="contentPreferences" data-guide-focus tabindex="-1">
           <summary>Contenido que prefiero evitar</summary><p class="small muted">Solo descarta coincidencias de etiquetas TMDB en el sorteo principal. No confirma que un título sea seguro.</p>
           <div class="warning-preferences" id="warningPreferences"></div>
           <label class="compact-check"><input id="warningUnknown" type="checkbox"/> Omitir también fichas sin avisos verificables</label>
@@ -8985,6 +10057,7 @@ dialog.title-details[open],dialog.collection-dialog[open] { display:flex; flex-d
           <div hidden="" id="clubDetail"></div>
         </details>
       </section>
+      <section class="inner-page" id="guide" data-view="guide" hidden aria-labelledby="guideTitle"><div class="page-heading"><span class="eyebrow">TU PRIMERA FUNCIÓN</span><h2 id="guideTitle">El manual de <em>Matiné.</em></h2><p class="muted">Prepará tu experiencia y encontrá todo lo que necesitás, sin perderte entre pantallas.</p></div><div class="panel guide-hero"><h3>Tu noche de cine empieza acá</h3><ol><li>Conectá tu cuenta de Trakt (opcional para explorar).</li><li>Elegí tus plataformas y personalizá tus filtros.</li><li>Volvé a Sortear y dejá que Matiné elija.</li></ol><a class="primary" data-guide-view="roulette" href="#roulette">Empezar a sortear</a></div><div class="guide-grid"><article class="panel guide-card"><span class="guide-number">01 / TU CUENTA</span><h3>Conectá Trakt</h3><p class="small muted">Usá Conectar Trakt en el encabezado y autorizá el acceso. Así Matiné puede consultar tus listas e historial. Sin cuenta podés explorar el catálogo si está habilitado.</p><a class="secondary" data-guide-view="roulette" data-guide-target="guideAccount" href="#roulette">Ir a la cuenta →</a></article><article class="panel guide-card"><span class="guide-number">02 / TU STREAMING</span><h3>Elegí tus plataformas</h3><p class="small muted">En Mi espacio → Mis plataformas, marcá los servicios que usás. Luego activá Solo mis plataformas en el sorteo de catálogo general. La disponibilidad corresponde a Argentina.</p><a class="secondary" data-guide-view="mySpace" data-guide-target="subscriptionsPanel" href="#mySpace">Configurar plataformas →</a></article><article class="panel guide-card"><span class="guide-number">03 / TU FUNCIÓN</span><h3>Personalizá el sorteo</h3><p class="small muted">Elegí el origen y ajustá género, tipo, año, duración (solo películas), puntuación y países excluidos. Activá No repetir contenido visto para usar tu historial.</p><a class="secondary" data-guide-view="roulette" data-guide-target="guideFilters" href="#roulette">Abrir filtros →</a></article><article class="panel guide-card"><span class="guide-number">04 / TU VIDEOTECA</span><h3>Explorá y continuá sagas</h3><p class="small muted">En Explorar podés descubrir colecciones, buscar por saga o director y continuar las empezadas. Siguiente pendiente respeta el orden de estreno; Sortear colección elige al azar.</p><a class="secondary" data-guide-view="collections" data-guide-target="" href="#collections">Explorar colecciones →</a></article><article class="panel guide-card"><span class="guide-number">05 / TU ESTILO</span><h3>Elegí el look de Matiné</h3><p class="small muted">En Mi espacio → Apariencia, elegí entre las paletas y mirá sus colores. El tema se aplica inmediatamente y se guarda en tus preferencias.</p><a class="secondary" data-guide-view="mySpace" data-guide-target="appearance" href="#mySpace">Cambiar apariencia →</a></article><article class="panel guide-card"><span class="guide-number">06 / TUS LÍMITES</span><h3>Contenido que preferís evitar</h3><p class="small muted">Elegí etiquetas sensibles en Mi espacio. Se aplican al sorteo principal según datos disponibles; no garantizan ausencia de contenido sensible.</p><a class="secondary" data-guide-view="mySpace" data-guide-target="contentPreferences" href="#mySpace">Configurar avisos →</a></article><article class="panel guide-card"><span class="guide-number">07 / JUNTOS</span><h3>Armá tu club</h3><p class="small muted">Creá o unite a una sala con código para sortear coincidencias o votar en privado. Los clubes permanentes necesitan Trakt y una base de datos configurada.</p><a class="secondary" data-guide-view="together" data-guide-target="" href="#together">Ir al Club →</a></article><article class="panel guide-card"><span class="guide-number">08 / TUS DATOS</span><h3>Guardá tus preferencias</h3><p class="small muted">Exportá o importá un archivo de preferencias desde Mi espacio. No incluye credenciales ni historial de Trakt. La sincronización entre dispositivos depende de la cuenta y la base de datos.</p><a class="secondary" data-guide-view="mySpace" data-guide-target="preferenceBackup" href="#mySpace">Ver respaldo →</a></article><article class="panel guide-card"><span class="guide-number">09 / EN TU CELULAR</span><h3>Instalá Matiné</h3><p class="small muted">Podés agregar la web a la pantalla de inicio desde el navegador compatible. Matiné necesita internet para consultar sus datos.</p><a class="secondary" data-guide-view="mySpace" data-guide-target="guideInstall" href="#mySpace">Ver cómo instalar →</a></article></div><h3>Preguntas frecuentes</h3><details class="panel guide-faq"><summary>¿Dónde veo una película o serie?</summary><p>Abrí su ficha y consultá Dónde ver. Los proveedores y horarios pueden cambiar; confirmá en el servicio. Matiné no reproduce películas ni series.</p></details><details class="panel guide-faq"><summary>¿Qué pasa si no conecto Trakt?</summary><p>Podés usar las funciones de catálogo habilitadas, pero tu historial y tus listas personales necesitan una cuenta conectada. El modo demo utiliza datos de ejemplo.</p></details><details class="panel guide-faq"><summary>¿Por qué no aparecen resultados?</summary><p>Probá ampliar los filtros, revisá el origen del sorteo y actualizá tu historial. Algunas búsquedas necesitan que el servidor tenga TMDB habilitado.</p></details><details class="panel guide-faq"><summary>¿Dónde encuentro cine por país o temporada?</summary><p>En Sortear, debajo del sorteo principal. Elegí el país o la época y descubrí películas; en cine por país podés distinguir producciones nacionales y coproducciones.</p></details><details class="panel guide-faq"><summary>¿Cómo cambio de cuenta?</summary><p>Cerrá sesión desde el encabezado y también en Trakt antes de conectar otra cuenta, o utilizá otro perfil del navegador.</p></details><details class="panel guide-faq"><summary>¿Los avisos de contenido son completos?</summary><p>No. Las etiquetas pueden faltar o estar incompletas. Revisá fuentes adicionales si necesitás evitar contenido específico.</p></details></section>
       <section class="candidate-section" data-view="roulette" id="candidates">
         <div class="poolhead">
           <div>
@@ -9014,11 +10087,11 @@ dialog.title-details[open],dialog.collection-dialog[open] { display:flex; flex-d
 </div>
     </dialog>
     <footer>
-<span>MATINÉ / Menos buscar. Más mirar.</span><span>Computadora compartida: cerrá sesión en Matiné y Trakt, o usá perfiles separados del navegador.</span>
+<span>MATINÉ / Menos buscar. Más mirar. · <a class="guide-shortcut" data-view-link="guide" href="#guide">Guía de uso</a></span><span>Computadora compartida: cerrá sesión en Matiné y Trakt, o usá perfiles separados del navegador.</span>
 <span>Esta app usa Trakt y no está avalada ni certificada por Trakt.</span>
 <span>Datos adicionales de TMDB; no avalado ni certificado por TMDB. Disponibilidad: <a href="https://www.justwatch.com/ar" rel="noopener noreferrer" target="_blank">JustWatch</a>.</span>
 </footer>
-    <nav aria-label="Navegación móvil" class="mobile-nav"><a data-view-link="roulette" href="#roulette"><span aria-hidden="true"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="22"><path d="M12 3c0 5-4 9-9 9 5 0 9 4 9 9 0-5 4-9 9-9-5 0-9-4-9-9Z M20 2v4M18 4h4"></path></svg></span>Sortear</a><a data-view-link="titleSearch" href="#titleSearch"><span aria-hidden="true"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="22"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></svg></span>Buscar</a><a data-view-link="collections" href="#collections"><span aria-hidden="true"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="22"><circle cx="12" cy="12" r="9"></circle><path d="m15 9-2 4-4 2 2-4z"></path></svg></span>Explorar</a><a data-view-link="mySpace" href="#mySpace"><span aria-hidden="true"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="22"><circle cx="12" cy="8" r="4"></circle><path d="M4 21v-2a8 8 0 0 1 16 0v2"></path></svg></span>Mi espacio</a><a data-view-link="together" href="#together"><span aria-hidden="true"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="22"><circle cx="9" cy="8" r="3.5"></circle><path d="M2 21v-2a7 7 0 0 1 14 0v2M16 5a4 4 0 0 1 0 8M18 15a6 6 0 0 1 4 6"></path></svg></span>Club</a></nav>
+    <nav aria-label="Navegación móvil" class="mobile-nav"><a data-view-link="roulette" href="#roulette"><span aria-hidden="true"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="22"><path d="M12 3c0 5-4 9-9 9 5 0 9 4 9 9 0-5 4-9 9-9-5 0-9-4-9-9Z M20 2v4M18 4h4"></path></svg></span>Sortear</a><a data-view-link="titleSearch" href="#titleSearch"><span aria-hidden="true"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="22"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="m16 16 5 5"></path></svg></span>Buscar</a><a data-view-link="collections" href="#collections"><span aria-hidden="true"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="22"><circle cx="12" cy="12" r="9"></circle><path d="m15 9-2 4-4 2 2-4z"></path></svg></span>Explorar</a><a data-view-link="mySpace" href="#mySpace"><span aria-hidden="true"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="22"><circle cx="12" cy="8" r="4"></circle><path d="M4 21v-2a8 8 0 0 1 16 0v2"></path></svg></span>Mi espacio</a><a data-view-link="together" href="#together"><span aria-hidden="true"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewbox="0 0 24 24" width="22"><circle cx="9" cy="8" r="3.5"></circle><path d="M2 21v-2a7 7 0 0 1 14 0v2M16 5a4 4 0 0 1 0 8M18 15a6 6 0 0 1 4 6"></path></svg></span>Club</a><a data-view-link="guide" href="#guide"><span aria-hidden="true"><svg fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" viewBox="0 0 24 24" width="22"><circle cx="12" cy="12" r="9"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4M12 17h.01"/></svg></span>Guía</a></nav>
   
 <script>(function (global) {
     const key = x => `${x.type}:${x.id}`;
@@ -9558,6 +10631,221 @@ catch {
   function mediaCard(x,{state='',open}={}){const card=node('button','title-search-card national-film');card.type='button';const art=node('div','title-search-art');if(x.poster){const img=node('img');img.src=x.poster;img.alt='';img.loading='lazy';img.onerror=()=>{img.remove();art.textContent='Sin póster';};art.append(img);}else art.textContent='Sin póster';const copy=node('div','title-search-copy');copy.append(node('strong','',x.title),node('span','small muted',String(x.year||'')));if(state){card.classList.toggle('is-seen',state!=='Pendiente');copy.append(node('span','tiny media-state'+(state==='Pendiente'?' pending':''),state));}card.append(art,copy);card.onclick=()=>open?.(x,card);return card;}
   function discoveryCard(box,x,{card,open,after}={}){box.replaceChildren();box.hidden=false;const art=card?card(x):mediaCard(x,{open});art.onclick=()=>open?.(x,art);const copy=node('div','national-copy');copy.append(node('strong','',x.title),node('p','small muted',[x.year,x.runtime?x.runtime+' min':'',x.rating?'★ '+Number(x.rating).toFixed(1):''].filter(Boolean).join(' · ')),node('p','small',x.overview||'Sin sinopsis disponible.'));const actions=node('div','season-result-actions'),detail=node('button','secondary','Ver ficha');detail.type='button';detail.onclick=()=>open?.(x,detail);actions.append(detail);copy.append(actions);after?.(copy,x);box.append(art,copy);}
   global.MatineUI={applyPalette,skeleton,mediaCard,discoveryCard};
+})(globalThis);
+</script>
+<script>// Shared immutable catalogue: browser preferences and server validation.
+(function(g){
+  g.MatineThemes = Object.freeze([
+  {
+    "id": "tinto",
+    "name": "Tinto",
+    "description": "Vino y marfil",
+    "bg": "#171217",
+    "panel": "#241c24",
+    "border": "#4b3945",
+    "fg": "#fff3e9",
+    "muted": "#c6b7c3",
+    "accent": "#f2a5a7",
+    "accent2": "#f4c9a6"
+  },
+  {
+    "id": "midnight-show",
+    "name": "Trasnoche",
+    "description": "Tinta y rosa viejo",
+    "bg": "#16151f",
+    "panel": "#252331",
+    "border": "#494357",
+    "fg": "#fbf4ee",
+    "muted": "#c3b9cb",
+    "accent": "#f1bab5",
+    "accent2": "#f4cfb8"
+  },
+  {
+    "id": "video-90",
+    "name": "Video Club ’90",
+    "description": "Carbón y ámbar",
+    "bg": "#17191d",
+    "panel": "#262932",
+    "border": "#414653",
+    "fg": "#f8f2e7",
+    "muted": "#c3c6d0",
+    "accent": "#edbd72",
+    "accent2": "#f5d8aa"
+  },
+  {
+    "id": "club",
+    "name": "Club de cine",
+    "description": "Petróleo y rosa",
+    "bg": "#122023",
+    "panel": "#1d3034",
+    "border": "#3b5155",
+    "fg": "#f8f3ec",
+    "muted": "#b8cbc8",
+    "accent": "#efbaa9",
+    "accent2": "#f6d5bc"
+  },
+  {
+    "id": "after-hours",
+    "name": "After Hours",
+    "description": "Lima y carbón",
+    "bg": "#181720",
+    "panel": "#262631",
+    "border": "#464652",
+    "fg": "#f8f6ed",
+    "muted": "#bfc0c7",
+    "accent": "#cfdf9b",
+    "accent2": "#e2ebbc"
+  },
+  {
+    "id": "violet",
+    "name": "Violeta",
+    "description": "Noche azul y lavanda",
+    "bg": "#10131e",
+    "panel": "#1b2030",
+    "border": "#373d55",
+    "fg": "#f7f4ff",
+    "muted": "#b4bdd1",
+    "accent": "#b9abf6",
+    "accent2": "#d0c6ff"
+  },
+  {
+    "id": "cinema-noir",
+    "name": "Cinema Noir",
+    "description": "Crema y carbón",
+    "bg": "#151514",
+    "panel": "#242321",
+    "border": "#44413b",
+    "fg": "#f9f3e8",
+    "muted": "#c8c0b4",
+    "accent": "#dfcda7",
+    "accent2": "#f1e0bd"
+  },
+  {
+    "id": "velvet",
+    "name": "Terciopelo rojo",
+    "description": "Butacas de teatro y dorado",
+    "bg": "#211015",
+    "panel": "#352027",
+    "border": "#66434b",
+    "fg": "#fff2df",
+    "muted": "#d8bfc3",
+    "accent": "#e5b86e",
+    "accent2": "#f2c9be"
+  },
+  {
+    "id": "technicolor",
+    "name": "Technicolor ’50",
+    "description": "Petróleo, menta y coral",
+    "bg": "#102524",
+    "panel": "#203b39",
+    "border": "#47645d",
+    "fg": "#fff6dc",
+    "muted": "#c2d4ca",
+    "accent": "#f4a491",
+    "accent2": "#a9dfc5"
+  },
+  {
+    "id": "drive-in",
+    "name": "Autocine ’60",
+    "description": "Azul noche y neón rosa",
+    "bg": "#171b35",
+    "panel": "#292e49",
+    "border": "#515779",
+    "fg": "#fff1de",
+    "muted": "#c8c7df",
+    "accent": "#f6abce",
+    "accent2": "#9bdde6"
+  },
+  {
+    "id": "super8",
+    "name": "Súper 8",
+    "description": "Sepia, oliva y miel",
+    "bg": "#282118",
+    "panel": "#393224",
+    "border": "#6a5e43",
+    "fg": "#fff1d6",
+    "muted": "#d5c9a9",
+    "accent": "#e9bb79",
+    "accent2": "#bbce99"
+  },
+  {
+    "id": "grindhouse",
+    "name": "Grindhouse ’70",
+    "description": "Óxido y mostaza",
+    "bg": "#241915",
+    "panel": "#382821",
+    "border": "#705342",
+    "fg": "#fff0d8",
+    "muted": "#d8c4b1",
+    "accent": "#edaa70",
+    "accent2": "#e3cb75"
+  },
+  {
+    "id": "vhs-neon",
+    "name": "VHS ’80",
+    "description": "Ciruela y turquesa",
+    "bg": "#20152f",
+    "panel": "#352447",
+    "border": "#674978",
+    "fg": "#fff0ff",
+    "muted": "#d4c1e5",
+    "accent": "#9ee2d6",
+    "accent2": "#f3a9db"
+  },
+  {
+    "id": "art-deco",
+    "name": "Art Déco",
+    "description": "Esmeralda y champán",
+    "bg": "#12221c",
+    "panel": "#21372e",
+    "border": "#496556",
+    "fg": "#fff5de",
+    "muted": "#c8d4c1",
+    "accent": "#e5c58b",
+    "accent2": "#a9d4b8"
+  },
+  {
+    "id": "cine-paris",
+    "name": "Ciné-Paris",
+    "description": "Azul ahumado y terracota",
+    "bg": "#1b2530",
+    "panel": "#293747",
+    "border": "#536576",
+    "fg": "#fff0df",
+    "muted": "#c5ced8",
+    "accent": "#f1ad90",
+    "accent2": "#d7c5a0"
+  }
+].map(Object.freeze));
+})(globalThis);
+</script>
+<script>/* UI-only guide and palette previews. */
+(function(g){
+  function mountThemes(select, container, onChange) {
+    select.replaceChildren(); container.replaceChildren();
+    for (const t of g.MatineThemes) {
+      const option = document.createElement('option'); option.value=t.id; option.textContent=t.name+' · '+t.description; select.append(option);
+      const button=document.createElement('button'); button.type='button'; button.className='theme-choice'; button.dataset.themeChoice=t.id; button.setAttribute('aria-pressed','false');
+      const swatches=document.createElement('span'); swatches.className='theme-swatches'; swatches.setAttribute('aria-hidden','true');
+      for(const color of [t.bg,t.panel,t.accent,t.accent2,t.fg]) {const s=document.createElement('span'); s.style.backgroundColor=color; swatches.append(s);}
+      const name=document.createElement('span'); name.className='theme-choice-name'; name.textContent=t.name;
+      const selected=document.createElement('span'); selected.className='theme-selected'; selected.textContent='Elegida'; selected.hidden=true; name.append(selected);
+      const description=document.createElement('span'); description.className='theme-choice-description'; description.textContent=t.description;
+      button.append(swatches,name,description); button.addEventListener('click',()=>onChange(t.id)); container.append(button);
+    }
+  }
+  function markTheme(container,id) { for(const button of container.querySelectorAll('[data-theme-choice]')) { const active=button.dataset.themeChoice===id; button.setAttribute('aria-pressed',String(active)); button.querySelector('.theme-selected').hidden=!active; } }
+  function mountGuide(goView) {
+    for(const link of document.querySelectorAll('[data-guide-view]')) link.addEventListener('click',e=>{
+      e.preventDefault(); goView(link.dataset.guideView);
+      const target=document.getElementById(link.dataset.guideTarget||''); if(!target)return;
+      if(target.tagName==='DETAILS')target.open=true;
+      if(target.id==='guideFilters'){const toggle=document.getElementById('toggleFilters');if(toggle.getAttribute('aria-expanded')!=='true')toggle.click();}
+      if(target.id==='guideInstall'){const instructions=document.getElementById('installInstructions');if(instructions.hidden)document.getElementById('installHelp').click();}
+      requestAnimationFrame(()=>{target.scrollIntoView({block:'start',behavior:'instant'});target.focus({preventScroll:true});});
+    });
+  }
+  g.MatineGuide={mountThemes,markTheme,mountGuide};
 })(globalThis);
 </script>
 <script>'use strict';
@@ -10922,11 +12210,11 @@ function renderSubscriptions() { const box = $('subscriptionList'); if (!box)
     box.append(elem('p', 'small muted', 'No encontramos plataformas con esos filtros.')); }
 $('subscriptionQuery').oninput = renderSubscriptions;
 $('subscriptionSelected').onchange = renderSubscriptions;
-const validThemes = ['tinto', 'midnight-show', 'video-90', 'club', 'after-hours', 'violet', 'cinema-noir'];
-function applyTheme(t) { visualTheme = validThemes.includes(t) ? t : 'tinto'; document.documentElement.dataset.theme = visualTheme; $('themeSelect').value = visualTheme; const meta = document.querySelector('meta[name="theme-color"]'); if (meta)
-    meta.content = visualTheme === 'tinto' ? '#19121c' : visualTheme === 'midnight-show' ? '#14121d' : visualTheme === 'video-90' ? '#16191e' : visualTheme === 'club' ? '#10272B' : visualTheme === 'violet' ? '#101525' : visualTheme === 'cinema-noir' ? '#111110' : '#171520'; }
-$('themeSelect').onchange = () => { applyTheme($('themeSelect').value); if (!connected)
-    store('random-media-guest-theme', visualTheme); savePrefs(); };
+const validThemes = MatineThemes.map(t=>t.id);
+function applyTheme(t) { visualTheme = validThemes.includes(t) ? t : 'tinto'; document.documentElement.dataset.theme = visualTheme; $('themeSelect').value = visualTheme; MatineGuide.markTheme($('themeChoices'), visualTheme); const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = MatineThemes.find(x=>x.id===visualTheme).bg; }
+function chooseTheme(t) { applyTheme(t); if (!connected) store('random-media-guest-theme', visualTheme); savePrefs(); }
+MatineGuide.mountThemes($('themeSelect'), $('themeChoices'), chooseTheme);
+$('themeSelect').onchange = () => chooseTheme($('themeSelect').value);
 function preferenceData() { return { avoidWarnings: [...avoidWarnings], avoidUnknown, nationalCountry, nationalGoal, blocked: blockedMedia, subs: [...subscriptionIds], complete: $('completeOnly').checked, only: onlyPreferred, countries: [...excludedCountries], theme: visualTheme }; }
 $('exportPrefs').onclick = () => { const blob = new Blob([JSON.stringify({ format: 'shuffle-preferences-v1', ...preferenceData() }, null, 2)], { type: 'application/json' }); const url = URL.createObjectURL(blob); const a = elem('a'); a.href = url; a.download = 'shuffle-preferencias.json'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000); $('backupStatus').textContent = 'Archivo generado. Guardalo en un lugar seguro.'; };
 $('importPrefs').onclick = () => { $('prefFile').click(); };
@@ -11613,7 +12901,7 @@ async function ensureExploreArt() { if (!tmdbConfigured || featuredArtRequested)
 catch {
     featuredArtRequested = false;
 } }
-const viewIds = ['roulette', 'titleSearch', 'collections', 'mySpace', 'together'];
+const viewIds = ['roulette', 'titleSearch', 'collections', 'mySpace', 'together', 'guide'];
 function goView(view, { scroll = true, updateHash = true } = {}) { if (!viewIds.includes(view))
     view = 'roulette'; for (const e of document.querySelectorAll('[data-view]'))
     e.hidden = e.dataset.view !== view; for (const a of document.querySelectorAll('[data-view-link]')) {
@@ -11633,6 +12921,7 @@ function historyReplace(view) { try {
 catch { } }
 for (const a of document.querySelectorAll('[data-view-link]'))
     a.onclick = e => { e.preventDefault(); goView(a.dataset.viewLink); };
+MatineGuide.mountGuide(goView);
 window.addEventListener('hashchange', () => goView(location.hash.slice(1), { updateHash: false }));
 goView(location.hash.slice(1), { scroll: false, updateHash: false });
 const warningLabels = ['Muerte o daño a animales', 'Suicidio', 'Autolesiones', 'Violencia sexual', 'Violencia doméstica', 'Maltrato infantil', 'Muerte de un menor', 'Duelo o pérdida', 'Violencia gráfica o tortura', 'Trastornos de la conducta alimentaria', 'Consumo problemático de sustancias', 'Discriminación', 'Pérdida gestacional', 'Luces intermitentes'];
