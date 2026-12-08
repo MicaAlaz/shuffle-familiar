@@ -24,5 +24,6 @@ function mergeSagaPool(existing,incoming,max=300){const map=new Map(existing.map
 function pushPrevious(stack,item,max=20){return [...stack,item].slice(-max);}
 function nationalPreferences(p,codes){return {country:codes.includes(p.nationalCountry)?p.nationalCountry:'AR',goal:Number.isInteger(p.nationalGoal)&&p.nationalGoal>=1&&p.nationalGoal<=10000?p.nationalGoal:50};}
 function warningEligible(x,f){const w=x.contentWarnings;if(f.avoidUnknown&&(!w||w.status==='unknown'))return false;return !(w?.labels||[]).some(l=>(f.warnings||[]).includes(l));}
-global.ShuffleLogic={warningEligible,mergeSagaPool,pushPrevious,nationalPreferences,verifiedMetadata,sagaProgress,sagaCandidates,collectionCandidates,collectionPick,key,unique,candidates,resumeCandidates,nextUnseen,pick,hasSeen,identity};
+function nationalMilestone(count,step){count=Math.max(0,Math.floor(Number(count)||0));step=Math.max(1,Math.floor(Number(step)||50));const completed=Math.floor(count/step);return {completed,next:(completed+1)*step,progress:count-completed*step,step};}
+global.ShuffleLogic={nationalMilestone,warningEligible,mergeSagaPool,pushPrevious,nationalPreferences,verifiedMetadata,sagaProgress,sagaCandidates,collectionCandidates,collectionPick,key,unique,candidates,resumeCandidates,nextUnseen,pick,hasSeen,identity};
 })(typeof globalThis!=='undefined'?globalThis:this);

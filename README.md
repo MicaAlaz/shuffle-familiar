@@ -1,6 +1,8 @@
-# Random Media 1.1 — Trasnoche
+# Random Media 1.2 — Cine sin fronteras
 
-Rediseño visual sobre 1.0. Conserva los cinco temas anteriores y añade Trasnoche. Los temas guardados se conservan; elegí Trasnoche en Mi espacio → Apariencia. No requiere variables nuevas. Se eliminó el aviso redundante «Idea aplicada»; el selector muestra la elección y las notas solo explican limitaciones relevantes. Subí el contenido del ZIP a la raíz del repositorio y desplegá en Render. Verificá `/api/status` (1.1.0).
+Orgullo argentino ahora está en la portada, con hitos progresivos, catálogo paginado por épocas, historia y filmografías. La meta anterior se conserva como intervalo de hitos; no limita la cantidad de títulos. El catálogo usa el país de origen de TMDB (máximo 500 páginas por consulta; las épocas permiten acotar la búsqueda). El progreso usa los países informados por Trakt y puede omitir coproducciones. No hay cambios de esquema ni variables nuevas.
+
+Rediseño visual sobre 1.0. Conserva los cinco temas anteriores y añade Trasnoche. Los temas guardados se conservan; elegí Trasnoche en Mi espacio → Apariencia. No requiere variables nuevas. Se eliminó el aviso redundante «Idea aplicada»; el selector muestra la elección y las notas solo explican limitaciones relevantes. Subí el contenido del ZIP a la raíz del repositorio y desplegá en Render. Verificá `/api/status` (1.2.0).
 
 # Random Media 1.0.0
 

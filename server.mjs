@@ -12,7 +12,7 @@ const hostAllowed=new Set([originURL.host,...(!secure?[`127.0.0.1:${port}`,`loca
 const familyCode=process.env.FAMILY_ACCESS_CODE||'';
 if(secure&&!familyCode)console.warn('Recomendado: FAMILY_ACCESS_CODE para limitar acceso familiar.');
 function familyAllowed(req){if(!familyCode)return true;const raw=req.headers.authorization||'';if(!raw.startsWith('Basic '))return false;const a=createHash('sha256').update(Buffer.from(raw.slice(6),'base64')).digest(),b=createHash('sha256').update('shuffle:'+familyCode).digest();return timingSafeEqual(a,b);}
-const client=(process.env.TRAKT_CLIENT_ID||'').trim(); const traktUserAgent='RandomMedia/1.1.0'; const api='https://api.trakt.tv', auth='https://auth.trakt.tv';
+const client=(process.env.TRAKT_CLIENT_ID||'').trim(); const traktUserAgent='RandomMedia/1.2.0'; const api='https://api.trakt.tv', auth='https://auth.trakt.tv';
 const awards=JSON.parse(await readFile(new URL('./awards.json',import.meta.url),'utf8'));
 const sessionKeyRaw=process.env.SESSION_ENCRYPTION_KEY||'',sessionKey=/^[a-fA-F0-9]{64}$/.test(sessionKeyRaw)?Buffer.from(sessionKeyRaw,'hex'):null;
 const persistentSessions=!!(sessionKey&&process.env.DATABASE_URL);
@@ -102,7 +102,14 @@ async function sampleCatalogue(u,rand=Math.random){
  return {items:results.flatMap(x=>x.status==='fulfilled'?x.value.items:[]),warning:results.some(x=>x.status==='rejected'||x.value?.partial)?'Muestra parcial: una consulta falló.':''};
 }
 // Explore collections through watched movie seeds and a varied public movie sample.
-async function nationalCatalogue(u,rand=Math.random){const country=u.searchParams.get('country')||'AR';if(!/^[A-Z]{2}$/.test(country))throw fail('País inválido.');const params={language:'es-AR',include_adult:'false',with_origin_country:country,sort_by:'popularity.desc','primary_release_date.lte':new Date().toISOString().slice(0,10)};const first=await tmdb('/discover/movie',{...params,page:'1'});const max=Math.min(500,Math.max(1,Number(first.total_pages)||1));const page=1+Math.floor(rand()*max);const d=page===1?first:await tmdb('/discover/movie',{...params,page:String(page)});return {items:(d.results||[]).filter(released).map(x=>tmdbRow(x,'movie'))};}
+async function nationalCatalogue(u,rand=Math.random){
+ const country=u.searchParams.get('country')||'AR',decade=u.searchParams.get('decade')||'',rawPage=u.searchParams.get('page');if(!/^[A-Z]{2}$/.test(country))throw fail('País inválido.');
+ const today=new Date().toISOString().slice(0,10),params={language:'es-AR',include_adult:'false',with_origin_country:country,sort_by:'popularity.desc','primary_release_date.lte':today};
+ if(decade==='early')params['primary_release_date.lte']='1929-12-31';else if(decade){const y=Number(decade);if(!/^\d{4}$/.test(decade)||y<1930||y>Math.floor(new Date().getFullYear()/10)*10||y%10!==0)throw fail('Época inválida.');params['primary_release_date.gte']=`${y}-01-01`;params['primary_release_date.lte']=[`${y+9}-12-31`,today].sort()[0];}
+ if(rawPage!==null&&(!/^\d+$/.test(rawPage)||Number(rawPage)<1||Number(rawPage)>500))throw fail('Página inválida.');
+ let page=rawPage===null?1:Number(rawPage),d=await tmdb('/discover/movie',{...params,page:String(page)});if(rawPage===null){const max=Math.min(500,Math.max(1,Number(d.total_pages)||1));page=1+Math.floor(rand()*max);if(page!==1)d=await tmdb('/discover/movie',{...params,page:String(page)});}
+ const totalPages=Math.max(0,Number(d.total_pages)||0);return {items:(d.results||[]).filter(released).map(x=>tmdbRow(x,'movie')),page,more:page<Math.min(500,totalPages),total:Number(d.total_results)||0,pageLimit:totalPages>500};
+}
 async function discoverSagas(req){
  const b=await body(req),mode=b.mode||'any',ids=b.seeds||[];
  if(!['any','new','continue'].includes(mode)||!Array.isArray(ids)||ids.length>16||ids.some(x=>!/^\d{1,10}$/.test(String(x))))throw fail('Selección de sagas inválida.');
@@ -207,7 +214,7 @@ if(p==='/api/annual'&&req.method==='GET'){const year=Number(u.searchParams.get('
 if(p==='/api/insights')return json(res,await insights(s));
 if(p==='/api/agenda')return json(res,await agenda(s));
 if(p==='/api/match'&&req.method==='POST')return json(res,await matchAction(s,req));
-if(p==='/api/status')return json(res,{configured:!!client,tmdbConfigured:!!tmdbToken,connected:!!s.token,databaseConfigured:!!process.env.DATABASE_URL,persistentSessions,version:'1.1.0'});
+if(p==='/api/status')return json(res,{configured:!!client,tmdbConfigured:!!tmdbToken,connected:!!s.token,databaseConfigured:!!process.env.DATABASE_URL,persistentSessions,version:'1.2.0'});
 if(p==='/api/logout'&&req.method==='POST'){await revokeSession(s);removeRoomMember(s);delete s.token;delete s.pending;delete s.persistentUntil;s.cache.clear();sessions.delete(s.id);res.setHeader('Set-Cookie',sessionCookie('')+'; Max-Age=0');return json(res,{ok:true});}
 if(p==='/api/profile'){const u=await accountIdentity(s);return json(res,{username:u.username,name:u.name||u.username});}
 if(p==='/api/sync-part')return json(res,await syncPart(s,u));
