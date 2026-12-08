@@ -28,7 +28,7 @@ function familyAllowed(req) { if (!familyCode)
     return true; const raw = req.headers.authorization || ''; if (!raw.startsWith('Basic '))
     return false; const a = createHash('sha256').update(Buffer.from(raw.slice(6), 'base64')).digest(), b = createHash('sha256').update('shuffle:' + familyCode).digest(); return timingSafeEqual(a, b); }
 const client = (process.env.TRAKT_CLIENT_ID || '').trim();
-const traktUserAgent = 'Shuffle/1.16.2';
+const traktUserAgent = 'Shuffle/1.16.3';
 const api = 'https://api.trakt.tv', auth = 'https://auth.trakt.tv';
 const awards = JSON.parse(await readFile(new URL('../../data/awards.json', import.meta.url), 'utf8'));
 const sessionKeyRaw = process.env.SESSION_ENCRYPTION_KEY || '', sessionKey = /^[a-fA-F0-9]{64}$/.test(sessionKeyRaw) ? Buffer.from(sessionKeyRaw, 'hex') : null;
@@ -387,6 +387,8 @@ async function providerTitles(id, rawPage) { const page = Number(rawPage || 1); 
     return { items: [], more: false, total: Number(first.total_results) || 0 }; const d = await tmdb('/discover/' + type, params); return { items: (d.results || []).filter(released).map(x => tmdbRow(x, type === 'movie' ? 'movie' : 'show')), more: page < Math.min(500, Number(d.total_pages) || 0), total: Number(d.total_results) || 0 }; }); const results = await Promise.allSettled(jobs), ok = results.filter(x => x.status === 'fulfilled'); if (!ok.length)
     throw fail('No se pudo consultar la plataforma. Reintentá.', 502); const partial = ok.length !== results.length; return { items: ok.flatMap(x => x.value.items), more: partial || ok.some(x => x.value.more), partial, total: partial ? null : ok.reduce((n, x) => n + x.value.total, 0), warning: partial ? 'Una parte del catálogo no respondió. Reintentá esta página.' : 'Disponibilidad en Argentina · TMDB/JustWatch.' }; }
 async function browseGroups(u) {
+    const kind = u.searchParams.get('kind') || 'both';
+    if (!['both','sagas','directors'].includes(kind)) throw fail('Tipo de sugerencias inválido.');
     const page = Number(u.searchParams.get('page') || 1), genre = u.searchParams.get('genre') || '', sort = u.searchParams.get('sort') === 'top' ? 'vote_average.desc' : 'popularity.desc';
     if (!Number.isInteger(page) || page < 1 || page > 50 || genre && !/^\d+$/.test(genre))
         throw fail('Filtro inválido.');
@@ -395,14 +397,14 @@ async function browseGroups(u) {
     const sagas = new Map(), directors = new Map();
     const rows = (seed.results || []).filter(released);
     for (let i = 0; i < rows.length; i += 5) {
-        const batch = await Promise.allSettled(rows.slice(i, i + 5).map(x => tmdb('/movie/' + x.id, { language: 'es-AR', append_to_response: 'credits' })));
+        const batch = await Promise.allSettled(rows.slice(i, i + 5).map(x => tmdb('/movie/' + x.id, { language: 'es-AR', ...(kind !== 'sagas' ? {append_to_response:'credits'} : {}) })));
         for (const r of batch) {
             if (r.status !== 'fulfilled')
                 continue;
             const d = r.value, c = d.belongs_to_collection;
-            if (c?.id)
+            if (kind !== 'directors' && c?.id)
                 sagas.set(c.id, { id: String(c.id), name: c.name, kind: 'saga', dynamic: 'collection', description: 'Colección TMDB · orden de estreno', image: tmdbImage(c.backdrop_path || c.poster_path || d.backdrop_path || d.poster_path, 'w780'), items: [] });
-            for (const x of (d.credits?.crew || []).filter(x => x.job === 'Director'))
+            for (const x of (kind === 'sagas' ? [] : d.credits?.crew || []).filter(x => x.job === 'Director'))
                 directors.set(x.id, { id: String(x.id), name: x.name, kind: 'director', dynamic: 'director', description: 'Filmografía TMDB', image: tmdbImage(x.profile_path, 'w342'), items: [] });
         }
     }
@@ -657,7 +659,7 @@ const server = http.createServer(async (req, res) => {
         if (p === '/api/match' && req.method === 'POST')
             return json(res, await matchAction(s, req));
         if (p === '/api/status')
-            return json(res, { configured: !!client, tmdbConfigured: !!tmdbToken, connected: !!s.token, databaseConfigured: !!process.env.DATABASE_URL, persistentSessions, version: '1.16.2' });
+            return json(res, { configured: !!client, tmdbConfigured: !!tmdbToken, connected: !!s.token, databaseConfigured: !!process.env.DATABASE_URL, persistentSessions, version: '1.16.3' });
         if (p === '/api/logout' && req.method === 'POST') {
             await revokeSession(s);
             removeRoomMember(s);

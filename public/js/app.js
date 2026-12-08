@@ -1062,23 +1062,17 @@ function nextSagaSeeds() { if (!sagaSeedOrder.length) {
         [sagaSeedOrder[i], sagaSeedOrder[j]] = [sagaSeedOrder[j], sagaSeedOrder[i]];
     }
 } const seeds = sagaSeedOrder.slice(sagaSeedOffset, sagaSeedOffset + 16); sagaSeedOffset += 16; return seeds; }
-function eligibleSagas(mode) { if (mode === 'universe') {
-    const mixed = ShuffleGroups.filter(g => g.kind === 'saga' && g.items.some(x => x.type === 'show') && g.items.some(x => x.type === 'movie')).map(g => ({ ...g, items: g.items.map(x => ({ ...x, id: 'tmdb-' + x.tmdb, tmdbOnly: true })) }));
-    return L.sagaCandidates(mixed, 'any', watched, demo || connected && historyReady).filter(g => !sagaShown.has(String(g.id)));
-} return L.sagaCandidates(sagaPool, mode, watched, demo || connected && historyReady).filter(g => !sagaShown.has(String(g.id))); }
+function eligibleSagas(mode) { return L.sagaCandidates(sagaPool, mode, watched, demo || connected && historyReady).filter(g => !sagaShown.has(String(g.id))); }
 async function refillSagas(mode = 'any') { if (sagaJob)
     return sagaJob; const account = syncGeneration, run = sagaRun; const verified = demo || connected && historyReady; const job = (async () => { let d; if (demo)
-    d = { items: ShuffleGroups.filter(g => g.kind === 'saga').map(g => ({ ...g, items: demoGroup(g) })) };
+    d = { items: ShuffleGroups.filter(g => g.kind === 'saga' && g.items.every(x => x.type === 'movie')).map(g => ({ ...g, items: demoGroup(g) })) };
 else {
     const seeds = verified && mode !== 'new' ? nextSagaSeeds() : [];
     if (mode === 'continue' && !seeds.length)
         return;
     d = await api('/api/discover-sagas', { method: 'POST', body: JSON.stringify({ mode, seeds }) });
 } if (account !== syncGeneration || run !== sagaRun)
-    return; sagaPool = L.mergeSagaPool(sagaPool, d.items); if (!demo && mode === 'any') {
-    const editorial = ShuffleGroups.filter(g => g.kind === 'saga' && g.items.some(x => x.type === 'show')).map(g => ({ ...g, items: g.items.map(x => ({ ...x, id: 'tmdb-' + x.tmdb })) }));
-    sagaPool = L.mergeSagaPool(sagaPool, editorial);
-} sagaWarning = d.warning || ''; })(); sagaJob = job; try {
+    return; sagaPool = L.mergeSagaPool(sagaPool, d.items); sagaWarning = d.warning || ''; })(); sagaJob = job; try {
     await job;
 }
 finally {
@@ -1105,8 +1099,8 @@ function updateSagaDiscovery() {
     }
     sagaWasReady = verified;
     for (const option of select.options)
-        option.disabled = !['any', 'universe'].includes(option.value) && !verified;
-    if (!verified && !['any', 'universe'].includes(select.value))
+        option.disabled = option.value !== 'any' && !verified;
+    if (!verified && select.value !== 'any')
         select.value = 'any';
     $('sagaDiscoverHint').textContent = demo ? 'Probá con el historial de ejemplo.' : verified ? 'Empezá o retomá una saga.' : 'Conectá y sincronizá Trakt para distinguir sagas nuevas y pendientes.';
     $('discoverSaga').disabled = sagaBusy || busy || loadCount > 0 || !demo && !tmdbConfigured;
@@ -1131,11 +1125,7 @@ function showSagaSuggestion(g) { const box = $('sagaSuggestion'); box.replaceChi
 async function selectSaga() { if (sagaBusy || busy || loadCount)
     return; const mode = $('sagaPreference').value, account = syncGeneration, run = sagaRun, valid = () => account === syncGeneration && run === sagaRun; const status = $('sagaDiscoverStatus'); sagaBusy = true; updateSagaDiscovery(); try {
     let candidates = eligibleSagas(mode);
-    if (mode === 'universe' && !candidates.length) {
-        sagaShown.clear();
-        candidates = eligibleSagas(mode);
-    }
-    if (mode !== 'universe' && !candidates.length) {
+    if (!candidates.length) {
         status.textContent = 'Ampliando las colecciones disponibles…';
         for (let i = 0; i < 3; i++) {
             await refillSagas(mode);
@@ -1178,51 +1168,54 @@ if ('IntersectionObserver' in window) {
 }
 $('sagaPreference').onchange = () => { sagaShown.clear(); sagaPrevious = null; if (groupTrigger && $('sagaSuggestion').contains(groupTrigger))
     closeGroup(); $('sagaSuggestion').hidden = true; $('sagaSuggestion').replaceChildren(); $('sagaDiscoverStatus').textContent = ''; updateSagaDiscovery(); };
-let browsePage = 0, browseGen = 0, providers = [], providerExpanded = false;
-function setBrowseActions({busy=false,more=false}={}) { for(const id of ['moreGroups','moreSagaGroups']) { const b=$(id); b.disabled=busy; b.hidden=!more; } }
-function browseShelfEmpty(id,message) { const el=$(id); if(!el.querySelector('[data-group-id]')) el.replaceChildren(elem('p','small shelf-empty',message)); }
+let providers = [], providerExpanded = false;
+const browseSections = {
+    sagas: { shelf:'sagaShelf', button:'moreSagaGroups', source:'sagaShelfSource', label:'sagas', page:0, generation:0, busy:false },
+    directors: { shelf:'directorShelf', button:'moreDirectorGroups', source:'directorShelfSource', label:'directores', page:0, generation:0, busy:false }
+};
+function setBrowseActions() { for (const section of Object.values(browseSections)) $(section.button).hidden = true; }
 function buildShelves() { for (const [kind, id] of [['saga', 'sagaShelf'], ['director', 'directorShelf'], ['platform', 'platformShelf']]) {
-    for (const g of ShuffleGroups.filter(x => x.kind === kind)) {
-        if (kind === 'saga' && g.items.some(x => x.type === 'show'))
-            shelfCard(g, 'universeShelf');
-        else
-            shelfCard(g, id);
-    }
+    for (const g of ShuffleGroups.filter(x => x.kind === kind && (kind !== 'saga' || x.items.every(v => v.type === 'movie')))) shelfCard(g, id);
 } }
-async function browse(reset = false) { if (!tmdbConfigured) {
-    $('browseStatus').textContent = 'Selecciones de ejemplo; el catálogo dinámico requiere TMDB.';
-    setBrowseActions(); return;
-} const gen = ++browseGen; if (reset) {
-    if (activeGroup?.kind !== 'platform')
-        closeGroup();
-    browsePage = 0;
-} const page = browsePage + 1; setBrowseActions({busy:true,more:true}); $('browseStatus').textContent = 'Buscando sugerencias de TMDB…'; try {
-    const d = await api('/api/browse-groups?page=' + page + '&genre=' + $('browseGenre').value + '&sort=' + $('browseSort').value);
-    if (gen !== browseGen)
-        return;
-    const source = $('browseSort').value === 'top' ? 'películas mejor valoradas (mínimo 300 votos)' : 'películas populares (mínimo 30 votos)';
-    for (const [key,id,label,sourceId] of [['sagas','sagaShelf','sagas','sagaShelfSource'],['directors','directorShelf','directores','directorShelfSource']]) {
-        const shelf=$(id);
-        if(reset) { shelf.replaceChildren(); shelf.scrollLeft=0; }
-        shelf.querySelector('.shelf-empty')?.remove();
-        for(const g of d[key]||[]) if(!Array.from(shelf.children).some(x=>x.dataset.groupId===String(g.id))) shelfCard(g,id,true);
-        $(sourceId).textContent = `Sugerencias de TMDB a partir de ${source}. No es un ranking de ${label}.`;
-        browseShelfEmpty(id, `No encontramos ${label} en las películas consultadas. ${d.more?'Probá descubrir más o cambiar el género.':'Probá otro género u orden.'}`);
-    }
-    browsePage = page;
-    setBrowseActions({more:!!d.more});
-    $('browseStatus').textContent = `TMDB · ${$('sagaShelf').querySelectorAll('[data-group-id]').length} sagas y ${$('directorShelf').querySelectorAll('[data-group-id]').length} directores · ${browsePage} ${browsePage===1?'página consultada':'páginas consultadas'}.`;
-
-}
-catch (e) {
-    if (gen === browseGen) {
-        $('browseStatus').textContent = 'No se pudo actualizar la selección. Se conservan los resultados anteriores. ' + e.message;
-        setBrowseActions({more:true});
+async function browseSection(key, reset = false) {
+    const section = browseSections[key], shelf = $(section.shelf), button = $(section.button), status = $(section.source);
+    if (section.busy && !reset) return;
+    const generation = ++section.generation;
+    const genre = $('browseGenre').value, sort = $('browseSort').value;
+    const source = sort === 'top' ? 'películas mejor valoradas (mínimo 300 votos)' : 'películas populares (mínimo 30 votos)';
+    if (reset) { section.page = 0; shelf.replaceChildren(); shelf.scrollLeft = 0; }
+    section.busy = true; button.hidden = false; button.disabled = true; button.textContent = 'Buscando ' + section.label + '…'; shelf.setAttribute('aria-busy','true');
+    status.textContent = 'Consultando TMDB…';
+    try {
+        let added = 0, more = true;
+        // Skip duplicate-only pages, but cap each interaction at three requests.
+        for (let attempt = 0; attempt < 3 && more && !added; attempt++) {
+            const page = section.page + 1;
+            const d = await api('/api/browse-groups?' + new URLSearchParams({page:String(page),genre,sort,kind:key}));
+            if (generation !== section.generation) return;
+            shelf.querySelector('.shelf-empty')?.remove();
+            const seen = new Set(Array.from(shelf.querySelectorAll('[data-group-id]'), x => x.dataset.groupId));
+            for (const g of d[key] || []) if (!seen.has(String(g.id))) { shelfCard(g,section.shelf,true); seen.add(String(g.id)); added++; }
+            section.page = page; more = !!d.more;
+        }
+        const count = shelf.querySelectorAll('[data-group-id]').length;
+        status.textContent = `${count} ${section.label} · Sugerencias de TMDB a partir de ${source}.` + (!more ? ' No hay más páginas disponibles.' : !added ? ' No hubo nuevas sugerencias en estas páginas.' : '');
+        if (!count) shelf.replaceChildren(elem('p','small shelf-empty','No encontramos coincidencias. Probá otro género u orden.'));
+        button.hidden = !more;
+    } catch (e) {
+        if (generation !== section.generation) return;
+        status.textContent = 'No se pudo actualizar esta sección. Reintentá. ' + e.message;
+        button.hidden = false;
+    } finally {
+        if (generation === section.generation) { section.busy = false; button.disabled = false; button.textContent = 'Descubrir más ' + section.label; shelf.setAttribute('aria-busy','false'); }
     }
 }
-finally {
-    if (gen === browseGen) { $('moreGroups').disabled = false; $('moreSagaGroups').disabled = false; }
-} }
+async function browse() {
+    if (!tmdbConfigured) { $('browseStatus').textContent = 'Selecciones de ejemplo; el catálogo dinámico requiere TMDB.'; setBrowseActions(); return; }
+    if (activeGroup?.kind !== 'platform') closeGroup();
+    $('browseStatus').textContent = 'Sugerencias de TMDB · cada sección se actualiza por separado.';
+    await Promise.all([browseSection('sagas',true),browseSection('directors',true)]);
+}
 function renderProviders() { if (activeGroup?.kind === 'platform')
     closeGroup(); const q = $('providerQuery').value.toLocaleLowerCase().trim(), matches = providers.filter(x => x.name.toLocaleLowerCase().includes(q)); $('platformShelf').replaceChildren(); for (const g of matches.slice(0, providerExpanded || q ? matches.length : 12))
     shelfCard(g, 'platformShelf', true); $('providerCount').textContent = matches.length + ' plataformas'; $('moreProviders').hidden = !!q || matches.length <= 12; $('moreProviders').textContent = providerExpanded ? 'Ver menos' : 'Ver todas (' + matches.length + ')'; }
@@ -1232,7 +1225,8 @@ async function loadFeatured() { if (!tmdbConfigured) {
     return;
 } $('platformShelf').replaceChildren(); $('shelfStatus').textContent = 'Descubrí nuevas historias.'; await Promise.all([browse(true), api('/api/providers').then(d => { providers = d.items; renderProviders(); renderSubscriptions(); if (d.warning)
         $('providerCount').textContent += ' · ' + d.warning; }).catch(e => { $('providerCount').textContent = 'No se pudo cargar el directorio: ' + e.message; })]); }
-$('moreGroups').onclick = $('moreSagaGroups').onclick = () => browse(browsePage===0);
+$('moreSagaGroups').onclick = () => browseSection('sagas');
+$('moreDirectorGroups').onclick = () => browseSection('directors');
 $('browseGenre').onchange = () => browse(true);
 $('browseSort').onchange = () => browse(true);
 $('providerQuery').oninput = renderProviders;
@@ -1251,14 +1245,6 @@ $('groupSearch').onsubmit = async (e) => { e.preventDefault(); const list = $('g
 } const kind = $('groupKind').value, q = $('groupQuery').value.trim(); list.textContent = 'Buscando…'; try {
     const data = await api('/api/group-search?kind=' + kind + '&q=' + encodeURIComponent(q));
     list.replaceChildren();
-    if (kind === 'collection')
-        for (const g of ShuffleGroups.filter(x => x.kind === 'saga' && x.items.some(v => v.type === 'show') && searchText(x.name).includes(searchText(q)))) {
-            const b = elem('button', 'search-hit', g.name + ' · universo');
-            b.type = 'button';
-            b.setAttribute('aria-expanded', 'false');
-            b.onclick = () => openGroup(g, b);
-            list.append(b);
-        }
     for (const hit of data.items) {
         const b = elem('button', 'search-hit visual-search-hit');
         b.type = 'button';
