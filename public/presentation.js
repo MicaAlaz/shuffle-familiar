@@ -123,42 +123,70 @@
         card.append(chart);
         box.append(card);
     }
+    // Keep the calendar compact; reveal additional dates and entries on demand.
+    const AGENDA_PAGE_DAYS = 3;
+    const AGENDA_PAGE_ITEMS = 3;
     function agenda(box, rows, open, fetchArt) {
         box.replaceChildren();
-        const days = new Map(), artwork = [];
+        const days = new Map();
         for (const row of rows) {
             const date = row.date.slice(0, 10);
-            if (!days.has(date))
-                days.set(date, []);
+            if (!days.has(date)) days.set(date, []);
             days.get(date).push(row);
         }
-        for (const [date, items] of days) {
-            const day = node('section', 'agenda-day'), heading = node('h3', 'agenda-date');
-            const d = new Date(date + 'T12:00:00');
-            heading.textContent = new Intl.DateTimeFormat('es-AR', { weekday: 'long', day: 'numeric', month: 'long' }).format(d);
-            day.append(heading);
+        const dates = [...days.entries()].sort(([a], [b]) => a.localeCompare(b));
+        let nextDay = 0;
+        const moreDays = node('button', 'secondary agenda-more-days');
+        moreDays.type = 'button';
+        function renderDay(date, items) {
+            const day = node('section', 'agenda-day');
+            const heading = node('h3', 'agenda-date');
+            heading.textContent = new Intl.DateTimeFormat('es-AR', {
+                weekday: 'long', day: 'numeric', month: 'long'
+            }).format(new Date(date + 'T12:00:00'));
             const grid = node('div', 'agenda-items');
-            for (const x of items) {
-                const b = node(x.tmdb ? 'button' : 'article', 'agenda-card');
-                if (x.tmdb) {
-                    b.type = 'button';
-                    b.onclick = () => open({ ...x, id: 'tmdb-' + x.tmdb }, b);
+            const more = node('button', 'textbutton agenda-more-items');
+            more.type = 'button';
+            let cursor = 0;
+            function appendItems() {
+                const artwork = [];
+                for (const x of items.slice(cursor, cursor + AGENDA_PAGE_ITEMS)) {
+                    const card = node(x.tmdb ? 'button' : 'article', 'agenda-card');
+                    if (x.tmdb) {
+                        card.type = 'button';
+                        card.onclick = () => open({ ...x, id: 'tmdb-' + x.tmdb }, card);
+                    }
+                    const mark = node('span', 'agenda-mark', x.type === 'movie' ? '▤' : '▣');
+                    mark.setAttribute('aria-hidden', 'true');
+                    if (x.tmdb) artwork.push({ mark, type: x.type, id: x.tmdb });
+                    const copy = node('span', 'agenda-copy');
+                    copy.append(node('strong', '', x.title), node('span', 'small muted', x.episode || 'Película'));
+                    card.append(mark, copy);
+                    if (x.tmdb) card.append(node('span', 'agenda-arrow', '›'));
+                    grid.append(card);
                 }
-                const mark = node('span', 'agenda-mark', x.type === 'movie' ? '▤' : '▣');
-                mark.setAttribute('aria-hidden', 'true');
-                if (x.tmdb)
-                    artwork.push({ mark, type: x.type, id: x.tmdb });
-                const copy = node('span', 'agenda-copy');
-                copy.append(node('strong', '', x.title), node('span', 'small muted', x.episode || 'Película'));
-                b.append(mark, copy);
-                if (x.tmdb)
-                    b.append(node('span', 'agenda-arrow', '›'));
-                grid.append(b);
+                cursor = Math.min(items.length, cursor + AGENDA_PAGE_ITEMS);
+                const remaining = items.length - cursor;
+                more.hidden = remaining === 0;
+                more.textContent = `Ver más (${remaining})`;
+                loadAgendaArt(artwork, fetchArt);
             }
-            day.append(grid);
-            box.append(day);
+            more.onclick = appendItems;
+            day.append(heading, grid, more);
+            box.insertBefore(day, moreDays);
+            appendItems();
         }
-        loadAgendaArt(artwork, fetchArt);
+        function appendDays() {
+            for (const [date, items] of dates.slice(nextDay, nextDay + AGENDA_PAGE_DAYS)) {
+                renderDay(date, items);
+            }
+            nextDay = Math.min(dates.length, nextDay + AGENDA_PAGE_DAYS);
+            moreDays.hidden = nextDay === dates.length;
+            moreDays.textContent = 'Ver más días';
+        }
+        moreDays.onclick = appendDays;
+        box.append(moreDays);
+        appendDays();
     }
     function loadAgendaArt(artwork, fetchArt) {
         if (!fetchArt || !('IntersectionObserver' in global))

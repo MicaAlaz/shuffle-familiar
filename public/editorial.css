@@ -181,3 +181,40 @@ main#home { max-width:1320px; padding:32px clamp(18px,3vw,40px) 64px; }
   #nationalCinema .national-intro::before { inset:-8px -8px; }
   .brand .brand-name { font-size:26px; }
 }
+
+/* 1.5.2 — country menu overlays the layout; calendar uses stable columns. */
+#nationalCinema .national-controls .searchable-picker {
+  position: relative;
+  overflow: visible;
+  width: 100%;
+}
+#nationalCinema .national-controls .searchable-picker[open] { z-index: 20; }
+#nationalCinema .national-controls .genre-options {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  width: max(100%, 180px);
+  max-width: min(240px, 80vw);
+  box-sizing: border-box;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel);
+  box-shadow: 0 12px 30px #0007;
+  z-index: 21;
+}
+#nationalCinema .national-controls .picker-choices { max-height: 180px; }
+#agendaList { gap: 18px; }
+#agendaList .agenda-items {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+}
+#agendaList .agenda-card { min-height: 78px; }
+#agendaList .agenda-more-items { justify-self: start; min-height: 44px; }
+#agendaList .agenda-more-days { justify-self: center; min-height: 44px; }
+#agendaList [hidden] { display: none !important; }
+@media (max-width: 950px) {
+  #agendaList .agenda-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  #agendaList .agenda-items { grid-template-columns: minmax(0, 1fr); }
+}
