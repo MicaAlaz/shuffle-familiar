@@ -46,3 +46,6 @@ Podés agregar la web a la pantalla de inicio desde el navegador compatible. Mat
 Ruta: mySpace → Ver cómo instalar
 
 La guía está disponible desde la navegación principal y móvil, sin cuenta. Las opciones que requieren APIs o sincronización dependen de la instalación.
+
+## Modo función y carnet de cinéfilo
+En Sortear, configurá los filtros y pulsá **Modo función** para ver únicamente el sorteo. Podés salir con el botón o Escape sin perder el resultado. Las entradas que genera Matiné son simbólicas y no sirven para ingresar a cines. En Mi espacio, el carnet muestra estadísticas de tu cuenta Trakt cuando están disponibles; actualizalo con su botón. Las horas son aproximadas y no incluyen series.

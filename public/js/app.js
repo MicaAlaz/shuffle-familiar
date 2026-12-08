@@ -227,6 +227,8 @@ function render() {
         list.append(tile);
     }
     historyRender();
+    MatineExperience.loading(busy || loadCount > 0);
+    MatineExperience.member({profile,connected,demo,stats:nationalData});
 }
 function historyRender() { persistHistory(); const h = $('history'); h.replaceChildren(); if (!history.length)
     h.textContent = 'Todavía no hay sorteos.';
@@ -258,7 +260,7 @@ function resultRender() { const r = $('result'), a = $('art'); r.replaceChildren
     img.alt = 'Póster de ' + x.title;
     img.onerror = () => img.remove();
     frame.append(img);
-} r.append(frame); const meta = [x.type === 'movie' ? 'PELÍCULA' : 'SERIE', x.year, x.runtime ? `${x.runtime} min${x.type === 'show' ? '/episodio' : ''}` : '', x.rating ? `★ ${Number(x.rating).toFixed(1)}${demo ? ' (demo)' : x.tmdbOnly ? ' (TMDB)' : ''}` : ''].filter(Boolean).join('  ·  '); copy.append(elem('div', 'meta', meta), elem('h3', '', x.title)); appendResultActions(copy, x); if (!$('blindMode').checked)
+} r.append(frame); const meta = [x.type === 'movie' ? 'PELÍCULA' : 'SERIE', x.year, x.runtime ? `${x.runtime} min${x.type === 'show' ? '/episodio' : ''}` : '', x.rating ? `★ ${Number(x.rating).toFixed(1)}${demo ? ' (demo)' : x.tmdbOnly ? ' (TMDB)' : ''}` : ''].filter(Boolean).join('  ·  '); copy.append(elem('div', 'meta', meta), elem('h3', '', x.title)); copy.append(MatineExperience.ticket(x)); const detailButton = elem('button', 'secondary main-detail', 'Ver ficha completa'); detailButton.type = 'button'; detailButton.onclick = () => openTitleDetail(x, detailButton); copy.append(detailButton); appendResultActions(copy, x); if (!$('blindMode').checked)
     copy.append(elem('p', 'synopsis', x.overview || 'No hay sinopsis disponible.'));
 else {
     const reveal = elem('button', 'textbutton', 'Mostrar sinopsis');
@@ -915,6 +917,7 @@ function renderCollectionResult(x) {
     }
     const copy = elem('div', 'collection-result-copy');
     copy.append(elem('div', 'eyebrow', [x.type === 'movie' ? 'PELÍCULA' : 'SERIE', x.year, x.runtime ? x.runtime + ' min' : '', x.rating ? '★ ' + Number(x.rating).toFixed(1) : ''].filter(Boolean).join(' · ')), elem('h3', '', x.title));
+    if (!collectionSequential) copy.append(MatineExperience.ticket(x));
     appendResultActions(copy, x);
     copy.append(elem('p', 'synopsis', x.overview || 'Sin sinopsis disponible.'));
     if (groupHistoryReady())
@@ -1692,11 +1695,11 @@ finally {
 } }
 $('cloudRetry').onclick = () => loadCloud(true);
 function clearExtras() { mainDrawn.clear(); $('nationalMode').value='national'; RandomSeasonal.resetAccount(); setWarningPrefs({}); clearNewAccount(); if (typeof clearTitleSearch === 'function')
-    clearTitleSearch(); $('passport').hidden = true; $('passportStamps').replaceChildren(); nationalAutoAccount = ''; nationalRun++; nationalBusy = false; nationalData = null; resetNationalLibrary(); nationalLast = null; nationalDrawn.clear(); setNationalPrefs({}); $('nationalStatus').textContent = ''; $('nationalResult').hidden = true; $('nationalResult').replaceChildren(); for (const id of ['insights', 'challengeList', 'agendaList', 'matchList'])
+    clearTitleSearch(); $('passport').hidden = true; $('passportStamps').replaceChildren(); nationalAutoAccount = ''; nationalRun++; nationalBusy = false; nationalData = null; MatineExperience.member({profile:null,connected:false,demo:false,stats:null}); resetNationalLibrary(); nationalLast = null; nationalDrawn.clear(); setNationalPrefs({}); $('nationalStatus').textContent = ''; $('nationalResult').hidden = true; $('nationalResult').replaceChildren(); for (const id of ['insights', 'challengeList', 'agendaList', 'matchList'])
     $(id).replaceChildren(); for (const id of ['insightsStatus', 'agendaStatus', 'matchStatus'])
     $(id).textContent = ''; $('matchDraw').hidden = true; }
 function metric(box, label, value) { RandomPresentation.metric(box, label, value); }
-function renderInsights(d) { renderPassport(d); nationalData = d; renderNational(); RandomPresentation.insights($('insights'), $('challengeList'), d, genreNames, countryName); }
+function renderInsights(d) { renderPassport(d); nationalData = d; MatineExperience.member({profile,connected,demo,stats:d}); renderNational(); RandomPresentation.insights($('insights'), $('challengeList'), d, genreNames, countryName); }
 function setNationalPrefs(p) { const n = L.nationalPreferences(p, countryCodes), changed = nationalCountry !== n.country; nationalCountry = n.country; if (changed) {
     resetNationalLibrary();
     nationalRun++;
@@ -1768,6 +1771,7 @@ $('nationalRefresh').onclick = async () => {
     if (run !== nationalRun || key !== prefKey || !connected)
         return;
     nationalData = d;
+    MatineExperience.member({profile,connected,demo,stats:d});
     $('nationalStatus').textContent = '';
 }
 catch (e) {
@@ -1835,6 +1839,13 @@ catch (e) {
 finally {
     b.disabled = false;
 } };
+$('memberRefresh').onclick = async () => {
+    const button = $('memberRefresh'), account = prefKey;
+    if (!connected || $('loadInsights').disabled || button.dataset.busy === 'true') return;
+    button.dataset.busy = 'true'; button.disabled = true;
+    try { await $('loadInsights').onclick(); if (account === prefKey && $('insightsStatus').textContent) $('memberStatus').textContent = $('insightsStatus').textContent; }
+    finally { delete button.dataset.busy; button.disabled = !connected; }
+};
 $('loadAgenda').onclick = async () => { if (!connected) {
     $('agendaStatus').textContent = 'Conectá Trakt para consultar tu agenda.';
     return;
@@ -2054,7 +2065,7 @@ catch {
 } }
 const viewIds = ['roulette', 'titleSearch', 'collections', 'mySpace', 'together', 'guide'];
 function goView(view, { scroll = true, updateHash = true } = {}) { if (!viewIds.includes(view))
-    view = 'roulette'; for (const e of document.querySelectorAll('[data-view]'))
+    view = 'roulette'; if(view !== 'roulette') MatineExperience.leave(); for (const e of document.querySelectorAll('[data-view]'))
     e.hidden = e.dataset.view !== view; for (const a of document.querySelectorAll('[data-view-link]')) {
     if (a.dataset.viewLink === view)
         a.setAttribute('aria-current', 'page');
@@ -2072,6 +2083,7 @@ function historyReplace(view) { try {
 catch { } }
 for (const a of document.querySelectorAll('[data-view-link]'))
     a.onclick = e => { e.preventDefault(); goView(a.dataset.viewLink); };
+MatineExperience.mount();
 MatineGuide.mountGuide(goView);
 window.addEventListener('hashchange', () => goView(location.hash.slice(1), { updateHash: false }));
 goView(location.hash.slice(1), { scroll: false, updateHash: false });
