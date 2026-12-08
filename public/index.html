@@ -194,7 +194,11 @@
         </div>
         <span class="muted tiny">Sagas y antologías</span>
       </div>
-      <div class="shelf" id="sagaShelf"></div><div class="shelf-heading"><h2>Antologías especiales</h2><span class="tiny muted">Selección editorial</span></div><div class="shelf" id="editorialShelf"></div>
+      <section class="panel saga-discover" aria-labelledby="sagaDiscoverTitle">
+ <div class="saga-intro"><span class="eyebrow">UNA HISTORIA NO ALCANZA</span><h3 id="sagaDiscoverTitle">Descubrí una colección</h3><p class="small muted" id="sagaDiscoverHint">Encontrá una saga para empezar o retomar.</p></div>
+ <div class="saga-controls"><div><label for="sagaPreference">¿Qué tenés ganas de hacer?</label><select id="sagaPreference"><option value="any">Sorprendeme</option><option value="new">Empezar una saga nueva</option><option value="continue">Retomar una saga empezada</option></select></div><button class="primary" id="discoverSaga">🎲 Descubrir colección</button></div>
+ <p id="sagaDiscoverStatus" class="small muted" role="status"></p><div class="saga-suggestion" id="sagaSuggestion" hidden></div>
+</section><div class="shelf" id="sagaShelf"></div><div class="shelf-heading"><h2>Antologías especiales</h2><span class="tiny muted">Selección editorial</span></div><div class="shelf" id="editorialShelf"></div>
 
       <div class="shelf-heading">
         <div>

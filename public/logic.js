@@ -16,5 +16,7 @@ function collectionPick(items,previous,random=Math.random){
  const available=previous?items.filter(x=>identity(x)!==identity(previous)):items;
  return pick(available,random);
 }
-global.ShuffleLogic={collectionCandidates,collectionPick,key,unique,candidates,resumeCandidates,nextUnseen,pick,hasSeen,identity};
+function sagaProgress(items,watched,verified){const rows=unique([{name:'saga',items}]);const seen=verified?rows.filter(x=>hasSeen(x,watched)).length:null;return {total:rows.length,seen,pending:verified?rows.length-seen:null,state:!verified?'unknown':seen===0?'new':seen===rows.length?'complete':'continue',next:verified?nextUnseen(rows,watched):null};}
+function sagaCandidates(groups,mode,watched,verified){if(!verified&&mode!=='any')return [];return groups.map(g=>({...g,progress:sagaProgress(g.items,watched,verified)})).filter(g=>g.progress.total>=2&&g.progress.state!=='complete'&&(mode==='any'||g.progress.state===mode));}
+global.ShuffleLogic={sagaProgress,sagaCandidates,collectionCandidates,collectionPick,key,unique,candidates,resumeCandidates,nextUnseen,pick,hasSeen,identity};
 })(typeof globalThis!=='undefined'?globalThis:this);

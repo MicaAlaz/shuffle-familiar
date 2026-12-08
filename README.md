@@ -1,4 +1,4 @@
-# Shuffle Familiar 7.0 (0.7.1)
+# Shuffle Familiar 7.0 (0.7.2)
 
 Aplicación familiar Node.js sin dependencias npm, con Trakt OAuth PKCE y TMDB. No reproduce contenido.
 
@@ -19,5 +19,8 @@ Node 20+ (22 recomendado). Configurar `TRAKT_CLIENT_ID`, `TMDB_READ_TOKEN` y opc
 
 Datos: Trakt, TMDB; disponibilidad: JustWatch. No avalada ni certificada por Trakt ni TMDB.
 
-### Sorteo contextual (7.1)
+### Sorteo contextual (7.2)
 Cada colección mantiene su propia selección y filtro de vistos. El botón Siguiente pendiente utiliza orden de estreno y requiere historial; Otro título evita repetir inmediatamente la elección. Las plataformas generales consultan una muestra adicional cuando es posible.
+
+## Novedades 7.2
+Explorar toma hasta tres páginas por tipo (máximo teórico 120 antes de filtros, deduplicación y páginas incompletas), con fechas y páginas variables. No es un muestreo uniforme del catálogo. El contador lúdico no es un total; el detalle En el bombo mantiene el número real. Descubrir colección usa hasta 16 películas vistas elegidas como semillas y una muestra pública, consulta sagas TMDB y distingue nuevas, pendientes y completadas según los IDs disponibles. Sin historial verificado permite sugerencias generales, sin atribuir progreso. Las recomendaciones son acotadas, no exhaustivas.

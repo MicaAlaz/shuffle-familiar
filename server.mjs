@@ -9,7 +9,7 @@ const hostAllowed=new Set([originURL.host,...(!secure?[`127.0.0.1:${port}`,`loca
 const familyCode=process.env.FAMILY_ACCESS_CODE||'';
 if(secure&&!familyCode)console.warn('Recomendado: FAMILY_ACCESS_CODE para limitar acceso familiar.');
 function familyAllowed(req){if(!familyCode)return true;const raw=req.headers.authorization||'';if(!raw.startsWith('Basic '))return false;const a=createHash('sha256').update(Buffer.from(raw.slice(6),'base64')).digest(),b=createHash('sha256').update('shuffle:'+familyCode).digest();return timingSafeEqual(a,b);}
-const client=(process.env.TRAKT_CLIENT_ID||'').trim(); const traktUserAgent='ShuffleFamiliar/0.7.1'; const api='https://api.trakt.tv', auth='https://auth.trakt.tv';
+const client=(process.env.TRAKT_CLIENT_ID||'').trim(); const traktUserAgent='ShuffleFamiliar/0.7.2'; const api='https://api.trakt.tv', auth='https://auth.trakt.tv';
 const awards=JSON.parse(await readFile(new URL('./awards.json',import.meta.url),'utf8'));
 const sessions=new Map(), images=new Map(); const random=()=>randomBytes(32).toString('base64url');
 setInterval(()=>{for(const [id,s] of sessions)if(Date.now()-s.last>7*86400000)sessions.delete(id);},3600000).unref();
@@ -69,16 +69,29 @@ async function sampleCatalogue(u,rand=Math.random){
  if(!types.length)return {items:[],warning:'Este género no está disponible para el tipo elegido en TMDB.'};
  const jobs=types.map(async t=>{const movie=t==='movie',date=movie?'primary_release_date':'first_air_date';
    const params={language:'es-AR',include_adult:'false',sort_by:rand()<.5?'popularity.desc':(movie?'primary_release_date.asc':'first_air_date.asc'),[date+'.lte']:today,...(genre?{with_genres:String(genreIds[genre][movie?0:1])}:{}),...(rating?{'vote_average.gte':String(rating),'vote_count.gte':'1'}:{}),...(provider?{watch_region:'AR',with_watch_providers:provider,with_watch_monetization_types:'flatrate|free|ads'}:{})};
-   // Select a decade at random; if empty try unrestricted dates. Explicit years are never relaxed.
-   const firstDecade=1870+10*Math.floor(rand()*(Math.floor((maxYear-1870)/10)+1));
-   const partition=year?{[movie?'primary_release_year':'first_air_date_year']:year}:{[date+'.gte']:firstDecade+'-01-01',[date+'.lte']:firstDecade+9>=maxYear?today:(firstDecade+9)+'-12-31'};
-   let search={...params,...partition};let first=await tmdb('/discover/'+t,{...search,page:'1'});
-   if(!year&&!first.results?.length){search=params;first=await tmdb('/discover/'+t,{...search,page:'1'});}
-   const pages=Math.min(500,Math.max(1,Number(first.total_pages)||1));const page=1+Math.floor(rand()*pages);
-   const d=page===1?first:await tmdb('/discover/'+t,{...search,page:String(page)});
-   return (d.results||[]).filter(x=>released(x)&&(!year||dateOf(x).startsWith(year+'-'))).map(x=>tmdbRow(x,movie?'movie':'show'));
+   // Three distinct page samples per type; bounded requests, not an exhaustive catalogue.
+   const partitions=year?[{[movie?'primary_release_year':'first_air_date_year']:year}]:[{},...Array.from({length:2},()=>{const decade=1900+10*Math.floor(rand()*(Math.floor((maxYear-1900)/10)+1));return {[date+'.gte']:decade+'-01-01',[date+'.lte']:decade+9>=maxYear?today:(decade+9)+'-12-31'};})];
+   const found=new Map();let partial=false;
+   for(const partition of partitions){try{const search={...params,...partition};const first=await tmdb('/discover/'+t,{...search,page:'1'});if(!first.results?.length)continue;const pages=Math.min(500,Math.max(1,Number(first.total_pages)||1));const count=year?3:1;const picks=new Set();while(picks.size<Math.min(count,pages)){const choice=1+Math.floor(rand()*pages);if(picks.has(choice)){for(let i=1;i<=pages;i++)if(!picks.has(i)){picks.add(i);break;}}else picks.add(choice);}
+   const rows=await Promise.allSettled([...picks].map(page=>page===1?first:tmdb('/discover/'+t,{...search,page:String(page)})));for(const row of rows){if(row.status==='rejected'){partial=true;continue;}for(const x of row.value.results||[])if(released(x)&&(!year||dateOf(x).startsWith(year+'-')))found.set(x.id,tmdbRow(x,movie?'movie':'show'));}}catch{partial=true;}}
+   if(partial&&!found.size)throw fail('No se pudo consultar esta parte del catálogo.',502);return {items:[...found.values()],partial};
  });const results=await Promise.allSettled(jobs);if(results.every(x=>x.status==='rejected'))throw results[0].reason;
- return {items:results.flatMap(x=>x.status==='fulfilled'?x.value:[]),warning:results.some(x=>x.status==='rejected')?'Muestra parcial: una consulta falló.':''};
+ return {items:results.flatMap(x=>x.status==='fulfilled'?x.value.items:[]),warning:results.some(x=>x.status==='rejected'||x.value?.partial)?'Muestra parcial: una consulta falló.':''};
+}
+// Explore collections through watched movie seeds and a varied public movie sample.
+async function discoverSagas(req){
+ const b=await body(req),mode=b.mode||'any',ids=b.seeds||[];
+ if(!['any','new','continue'].includes(mode)||!Array.isArray(ids)||ids.length>16||ids.some(x=>!/^\d{1,10}$/.test(String(x))))throw fail('Selección de sagas inválida.');
+ const sample=(a,n)=>{const copy=[...new Set(a)];for(let i=copy.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[copy[i],copy[j]]=[copy[j],copy[i]];}return copy.slice(0,n);};
+ let seeds=mode==='new'?[]:ids.map(String),partial=false;
+ if(mode!=='continue'||!seeds.length){const results=await Promise.allSettled([sampleCatalogue(new URL('http://local/api/sample?type=movie')),tmdb('/discover/movie',{language:'es-AR',include_adult:'false',sort_by:'popularity.desc',page:String(1+Math.floor(Math.random()*10))})]);if(results[0].status==='fulfilled'){const d=results[0].value;seeds.push(...sample(d.items.filter(x=>x.poster).map(x=>String(x.tmdb)),8));partial ||= !!d.warning;}else partial=true;if(results[1].status==='fulfilled')seeds.push(...sample((results[1].value.results||[]).filter(released).map(x=>String(x.id)),8));else partial=true;if(!seeds.length&&results.every(x=>x.status==='rejected'))throw results[0].reason;}
+ seeds=[...new Set(seeds)];
+ const collections=new Map();let errors=0,ok=0;
+ for(let i=0;i<seeds.length;i+=6){const batch=await Promise.allSettled(seeds.slice(i,i+6).map(id=>tmdb('/movie/'+id,{language:'es-AR'})));for(const x of batch){if(x.status==='rejected'){errors++;continue;}ok++;const c=x.value.belongs_to_collection;if(c?.id)collections.set(c.id,c);}}
+ if(errors&&!ok)throw fail('No se pudieron consultar colecciones en TMDB.',502);
+ const selected=sample([...collections.keys()],12),out=[];for(let i=0;i<selected.length;i+=6){const batch=await Promise.allSettled(selected.slice(i,i+6).map(id=>tmdb('/collection/'+id,{language:'es-AR'})));for(const x of batch){if(x.status==='rejected'){errors++;continue;}const d=x.value,items=orderedMovies(d.parts);if(items.length<2)continue;out.push({id:String(d.id),name:d.name,kind:'saga',dynamic:'collection',description:'Colección TMDB · orden de estreno',image:tmdbImage(d.backdrop_path||d.poster_path,'w780'),items});}}
+ if(selected.length&&!out.length&&errors)throw fail('No se pudieron recuperar las películas de las colecciones.',502);
+ return {items:out,warning:partial||errors?'Algunas consultas no respondieron. Las sugerencias son parciales.':''};
 }
 // Verify a bounded batch of saved titles against the selected provider, not just its first page.
 async function providerMatches(s,req){if(!s.token)throw fail('Conectá Trakt para usar el modo personal.',401);const b=await body(req);const id=String(b.provider||'');if(!/^\d{1,10}$/.test(id)||!Array.isArray(b.items)||b.items.length>16||b.items.some(x=>!x||!['movie','show'].includes(x.type)||!/^\d{1,10}$/.test(String(x.tmdb))))throw fail('Selección de títulos inválida.');
@@ -121,11 +134,12 @@ const root=fileURLToPath(new URL('./public/',import.meta.url));
 const server=http.createServer(async(req,res)=>{try{if(req.url==='/healthz'){res.writeHead(200);return res.end('ok');}if(!hostAllowed.has(req.headers.host))throw fail('Host no permitido.',403);if(!familyAllowed(req)){res.writeHead(401,{'WWW-Authenticate':'Basic realm="Shuffle familiar", charset="UTF-8"','Cache-Control':'no-store'});return res.end('Acceso familiar requerido.');}const u=new URL(req.url,origin),p=u.pathname; if(req.method==='POST'&&!originAllowed.has(req.headers.origin))throw fail('Origen no permitido.',403);const s=session(req,res);res.setHeader('X-Content-Type-Options','nosniff');res.setHeader('Referrer-Policy','no-referrer');
 if(p==='/auth/start'){if(!client)throw fail('Falta TRAKT_CLIENT_ID.',503);if(s.pending&&Date.now()-s.pending.at<3000)throw fail('Esperá unos segundos antes de volver a conectar.',429);const verifier=random(),state=random();s.pending={verifier,state,at:Date.now()};const q=new URLSearchParams({response_type:'code',client_id:client,redirect_uri:redirect,state,code_challenge:createHash('sha256').update(verifier).digest('base64url'),code_challenge_method:'S256'});res.writeHead(302,{Location:auth+'/oauth/authorize?'+q});return res.end();}
 if(p==='/auth/callback'){const v=s.pending;delete s.pending;try{if(!v||Date.now()-v.at>600000||u.searchParams.get('state')!==v.state||!u.searchParams.get('code'))throw fail('Autorización cancelada o inválida.');s.token=await token({grant_type:'authorization_code',code:u.searchParams.get('code'),redirect_uri:redirect,code_verifier:v.verifier});s.cache.clear();for(const [oldId,v] of sessions)if(v===s){sessions.delete(oldId);break;}const newId=random();sessions.set(newId,s);res.setHeader('Set-Cookie',`shuffle=${newId}; HttpOnly; SameSite=Lax; Path=/${secure?'; Secure':''}`);res.writeHead(302,{Location:'/?connected=1'});}catch(e){res.writeHead(302,{Location:'/?authError='+enc(e.message)});}return res.end();}
-if(p==='/api/status')return json(res,{configured:!!client,tmdbConfigured:!!tmdbToken,connected:!!s.token,version:'0.7.1'});
+if(p==='/api/status')return json(res,{configured:!!client,tmdbConfigured:!!tmdbToken,connected:!!s.token,version:'0.7.2'});
 if(p==='/api/logout'&&req.method==='POST'){delete s.token;delete s.pending;s.cache.clear();return json(res,{ok:true});}
 if(p==='/api/profile'){const {data}=await get(s,'/users/settings',{privateData:true});const u=data.user||data;if(!u.username)throw fail('No se pudo identificar la cuenta.',502);return json(res,{username:u.username,name:u.name||u.username});}
 if(p==='/api/sync-part')return json(res,await syncPart(s,u));
 if(p==='/api/sample')return json(res,await sampleCatalogue(u));
+if(p==='/api/discover-sagas'&&req.method==='POST')return json(res,await discoverSagas(req));
 if(p==='/api/provider-matches'&&req.method==='POST')return json(res,await providerMatches(s,req));
 if(p==='/api/providers')return json(res,await providerDirectory());
 if(p==='/api/browse-groups')return json(res,await browseGroups(u));
