@@ -51,7 +51,7 @@ function all() { if (discoveryMode === 'resume')
     return resumeItems; if (discoveryMode === 'forgotten')
     return L.unique(sources.filter(x => x.kind === 'watchlist' || x.selected)).filter(x => x.listedAt && Date.parse(x.listedAt) < Date.now() - 180 * 86400000); if (discoveryMode !== 'lists')
     return collections[discoveryMode] || []; return L.unique(sources.filter(x => x.selected)); }
-const modeLabels = { forgotten: 'Pendientes olvidados', recommended: 'Para vos', popular: 'Catálogo general', trending: 'Tendencias', top: 'Mejor valoradas', lists: 'Shuffle de listas', resume: 'Retomá una serie', year: 'Películas del año', oscars: 'Oscar 2026', emmys: 'Emmy 2026', group: 'Colección elegida' };
+const modeLabels = { forgotten: 'Pendientes olvidados', recommended: 'Para vos', popular: 'Catálogo general', trending: 'Tendencias', top: 'Mejor valoradas', lists: 'Sorteo de listas', resume: 'Retomá una serie', year: 'Películas del año', oscars: 'Oscar 2026', emmys: 'Emmy 2026', group: 'Colección elegida' };
 const descriptions = { forgotten: 'Guardados hace al menos 180 días, con fecha de alta conocida.', recommended: 'Recomendaciones de Trakt basadas en tu actividad y preferencias.', popular: 'Descubrí películas y series de distintas épocas, no solo las populares. Cada sorteo consulta una nueva muestra de TMDB.', trending: 'Títulos en tendencia semanal de TMDB.', top: 'Títulos mejor puntuados en TMDB con al menos 300 votos.', group: 'Colección seleccionada. El sorteo respeta tus filtros y tu historial.', resume: 'Series empezadas, con episodios emitidos pendientes. No incluye series al día.', year: 'Películas populares del año actual, ya estrenadas según TMDB o Trakt.', oscars: 'Películas nominadas a Mejor película en la ceremonia 2026.', emmys: 'Series nominadas a las categorías principales de la ceremonia 2026.' };
 function demoCollection(mode) { if (mode === 'recommended')
     return demoItems.slice(1, 6); if (externalModes.has(mode)) {
@@ -65,7 +65,7 @@ function updateModeUI() { updatePreferenceControls(); const select = $('mobileSo
     select.value = [...select.options].some(o => o.value === discoveryMode) ? discoveryMode : 'popular';
     select.disabled = busy || loadCount > 0;
 } document.querySelectorAll('[data-mode]').forEach(b => { b.classList.toggle('active', b.dataset.mode === discoveryMode); b.setAttribute('aria-pressed', String(b.dataset.mode === discoveryMode)); b.disabled = busy || loadCount > 0; }); const lists = discoveryMode === 'lists', resume = discoveryMode === 'resume'; $('generalPlatform').disabled = !connected || busy || loadCount > 0; if (!connected)
-    $('generalPlatform').checked = true; $('scopeHint').textContent = $('generalPlatform').checked ? 'Todo el catálogo de la plataforma (Argentina).' : 'Tu watchlist y las listas seleccionadas en Shuffle de listas; se verifica disponibilidad por título.'; $('sourceHeading').textContent = lists ? 'Tus listas y filtros' : 'Filtros del sorteo'; $('personal').hidden = !lists; $('personalHint').textContent = connected ? 'Elegí las listas para sortear.' : demo ? 'Listas de ejemplo: conectá Trakt para ver las tuyas.' : 'Conectá Trakt para ver tus listas o importá una lista pública.'; $('catalogControls').hidden = !externalModes.has(discoveryMode) || discoveryMode === 'trending'; $('catalogYear').disabled = discoveryMode === 'trending' || busy || loadCount > 0; $('runtimeHint').hidden = resume; $('resumeFilter').hidden = !resume; $('collectionInfo').hidden = lists || discoveryMode === 'popular'; $('collectionInfo').textContent = lists ? '' : descriptions[discoveryMode] + (demo ? ' Datos de ejemplo para la demo.' : ''); $('unseenRow').hidden = resume; document.querySelector('.segmented').hidden = resume || !['lists', 'group', 'popular', 'trending', 'top'].includes(discoveryMode); $('genreQuery').disabled = resume; $('genrePicker').classList.toggle('disabled', resume); if (resume)
+    $('generalPlatform').checked = true; $('scopeHint').textContent = $('generalPlatform').checked ? 'Todo el catálogo de la plataforma (Argentina).' : 'Tu watchlist y las listas seleccionadas en Sorteo de listas; se verifica disponibilidad por título.'; $('sourceHeading').textContent = lists ? 'Tus listas y filtros' : 'Filtros del sorteo'; $('personal').hidden = !lists; $('personalHint').textContent = connected ? 'Elegí las listas para sortear.' : demo ? 'Listas de ejemplo: conectá Trakt para ver las tuyas.' : 'Conectá Trakt para ver tus listas o importá una lista pública.'; $('catalogControls').hidden = !externalModes.has(discoveryMode) || discoveryMode === 'trending'; $('catalogYear').disabled = discoveryMode === 'trending' || busy || loadCount > 0; $('runtimeHint').hidden = resume; $('resumeFilter').hidden = !resume; $('collectionInfo').hidden = lists || discoveryMode === 'popular'; $('collectionInfo').textContent = lists ? '' : descriptions[discoveryMode] + (demo ? ' Datos de ejemplo para la demo.' : ''); $('unseenRow').hidden = resume; document.querySelector('.segmented').hidden = resume || !['lists', 'group', 'popular', 'trending', 'top'].includes(discoveryMode); $('genreQuery').disabled = resume; $('genrePicker').classList.toggle('disabled', resume); if (resume)
     $('genrePicker').open = false; $('runtime').disabled = resume || discoveryMode === 'emmys' || type === 'show'; if ($('runtime').disabled)
     $('runtime').value = '0'; if (discoveryMode === 'resume') {
     $('genre').disabled = true;
@@ -327,6 +327,7 @@ function enhanceSearchSelect(id, label) {
     list.setAttribute('role', 'group');
     list.setAttribute('aria-label', label);
     select.before(wrap);
+    if (id === 'nationalCountry') { summary.id = 'nationalCountrySummary'; summary.setAttribute('aria-labelledby', 'nationalCountryLabel nationalCountrySummary'); }
     wrap.append(summary, panel);
     panel.append(input, list, select);
     select.hidden = true;
@@ -911,7 +912,7 @@ function renderCollectionResult(x) {
         return;
     }
     const art = elem('div', 'collection-result-poster');
-    art.append(elem('span', 'poster-placeholder', '⚄'));
+    art.append(elem('span', 'poster-placeholder', '✧'));
     if (x.poster) {
         const im = elem('img');
         im.src = x.poster;
@@ -1101,7 +1102,7 @@ function updateSagaDiscovery() {
         select.value = 'any';
     $('sagaDiscoverHint').textContent = demo ? 'Probá con el historial de ejemplo.' : verified ? 'Empezá o retomá una saga.' : 'Conectá y sincronizá Trakt para distinguir sagas nuevas y pendientes.';
     $('discoverSaga').disabled = sagaBusy || busy || loadCount > 0 || !demo && !tmdbConfigured;
-    $('discoverSaga').textContent = sagaBusy ? 'Buscando una saga…' : sagaPrevious ? '🎲 Otra colección' : '🎲 Descubrir colección';
+    $('discoverSaga').textContent = sagaBusy ? 'Buscando una saga…' : sagaPrevious ? 'Otra colección' : 'Descubrir colección';
     select.disabled = sagaBusy;
     $('refreshSagaPool').disabled = sagaBusy || !demo && !tmdbConfigured;
 }
@@ -1365,7 +1366,7 @@ $('prefFile').onchange = async () => { const f = $('prefFile').files[0]; $('pref
         throw Error('El archivo es demasiado grande.');
     const p = JSON.parse(await f.text());
     if (p.format !== 'shuffle-preferences-v1' || !Array.isArray(p.subs) || p.subs.length > 20 || p.subs.some(x => !/^\d{1,10}$/.test(String(x))) || !Array.isArray(p.countries) || p.countries.some(x => !countryCodes.includes(x)) || !validThemes.includes(p.theme) || typeof p.complete !== 'boolean' || typeof p.only !== 'boolean')
-        throw Error('El archivo no contiene preferencias válidas de Shuffle.');
+        throw Error('El archivo no contiene preferencias válidas de Matiné.');
     if (account !== prefKey)
         throw Error('La cuenta cambió. Volvé a importar.');
     if (!confirm('¿Reemplazar las preferencias actuales por las del archivo?'))
@@ -1539,7 +1540,7 @@ $('installApp').onclick = async () => { if (!installEvent)
 $('installHelp').onclick = () => { $('installInstructions').hidden = !$('installInstructions').hidden; };
 if (location.protocol === 'https:' && 'serviceWorker' in navigator)
     navigator.serviceWorker.register('/sw.js').catch(() => { });
-function updateRoomControls() { const ready = connected && historyReady && profile && !demo; $('createRoom').disabled = !ready || roomBusy; $('joinRoom').disabled = !ready || roomBusy || !/^([A-F0-9]{12})$/.test($('roomCode').value.trim().toUpperCase()); $('roomCode').disabled = !ready || roomBusy; $('drawTogether').disabled = !room || !ready || roomBusy; $('leaveRoom').hidden = !room; }
+function updateRoomControls() { const ready = connected && historyReady && profile && !demo; $('createRoom').disabled = !ready || roomBusy; $('joinRoom').disabled = !ready || roomBusy || !/^([A-F0-9]{12})$/.test($('roomCode').value.trim().toUpperCase()); $('roomCode').disabled = !ready || roomBusy; if (ready && !room && $('roomStatus').textContent === 'Conectá Trakt y sincronizá tu historial para comenzar.') $('roomStatus').textContent = 'Creá una sala o ingresá un código.'; $('drawTogether').hidden = !room; $('drawTogether').disabled = !room || !ready || roomBusy; $('leaveRoom').hidden = !room; }
 $('roomCode').oninput = () => { $('roomCode').value = $('roomCode').value.toUpperCase().replace(/[^A-F0-9]/g, ''); updateRoomControls(); };
 $('roomCode').onkeydown = e => { if (e.key === 'Enter' && !$('joinRoom').disabled)
     roomAction('join'); };
@@ -1571,7 +1572,7 @@ $('createRoom').onclick = () => roomAction('create');
 $('joinRoom').onclick = () => roomAction('join');
 $('leaveRoom').onclick = () => roomAction('leave');
 $('drawTogether').onclick = async () => { if (!room || roomBusy)
-    return; roomBusy = true; updateRoomControls(); $('roomStatus').textContent = 'Buscando algo nuevo para las dos…'; try {
+    return; roomBusy = true; updateRoomControls(); $('roomStatus').textContent = 'Buscando algo nuevo para los dos…'; try {
     const d = await api('/api/room', { method: 'POST', body: JSON.stringify({ action: 'draw', code: room.code }) });
     const box = $('togetherResult');
     box.replaceChildren();
@@ -2411,7 +2412,7 @@ for (const button of document.querySelectorAll('[data-dashboard]'))
     button.addEventListener('click', () => { goView('roulette'); const panel = $('dashboard-' + button.dataset.dashboard); panel.open = true; panel.scrollIntoView({ block: 'start' }); });
 RandomSeasonal.init({ api, card: nationalCard, open: openTitleDetail, isDemo: () => demo, configured: () => tmdbConfigured, account: () => ({ connected, historyReady, watched, epoch: syncGeneration }), seen: L.hasSeen, blocked: isBlocked, identity: L.identity });
 ShuffleCinema.init({ api, card: nationalCard, configured: () => tmdbConfigured, isDemo: () => demo, identity: L.identity });
-(async () => { applyTheme(readStore('random-media-guest-theme', 'tinto')); initDemo(); renderBlocked(); sourceRender(); resultRender(); render(); if (location.protocol === 'file:') {
+(async () => { applyTheme(readStore('random-media-guest-theme', 'tinto')); initDemo(); renderBlocked(); sourceRender(); resultRender(); render(); if (location.protocol === 'file:' || document.documentElement.dataset.standalone === 'true') {
     await chooseMode('popular');
     $('browseStatus').textContent = 'Demo: selecciones de ejemplo.';
     return;

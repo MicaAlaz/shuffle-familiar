@@ -1,3 +1,7 @@
+# Matiné 1.6.0
+
+Marca visible Matiné. Dominio random-media.onrender.com, variables, almacenamiento y tablas existentes sin cambios. Incluye el destello SVG, Club simplificado y selector de país junto al título.
+
 # Shuffle 1.5
 
 Consultar [CAMBIOS-1.5.md](CAMBIOS-1.5.md) para el rediseño y la nueva estimación del catálogo nacional.
@@ -9,7 +13,7 @@ La marca visible vuelve a Shuffle; la URL, el nombre de servicio Render, las cla
 - Portada: cartelera regional de TMDB (En cines / Próximamente) con paginación, carga diferida y ficha completa. Las funciones, entradas y horarios se consultan en los sitios oficiales enlazados; no se garantizan sesiones vigentes en cada cine.
 - Banderas SVG: Argentina local; otros países de Flagcdn.com, con código ISO de respaldo. Se conserva el diseño nacional y las tres estrellas.
 - Tipografía DM Sans vía Google Fonts, con fuente de sistema de respaldo. No se empaquetan fuentes.
-- Se agrega `public/cinema.js`. Subir todos los archivos actualizados, desplegar el commit y comprobar `/api/status` (1.5.3).
+- Se agrega `public/cinema.js`. Subir todos los archivos actualizados, desplegar el commit y comprobar `/api/status` (1.6.0).
 - Las pruebas usan datos simulados. No se verificó la cartelera con el token real de TMDB ni la descarga de DM Sans/las banderas externas.
 
 ---
@@ -20,7 +24,7 @@ Historial de versiones:
 
 Orgullo argentino ahora está en la portada, con hitos progresivos, catálogo paginado por épocas, historia y filmografías. La meta anterior se conserva como intervalo de hitos; no limita la cantidad de títulos. El catálogo usa el país de origen de TMDB (máximo 500 páginas por consulta; las épocas permiten acotar la búsqueda). El progreso usa los países informados por Trakt y puede omitir coproducciones. No hay cambios de esquema ni variables nuevas.
 
-Tinto es el tema inicial para cuentas nuevas; se conservan los temas existentes y se puede elegir Tinto o Violeta en Mi espacio → Apariencia. Orgullo argentino siempre inicia en Argentina. Las temporadas de cine y la actividad personal están en la portada. No requiere variables nuevas. Se eliminó el aviso redundante «Idea aplicada»; el selector muestra la elección y las notas solo explican limitaciones relevantes. Subí el contenido del ZIP a la raíz del repositorio y desplegá en Render. Verificá `/api/status` (1.5.3).
+Tinto es el tema inicial para cuentas nuevas; se conservan los temas existentes y se puede elegir Tinto o Violeta en Mi espacio → Apariencia. Orgullo argentino siempre inicia en Argentina. Las temporadas de cine y la actividad personal están en la portada. No requiere variables nuevas. Se eliminó el aviso redundante «Idea aplicada»; el selector muestra la elección y las notas solo explican limitaciones relevantes. Subí el contenido del ZIP a la raíz del repositorio y desplegá en Render. Verificá `/api/status` (1.6.0).
 
 # Random Media 1.0.0
 

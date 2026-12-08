@@ -20,7 +20,7 @@ function familyAllowed(req) { if (!familyCode)
     return true; const raw = req.headers.authorization || ''; if (!raw.startsWith('Basic '))
     return false; const a = createHash('sha256').update(Buffer.from(raw.slice(6), 'base64')).digest(), b = createHash('sha256').update('shuffle:' + familyCode).digest(); return timingSafeEqual(a, b); }
 const client = (process.env.TRAKT_CLIENT_ID || '').trim();
-const traktUserAgent = 'Shuffle/1.5.3';
+const traktUserAgent = 'Shuffle/1.6.0';
 const api = 'https://api.trakt.tv', auth = 'https://auth.trakt.tv';
 const awards = JSON.parse(await readFile(new URL('./awards.json', import.meta.url), 'utf8'));
 const sessionKeyRaw = process.env.SESSION_ENCRYPTION_KEY || '', sessionKey = /^[a-fA-F0-9]{64}$/.test(sessionKeyRaw) ? Buffer.from(sessionKeyRaw, 'hex') : null;
@@ -217,7 +217,7 @@ let tmdbActive = 0;
 const tmdbQueue = [];
 async function withTmdbSlot(task) { if (tmdbActive >= 8) {
     if (tmdbQueue.length >= 80)
-        throw fail('Shuffle está recibiendo muchas consultas. Volvé a intentar en unos segundos.', 503);
+        throw fail('Matiné está recibiendo muchas consultas. Volvé a intentar en unos segundos.', 503);
     await new Promise((resolve, reject) => { const entry = { resolve: () => { clearTimeout(timer); resolve(); } }; const timer = setTimeout(() => { const i = tmdbQueue.indexOf(entry); if (i >= 0)
         tmdbQueue.splice(i, 1); reject(fail('La consulta está en espera. Volvé a intentar.', 503)); }, 15000); tmdbQueue.push(entry); });
 }
@@ -912,7 +912,7 @@ const server = http.createServer(async (req, res) => {
         if (p === '/api/match' && req.method === 'POST')
             return json(res, await matchAction(s, req));
         if (p === '/api/status')
-            return json(res, { configured: !!client, tmdbConfigured: !!tmdbToken, connected: !!s.token, databaseConfigured: !!process.env.DATABASE_URL, persistentSessions, version: '1.5.3' });
+            return json(res, { configured: !!client, tmdbConfigured: !!tmdbToken, connected: !!s.token, databaseConfigured: !!process.env.DATABASE_URL, persistentSessions, version: '1.6.0' });
         if (p === '/api/logout' && req.method === 'POST') {
             await revokeSession(s);
             removeRoomMember(s);
@@ -1090,4 +1090,4 @@ const server = http.createServer(async (req, res) => {
             res.end();
     }
 });
-server.listen(port, secure ? '0.0.0.0' : '127.0.0.1', () => console.log(`Shuffle: ${origin} | ${client ? 'API configurada' : 'modo demo; falta TRAKT_CLIENT_ID'}`));
+server.listen(port, secure ? '0.0.0.0' : '127.0.0.1', () => console.log(`Matiné: ${origin} | ${client ? 'API configurada' : 'modo demo; falta TRAKT_CLIENT_ID'}`));
