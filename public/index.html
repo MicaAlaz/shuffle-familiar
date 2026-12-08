@@ -41,7 +41,7 @@
         <span class="muted tiny"></span>
       </div>
       <div class="discovery-grid" role="group" aria-label="Origen del sorteo">
-        <button class="discovery" data-mode="popular" aria-pressed="false"><span class="dicon">✦</span><strong>Explorar</strong><small>Catálogo popular</small></button>
+        <button class="discovery" data-mode="popular" aria-pressed="false"><span class="dicon">✦</span><strong>Explorar</strong><small>Catálogo general · descubrí más</small></button>
         <button class="discovery" data-mode="trending" aria-pressed="false"><span class="dicon">↗</span><strong>Tendencias</strong><small>Lo más comentado</small></button>
         <button class="discovery" data-mode="top" aria-pressed="false"><span class="dicon">★</span><strong>Mejor valoradas</strong><small>Películas y series</small></button>
         <button class="discovery active" data-mode="lists" aria-pressed="true"><span class="dicon">▤</span><strong>Shuffle de listas</strong><small>Tus guardados de Trakt</small></button>
@@ -70,7 +70,7 @@
         </div>
 
         <div class="stats stable-stats">
-          <div><span>TÍTULOS ELEGIBLES</span><strong id="eligible">00</strong></div>
+          <div><span id="eligibleLabel">TÍTULOS ELEGIBLES</span><strong id="eligible">00</strong></div>
           <div><span id="activeLabel">FUENTES ACTIVAS</span><strong id="active">00</strong></div>
           <div><span id="watchedLabel">VISTOS EXCLUIDOS</span><strong id="watched">00</strong></div>
         </div>
@@ -129,7 +129,7 @@
             <button data-type="show" aria-pressed="false">Series</button>
           </div>
           <label class="toggleline" id="unseenRow">
-            <span><strong>Solo sin ver</strong><small>Series nunca empezadas</small></span>
+            <span><strong>No repetir contenido visto</strong><small>Películas vistas y series empezadas</small></span>
             <input id="unseen" type="checkbox" checked />
             <span class="switch" aria-hidden="true"></span>
           </label>
@@ -212,10 +212,10 @@
         </div>
         <span class="muted tiny">Directorio TMDB / JustWatch</span>
       </div>
-      <div class="provider-tools"><input id="providerQuery" type="search" placeholder="Filtrar plataformas…" aria-label="Filtrar plataformas"/><span class="tiny muted" id="providerCount"></span></div><div class="shelf providers" id="platformShelf"></div><button class="textbutton" id="moreProviders" hidden>Ver todas las plataformas</button>
+      <div class="platform-scope panel"><label class="toggleline"><span><strong>Modo general</strong><small id="scopeHint">Todo el catálogo de la plataforma, independientemente de tus listas.</small></span><input id="generalPlatform" type="checkbox" checked/><span class="switch" aria-hidden="true"></span></label></div><div class="provider-tools"><input id="providerQuery" type="search" placeholder="Filtrar plataformas…" aria-label="Filtrar plataformas"/><span class="tiny muted" id="providerCount"></span></div><div class="shelf providers" id="platformShelf"></div><button class="textbutton" id="moreProviders" hidden>Ver todas las plataformas</button>
       <p class="tiny muted">Directorio regional de TMDB/JustWatch. Puede incluir servicios sin títulos por suscripción, gratis o con publicidad.</p>
 
-      <dialog class="group-panel panel" id="groupPanel" aria-labelledby="groupTitle">
+      <section class="group-panel panel" id="groupPanel" hidden aria-labelledby="groupTitle">
         <div class="shelf-heading">
           <div>
             <span id="groupTag" class="eyebrow"></span>
@@ -226,17 +226,17 @@
         </div>
         <div id="groupList" class="group-list" aria-live="polite"></div>
         <div class="group-actions">
-          <button class="primary" id="nextGroup">Siguiente pendiente</button>
+          <button class="secondary" id="moreTitles" hidden>Cargar más títulos</button><button class="primary" id="nextGroup">Siguiente pendiente</button>
           <button class="secondary" id="shuffleGroup">Sortear esta colección</button>
         </div>
-      </dialog>
+      </section>
     </section>
 
     <section class="candidate-section" id="candidates">
       <div class="poolhead">
         <div>
           <h2>En el bombo <span id="poolCount" class="count"></span></h2>
-          <p class="muted small">Cada título elegible tiene la misma probabilidad.</p>
+          <p class="muted small">Títulos disponibles en la selección actual. El catálogo general renueva la muestra en cada sorteo.</p>
         </div>
         <button class="textbutton" id="expand">Ver todos</button>
       </div>

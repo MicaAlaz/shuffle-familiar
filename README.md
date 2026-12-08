@@ -1,19 +1,20 @@
-# Shuffle Familiar 6.0 (0.6.1)
-Aplicación personal Node.js, sin dependencias npm. Trakt OAuth PKCE y TMDB. No reproduce contenido.
+# Shuffle Familiar 7.0 (0.7.0)
+
+Aplicación familiar Node.js sin dependencias npm, con Trakt OAuth PKCE y TMDB. No reproduce contenido.
 
 ## Ejecutar
-Node 20+ (22 recomendado). Configurar `TRAKT_CLIENT_ID`, `TMDB_READ_TOKEN` y opcionalmente `FAMILY_ACCESS_CODE`; ejecutar `npm start`. Abrir http://localhost:3000. Redirect URI local: `http://localhost:3000/auth/callback`. No guardar credenciales en GitHub.
+Node 20+ (22 recomendado). Configurar `TRAKT_CLIENT_ID`, `TMDB_READ_TOKEN` y opcionalmente `FAMILY_ACCESS_CODE`; `npm start`. Abrir http://localhost:3000. Redirect local: `http://localhost:3000/auth/callback`. No publicar credenciales.
 
-## Cambios en 6.0
-- Perfil real por `/api/profile` (Trakt `/users/settings`), cierre de sesión y aviso de perfiles de navegador. Las sesiones están en memoria, separadas por cookie; pestañas del mismo perfil comparten cuenta. Cerrar sesión en Shuffle no cierra Trakt. En un equipo compartido usar perfiles distintos o cerrar ambas sesiones antes de conectar otra cuenta.
-- Historial, watchlist, listas propias, likes, progreso y perfil se consultan de forma independiente. Paginación desde el navegador mediante `/api/sync-part`, con mensajes y reintento. Si falla el historial, se desactiva temporalmente Solo sin ver y se permiten sorteos sin esa garantía. Si falla una fuente, no se inventan títulos reales.
-- Catálogo público independiente de Trakt, incluidos Oscar/Emmy mediante TMDB. Premios: selección editorial 2026, no actualización automática.
-- Sagas y directores derivados de páginas de películas TMDB; orden popular/mejor valorado, filtro de género y cargar más. Búsqueda por nombre. No es un índice completo de TMDB. Antología The Haunting: curación manual. Películas de sagas en orden de estreno, no orden cronológico alternativo. Filmografías: películas con crédito Director, no episodios.
-- Directorio de plataformas regional AR, por ID numérico de TMDB. Hasta 20 películas y 20 series por proveedor, modalidades suscripción, gratis o anuncios; no incluye exclusivamente alquiler/compra. Disponibilidad aproximada según TMDB/JustWatch, no verifica la cuenta de streaming.
-- Colecciones en diálogo, búsqueda con ancho correcto, grilla sin columna lateral que cause huecos, diseño móvil y desktop.
-- `npm test` ejecuta las pruebas de lógica. La prueba de navegador se realizó con APIs simuladas, incluyendo respuesta vacía en historial. No se validaron credenciales reales ni disponibilidad real en Argentina.
+## Cambios en 7.0
+- Resultado y configuración alineados con altura fija de 490 px en escritorio. Texto y filtros con desplazamiento interno; en pantalla de hasta 760 px, filtros plegables debajo del resultado y altura fija móvil de 430 px (440 px en pantallas de hasta 360 px).
+- Explorar consulta nuevas páginas por década/orden en cada sorteo, con tipo, año, género y puntuación. No se limita a las primeras 100 películas/series. No descarga toda la base ni garantiza una distribución uniforme global. TMDB admite hasta 500 páginas por consulta; se muestrean décadas y páginas aleatorias con hasta tres tandas por sorteo. Tendencias, mejor valoradas y estrenos conservan sus selecciones acotadas.
+- No repetir contenido visto usa el historial de Trakt (películas vistas y series empezadas). Si la sincronización falla y el filtro sigue activado, se bloquea el sorteo normal hasta reintentar o desactivarlo conscientemente. No se garantiza excluir títulos sin IDs cruzados. Retomar sigue usando las series empezadas.
+- Sagas, directores, resultados de búsqueda y plataformas se abren debajo de su sección, sin modal. Sagas/directores conservan exploración dinámica por género y páginas, y The Haunting conserva curación editorial. Premios 2026 siguen curados manualmente.
+- Plataformas en AR por directorio TMDB/JustWatch: modo general paginado y sorteo por muestras del proveedor; modo personal (por defecto al conectar) comprueba disponibilidad de la watchlist y listas marcadas, en tandas de 16 títulos. No incluye títulos sin ID TMDB o consultas fallidas; avisa cuántos no se verificaron. No verifica suscripciones ni disponibilidad efectiva en la cuenta de streaming. Modalidades suscripción, gratis y anuncios.
+- Conserva corrección de 204 en listas personales y likes; respuestas vacías inesperadas siguen siendo errores.
+- Sesiones en memoria por cookie; perfiles de navegador separados para distintas personas. Cerrar Shuffle no cierra Trakt.
 
-## Deploy
-Ver ACTUALIZAR.md y PUBLICAR.md. Sesiones se pierden al reiniciar Render; reconectar. `/api/status` muestra versión y presencia de configuración (no validez de claves). Ante errores consultar Render Logs: `[shuffle-api]`, `[upstream-json]`, `[trakt-oauth]`. No compartir tokens, cookies, contraseñas o códigos OAuth.
+## Pruebas y publicación
+`npm test`; ver ACTUALIZAR.md y PUBLICAR.md. Los datos demo son ejemplos, no consultan las cuentas reales. Las pruebas de integración usan APIs simuladas. Las APIs reales y disponibilidad efectiva deben verificarse después del deploy.
 
-Datos de Trakt y TMDB; disponibilidad JustWatch. Aplicación no avalada ni certificada por Trakt o TMDB.
+Datos: Trakt, TMDB; disponibilidad: JustWatch. No avalada ni certificada por Trakt ni TMDB.
