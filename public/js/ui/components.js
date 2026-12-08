@@ -5,7 +5,7 @@
     if (palettes.has(url)) return palettes.get(url);
     const promise = new Promise(resolve => {
       const img = new Image(); img.crossOrigin = 'anonymous';
-      img.onerror = () => resolve(null);
+      img.onerror = () => resolve(null); setTimeout(()=>resolve(null),8000);
       img.onload = () => { try {
         const canvas = document.createElement('canvas'); canvas.width = canvas.height = 32;
         const ctx = canvas.getContext('2d', {willReadFrequently:true}); ctx.drawImage(img,0,0,32,32);
@@ -16,7 +16,7 @@
       } catch { resolve(null); } }; img.src=url;
     }); if(palettes.size>=200)palettes.delete(palettes.keys().next().value); palettes.set(url,promise); return promise;
   }
-  function applyPalette(node,url){ palette(url).then(color=>{if(color)node.style.setProperty('--progress-color',color);}); }
+  function applyPalette(node,url){ palette(url).then(color=>{if(color){node.style.setProperty('--progress-color',color);node.dataset.paletteSource='cover';}else node.dataset.paletteSource='fallback';}); }
   function skeleton(node){const el=document.createElement('div');el.className='loading-skeleton';el.setAttribute('aria-hidden','true');node.append(el);return el;}
   function node(tag,cls,text){const el=document.createElement(tag);if(cls)el.className=cls;if(text!=null)el.textContent=text;return el;}
   function mediaCard(x,{state='',open}={}){const card=node('button','title-search-card national-film');card.type='button';const art=node('div','title-search-art');if(x.poster){const img=node('img');img.src=x.poster;img.alt='';img.loading='lazy';img.onerror=()=>{img.remove();art.textContent='Sin póster';};art.append(img);}else art.textContent='Sin póster';const copy=node('div','title-search-copy');copy.append(node('strong','',x.title),node('span','small muted',String(x.year||'')));if(state){card.classList.toggle('is-seen',state!=='Pendiente');copy.append(node('span','tiny media-state'+(state==='Pendiente'?' pending':''),state));}card.append(art,copy);card.onclick=()=>open?.(x,card);return card;}

@@ -3,6 +3,9 @@ import { fileURLToPath } from 'node:url';
 const root = fileURLToPath(new URL('../../../public/', import.meta.url));
 const files = Object.assign(Object.create(null), {
   "/": "index.html",
+  "/refinement.css": "styles/refinement.css",
+  "/refinement.js": "js/ui/refinement.js",
+  "/terminos.html": "terminos.html",
   "/style.css": "styles/style.css",
   "/editorial.css": "styles/editorial.css",
   "/sections.css": "styles/sections.css",

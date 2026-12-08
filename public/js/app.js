@@ -344,7 +344,8 @@ function enhanceSearchSelect(id, label) {
         }
         input.value = '';
         update();
-        input.focus();
+        const rect=summary.getBoundingClientRect(); wrap.classList.toggle('open-up', rect.bottom+300>innerHeight && rect.top>innerHeight-rect.bottom);
+        input.focus({preventScroll:true});
     } });
     wrap.addEventListener('keydown', e => { if (e.key === 'Escape') {
         e.preventDefault();
@@ -1022,14 +1023,14 @@ else if (groupTrigger?.isConnected)
 function themedProgress(bar, item) {
     const name = String(item.name || item.title || '').toLowerCase();
     const genres = JSON.stringify(item.genres || []).toLowerCase();
-    const themes = [ [/harry potter|fantastic beasts|animales fantásticos/, '⚡', '#d9b56a'], [/star wars|star trek/, '✦', '#88b8f6'], [/lord of the rings|señor de los anillos|hobbit/, '💍', '#d4aa63'], [/jurassic/, '🦕', '#92c98f'], [/spider.man|hombre araña/, '🕸️', '#ed9096'], [/marvel|avengers|vengadores/, '★', '#ed9096'], [/pirat/, '⚓', '#84cbd2'], [/fast.*furious|rápidos|misi.n imposible|mission impossible/, '⚡', '#e8b17b'], [/navidad|christmas|grinch|klaus/, '❄️', '#8dcbb2'], [/halloween|scream|alien/, '🎃', '#e8a16c'] ];
+    const themes = [ [/harry potter|fantastic beasts|animales fantásticos/, '⚡', '#d9b56a'], [/star wars|star trek/, '✦', '#88b8f6'], [/lord of the rings|señor de los anillos|hobbit/, '💍', '#d4aa63'], [/jurassic/, '🦕', '#92c98f'], [/spider.man|hombre araña/, '🕸️', '#ed9096'], [/marvel|avengers|vengadores/, '★', '#ed9096'], [/pirat/, '⚓', '#84cbd2'], [/fast.*furious|rápidos|misi.n imposible|mission impossible/, '⚡', '#e8b17b'], [/navidad|christmas|grinch|klaus/, '❄️', '#8dcbb2'], [/resident evil/, '☣', '#c85b60'], [/dolittle/, '🐾', '#a5bfcb'], [/halloween|scream|alien/, '🎃', '#e8a16c'] ];
     const match = themes.find(([re]) => re.test(name));
     const fallback = /horror|terror/.test(genres) ? ['☾','#d0a1e7'] : /romance/.test(genres) ? ['♥','#e5a2bb'] : /science|ficción|sci-fi/.test(genres) ? ['✦','#88b8f6'] : /animation|animación/.test(genres) ? ['✿','#a9d6a2'] : ['🎬','var(--accent)'];
     const [symbol, color] = match ? match.slice(1) : fallback;
     const wrapper = elem('div', 'themed-progress'); wrapper.style.setProperty('--progress-color', color);
     const icon = elem('span', 'progress-symbol', symbol); icon.setAttribute('aria-hidden','true');
     icon.style.left = Math.max(0, Math.min(100, bar.max ? 100 * bar.value / bar.max : 0)) + '%';
-    wrapper.append(bar, icon); if (item.image || item.poster) MatineUI.applyPalette(wrapper, item.image || item.poster); return wrapper;
+    const visual = elem('div','progress-visual'), fill = elem('div','progress-fill'); visual.setAttribute('aria-hidden','true'); visual.append(fill); wrapper.style.setProperty('--progress-percent', icon.style.left); wrapper.append(bar, visual, icon); if (item.image || item.poster) MatineUI.applyPalette(wrapper, item.image || item.poster); return wrapper;
 }
 function shelfCard(g, id, dynamic = false) { const b = elem('button', 'shelf-card ' + g.kind); b.style.background = g.gradient || 'linear-gradient(130deg,#29385d,#453d72)'; const art = elem('div', 'shelf-art'); if (g.image) {
     const img = elem('img', g.kind === 'platform' ? 'provider-logo' : 'featured-art');
