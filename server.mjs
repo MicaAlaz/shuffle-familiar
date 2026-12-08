@@ -20,7 +20,7 @@ function familyAllowed(req) { if (!familyCode)
     return true; const raw = req.headers.authorization || ''; if (!raw.startsWith('Basic '))
     return false; const a = createHash('sha256').update(Buffer.from(raw.slice(6), 'base64')).digest(), b = createHash('sha256').update('shuffle:' + familyCode).digest(); return timingSafeEqual(a, b); }
 const client = (process.env.TRAKT_CLIENT_ID || '').trim();
-const traktUserAgent = 'Shuffle/1.4.0';
+const traktUserAgent = 'Shuffle/1.5.0';
 const api = 'https://api.trakt.tv', auth = 'https://auth.trakt.tv';
 const awards = JSON.parse(await readFile(new URL('./awards.json', import.meta.url), 'utf8'));
 const sessionKeyRaw = process.env.SESSION_ENCRYPTION_KEY || '', sessionKey = /^[a-fA-F0-9]{64}$/.test(sessionKeyRaw) ? Buffer.from(sessionKeyRaw, 'hex') : null;
@@ -396,7 +396,7 @@ async function nationalCatalogue(u, rand = Math.random) {
             d = await tmdb('/discover/movie', { ...params, page: String(page) });
     }
     const totalPages = Math.max(0, Number(d.total_pages) || 0);
-    return { items: (d.results || []).filter(released).map(x => tmdbRow(x, 'movie')), page, more: page < Math.min(500, totalPages), total: Number(d.total_results) || 0, pageLimit: totalPages > 500 };
+    return { items: (d.results || []).filter(released).map(x => tmdbRow(x, 'movie')), page, more: page < Math.min(500, totalPages), total: Number.isSafeInteger(d.total_results) && d.total_results >= 0 ? d.total_results : null, pageLimit: totalPages > 500 };
 }
 async function discoverSagas(req) {
     const b = await body(req), mode = b.mode || 'any', ids = b.seeds || [];
@@ -912,7 +912,7 @@ const server = http.createServer(async (req, res) => {
         if (p === '/api/match' && req.method === 'POST')
             return json(res, await matchAction(s, req));
         if (p === '/api/status')
-            return json(res, { configured: !!client, tmdbConfigured: !!tmdbToken, connected: !!s.token, databaseConfigured: !!process.env.DATABASE_URL, persistentSessions, version: '1.4.0' });
+            return json(res, { configured: !!client, tmdbConfigured: !!tmdbToken, connected: !!s.token, databaseConfigured: !!process.env.DATABASE_URL, persistentSessions, version: '1.5.0' });
         if (p === '/api/logout' && req.method === 'POST') {
             await revokeSession(s);
             removeRoomMember(s);
@@ -1075,9 +1075,9 @@ const server = http.createServer(async (req, res) => {
             res.writeHead(200, { 'Content-Type': item.type, 'Cache-Control': 'private, max-age=86400' });
             return res.end(item.bytes);
         }
-        const files = { '/': 'index.html', '/style.css': 'style.css', '/app.js': 'app.js', '/logic.js': 'logic.js', '/groups.js': 'groups.js', '/presentation.js': 'presentation.js', '/seasonal.js': 'seasonal.js', '/cinema.js': 'cinema.js', '/manifest.webmanifest': 'manifest.webmanifest', '/sw.js': 'sw.js', '/icon-192.png': 'icon-192.png', '/icon-512.png': 'icon-512.png' };
+        const files = { '/': 'index.html', '/style.css': 'style.css', '/editorial.css': 'editorial.css', '/icon.svg': 'icon.svg', '/app.js': 'app.js', '/logic.js': 'logic.js', '/groups.js': 'groups.js', '/presentation.js': 'presentation.js', '/seasonal.js': 'seasonal.js', '/cinema.js': 'cinema.js', '/manifest.webmanifest': 'manifest.webmanifest', '/sw.js': 'sw.js', '/icon-192.png': 'icon-192.png', '/icon-512.png': 'icon-512.png' };
         if (files[p]) {
-            res.writeHead(200, { 'Content-Type': p.endsWith('.png') ? 'image/png' : p.endsWith('.webmanifest') ? 'application/manifest+json' : p.endsWith('.js') ? 'text/javascript' : p.endsWith('.css') ? 'text/css' : 'text/html; charset=utf-8', 'Cache-Control': 'no-cache', 'Content-Security-Policy': "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; img-src 'self' data: https://image.tmdb.org https://flagcdn.com; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'" });
+            res.writeHead(200, { 'Content-Type': p.endsWith('.svg') ? 'image/svg+xml' : p.endsWith('.png') ? 'image/png' : p.endsWith('.webmanifest') ? 'application/manifest+json' : p.endsWith('.js') ? 'text/javascript' : p.endsWith('.css') ? 'text/css' : 'text/html; charset=utf-8', 'Cache-Control': 'no-cache', 'Content-Security-Policy': "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; script-src 'self'; img-src 'self' data: https://image.tmdb.org https://flagcdn.com; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'" });
             return res.end(await readFile(root + files[p]));
         }
         throw fail('No encontrado.', 404);

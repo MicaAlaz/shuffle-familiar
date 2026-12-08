@@ -15,6 +15,8 @@ let avoidWarnings = new Set(), avoidUnknown = false;
 let visualTheme = 'tinto';
 let blockedMedia = [], blindRevealed = false, cloudConfigured = false, cloudRevision = null, cloudAccount = '', cloudTimer = null, cloudBusy = false, cloudDirty = false, cloudLast = '', cloudConflict = false;
 let nationalAutoAccount = '', nationalAuthState = null;
+const nationalTotals = new Map();
+const nationalCatalogueErrors = new Set();
 let previousMain = [], previousModal = [];
 let nationalCountry = 'AR', nationalGoal = 50, nationalData = null, nationalRun = 0, nationalBusy = false, nationalLast = null;
 let preset = '', prefKey = '', onlyPreferred = false, subscriptionIds = new Set(), savedHistoryKey = '', room = null, roomBusy = false;
@@ -240,11 +242,20 @@ else
     for (const x of history.slice(0, 10))
         h.append(elem('span', '', x.title)); }
 function resultRender() { const r = $('result'), a = $('art'); r.replaceChildren(); a.classList.remove('real'); a.style.backgroundImage = ''; $('skip').hidden = !current; $('resultIndex').textContent = current ? `RESULTADO ${String(history.length).padStart(2, '0')}` : 'LISTO PARA SORTEAR'; const copy = elem('div', 'resultcopy'); r.classList.toggle('result-empty', !current); if (!current) {
-    copy.append(elem('div', 'meta', 'LUZ, CÁMARA…'), elem('h3', '', 'Que empiece la función.'), elem('p', '', 'Una historia inesperada te está esperando.'));
-    const ticket = elem('div', 'cinema-ticket');
-    ticket.setAttribute('aria-hidden', 'true');
-    ticket.append(elem('span', 'ticket-top', 'SHUFFLE / ADMIT ONE'), elem('strong', 'ticket-word', 'PLAY'), elem('span', 'ticket-bottom', 'NO SPOILERS · JUST PRESS PLAY'));
-    r.append(copy, ticket);
+    copy.append(elem('div', 'meta', 'LA FUNCIÓN EMPIEZA ACÁ'), elem('h3', '', 'Una buena historia te espera.'), elem('p', '', 'Dale al azar una oportunidad.'));
+    const montage = elem('div', 'cinema-montage');
+    montage.setAttribute('aria-hidden', 'true');
+    for (const id of [4, 1, 7]) {
+        const cover = elem('div', 'montage-cover');
+        cover.append(elem('span', 'montage-fallback', demoItems.find(x => x.id === id)?.title || 'Cine'));
+        const img = elem('img');
+        img.src = 'https://image.tmdb.org/t/p/w342/' + demoPosterPaths[id];
+        img.alt = '';
+        img.onerror = () => img.remove();
+        cover.append(img);
+        montage.append(cover);
+    }
+    r.append(copy, montage);
     return;
 } const x = current; if (x.fanart) {
     a.style.backgroundImage = `url("${x.fanart}")`;
@@ -1686,27 +1697,65 @@ function setNationalPrefs(p) { const n = L.nationalPreferences(p, countryCodes),
     $('nationalStatus').textContent = '';
     queueMicrotask(() => { if ($('nationalCinema').getBoundingClientRect().top < innerHeight + 150)
         loadNationalPreview(); });
-} nationalGoal = n.goal; $('nationalCountry').value = nationalCountry; $('nationalGoal').value = String(nationalGoal); renderNational(); }
-function renderNational() { if (nationalAuthState !== connected) {
-    nationalAuthState = connected;
-    $('nationalUnseen').checked = connected;
-} const count = nationalData ? Number(nationalData.countries?.[nationalCountry] || 0) : null; const ar = nationalCountry === 'AR'; $('nationalTitle').textContent = ar ? 'Orgullo argentino' : 'Cine de ' + countryName(nationalCountry); RandomPresentation.applyCountry($('nationalCinema'), nationalCountry); $('nationalCinema').querySelector('.national-tagline').textContent = ar ? 'Nuestras historias. Nuestro cine.' : 'Descubrí su cine.'; if ($('nationalFlag').dataset.flag !== nationalCountry) { $('nationalFlag').replaceChildren(RandomPresentation.flagIcon(nationalCountry)); $('nationalFlag').dataset.flag = nationalCountry; } $('nationalStars').hidden = !ar; $('nationalHistoryTab').hidden = !ar; $('nationalDirectorsTab').hidden = !ar; const milestone = L.nationalMilestone(count, nationalGoal); $('nationalCount').textContent = count === null ? 'Tu recorrido empieza acá' : `${count.toLocaleString('es-AR')} ${count === 1 ? 'película vista' : 'películas vistas'}`; const bar = $('nationalProgress'); bar.hidden = count === null; bar.max = milestone.step; bar.value = milestone.progress; $('nationalMilestone').textContent = count === null ? 'Conectá Trakt para seguir tu progreso.' : `Próximo hito: ${milestone.next.toLocaleString('es-AR')} · ${milestone.next - count} por descubrir${milestone.completed ? ' · ' + milestone.completed + ' hitos alcanzados' : ''}`; $('nationalHint').textContent = 'Películas distintas con país informado por Trakt; no hay un máximo de películas.'; $('nationalRefresh').disabled = nationalBusy || !connected; $('nationalDraw').disabled = nationalBusy || !demo && !tmdbConfigured; if (connected && prefKey && !syncing && !nationalBusy && !nationalData && nationalAutoAccount !== prefKey && !$('nationalCinema').hidden && $('nationalCinema').getBoundingClientRect().top < innerHeight + 200) {
-    nationalAutoAccount = prefKey;
-    queueMicrotask(() => $('nationalRefresh').click());
-} }
+} nationalGoal = n.goal; $('nationalCountry').value = nationalCountry; renderNational(); }
+function renderNational() {
+    if (nationalAuthState !== connected) {
+        nationalAuthState = connected;
+        $('nationalUnseen').checked = connected;
+    }
+    const ar = nationalCountry === 'AR';
+    const localExample = demo && location.protocol === 'file:' && nationalCountry === 'AR';
+    const count = localExample ? 100 : connected && nationalData ? Number(nationalData.countries?.[nationalCountry] || 0) : null;
+    const total = localExample ? 9100 : nationalTotals.get(nationalCountry) ?? null;
+    const progress = L.nationalCatalogueProgress(count, total);
+    const format = n => n.toLocaleString('es-AR');
+    $('nationalTitle').textContent = ar ? 'Orgullo argentino' : 'Cine de ' + countryName(nationalCountry);
+    RandomPresentation.applyCountry($('nationalCinema'), nationalCountry);
+    $('nationalCinema').querySelector('.national-tagline').textContent = ar ? 'Nuestras historias. Nuestro cine.' : 'Descubrí el mundo a través de sus historias.';
+    if ($('nationalFlag').dataset.flag !== nationalCountry) {
+        $('nationalFlag').replaceChildren(RandomPresentation.flagIcon(nationalCountry));
+        $('nationalFlag').dataset.flag = nationalCountry;
+    }
+    $('nationalStars').hidden = !ar;
+    $('nationalHistoryTab').hidden = !ar;
+    $('nationalDirectorsTab').hidden = !ar;
+    const bar = $('nationalProgress');
+    const hint = $('nationalHint');
+    const hasComparison = progress.remaining !== null;
+    $('nationalCount').textContent = hasComparison ? '≈ ' + format(progress.remaining) : total !== null ? format(total) : count !== null ? format(count) : 'Cine por descubrir';
+    $('nationalRemainingLabel').textContent = hasComparison ? 'películas te quedan por descubrir' : total !== null ? 'películas en el catálogo' : count !== null ? 'películas vistas' : '';
+    bar.hidden = !hasComparison || total === 0;
+    bar.max = total > 0 ? total : 1;
+    bar.value = hasComparison ? Math.min(count, total) : 0;
+    $('nationalSeen').textContent = count === null ? '' : format(count) + ' vistas';
+    $('nationalTotal').textContent = total === null ? '' : format(total) + ' en TMDB';
+    $('nationalMilestone').textContent = localExample ? 'Demo · cifras ficticias' : !connected ? 'Conectá Trakt para conocer tu avance.' : count === null ? 'Tu historial todavía no está disponible.' : total === null ? (nationalCatalogueErrors.has(nationalCountry) ? 'No pudimos consultar el catálogo. Reintentá.' : 'Consultando el catálogo…') : progress.remaining === 0 ? 'El catálogo sigue creciendo.' : '';
+    hint.hidden = !hasComparison;
+    hint.textContent = 'Estimación · TMDB + Trakt';
+    hint.title = 'Los catálogos pueden diferir por coproducciones o datos faltantes.';
+    $('nationalRefresh').disabled = nationalBusy || (!connected && !tmdbConfigured);
+    $('nationalRefresh').textContent = 'Actualizar';
+    $('nationalDraw').disabled = nationalBusy || !demo && !tmdbConfigured;
+    if (connected && prefKey && !syncing && !nationalBusy && !nationalData && nationalAutoAccount !== prefKey && !$('nationalCinema').hidden && $('nationalCinema').getBoundingClientRect().top < innerHeight + 200) {
+        nationalAutoAccount = prefKey;
+        queueMicrotask(() => $('nationalRefresh').click());
+    }
+}
 for (const c of [...countryCodes].sort((a, b) => countryName(a).localeCompare(countryName(b), 'es')))
     $('nationalCountry').append(new Option(countryName(c), c));
 setNationalPrefs({});
-enhanceSearchSelect('nationalCountry', 'País del desafío');
+enhanceSearchSelect('nationalCountry', 'Buscar país');
 $('nationalCountry').onchange = () => { nationalCountry = $('nationalCountry').value; nationalRun++; nationalBusy = false; nationalLast = null; $('nationalResult').hidden = true; $('nationalResult').replaceChildren(); $('nationalStatus').textContent = ''; savePrefs(); renderNational(); resetNationalLibrary(); };
-$('nationalGoal').onchange = () => { nationalGoal = L.nationalPreferences({ nationalCountry, nationalGoal: Number($('nationalGoal').value) }, countryCodes).goal; $('nationalGoal').value = nationalGoal; savePrefs(); renderNational(); };
-$('nationalRefresh').onclick = async () => { if (!connected || nationalBusy)
-    return; const run = ++nationalRun, key = prefKey; nationalBusy = true; renderNational(); $('nationalStatus').textContent = 'Consultando historial…'; try {
+$('nationalRefresh').onclick = async () => {
+    if (nationalBusy) return;
+    natPreviewCountry = '';
+    await loadNationalPreview();
+    if (!connected || nationalBusy) return; const run = ++nationalRun, key = prefKey; nationalBusy = true; renderNational(); $('nationalStatus').textContent = 'Consultando historial…'; try {
     const d = await api('/api/insights');
     if (run !== nationalRun || key !== prefKey || !connected)
         return;
     nationalData = d;
-    $('nationalStatus').textContent = 'Progreso actualizado.';
+    $('nationalStatus').textContent = '';
 }
 catch (e) {
     if (run === nationalRun)
@@ -2209,15 +2258,23 @@ async function loadNationalPreview() { if (!tmdbConfigured || demo || $('nationa
     const d = await api('/api/national?' + new URLSearchParams({ country, page: '1' }));
     if (run !== natPreviewRun || country !== nationalCountry)
         return;
+    if (Number.isSafeInteger(d.total) && d.total >= 0) nationalTotals.set(country, d.total);
+    nationalCatalogueErrors.delete(country);
+    renderNational();
     const rows = d.items.filter(x => x.poster).slice(0, 6);
+    const artwork = rows.find(x => /^https:\/\/image\.tmdb\.org\//.test(x.fanart || ''))?.fanart;
+    $('nationalCinema').style.setProperty('--national-art', artwork ? `url("${artwork}")` : 'none');
     $('nationalPreviewRow').replaceChildren(...rows.map(nationalCard));
     $('nationalPreview').hidden = !rows.length;
 }
 catch {
-    if (run === natPreviewRun)
+    if (run === natPreviewRun) {
         natPreviewCountry = '';
+        nationalCatalogueErrors.add(country);
+        renderNational();
+    }
 } }
-function resetNationalLibrary() { natPreviewRun++; natPreviewCountry = ""; $("nationalPreview").hidden = true; $("nationalPreviewRow").replaceChildren(); natLibraryRun++; natDirectorRun++; natLibraryPage = 0; natLibraryRows = []; natLibraryBusy = false; $('nationalPosters').replaceChildren(); $('nationalBrowseStatus').textContent = ''; $('nationalMore').hidden = true; $('nationalDirectorDetail').hidden = true; for (const [tab, body] of [['nationalBrowseTab', 'nationalBrowseBody'], ['nationalHistoryTab', 'nationalHistoryBody'], ['nationalDirectorsTab', 'nationalDirectorsBody']]) {
+function resetNationalLibrary() { $("nationalCinema").style.removeProperty("--national-art"); natPreviewRun++; natPreviewCountry = ""; $("nationalPreview").hidden = true; $("nationalPreviewRow").replaceChildren(); natLibraryRun++; natDirectorRun++; natLibraryPage = 0; natLibraryRows = []; natLibraryBusy = false; $('nationalPosters').replaceChildren(); $('nationalBrowseStatus').textContent = ''; $('nationalMore').hidden = true; $('nationalDirectorDetail').hidden = true; for (const [tab, body] of [['nationalBrowseTab', 'nationalBrowseBody'], ['nationalHistoryTab', 'nationalHistoryBody'], ['nationalDirectorsTab', 'nationalDirectorsBody']]) {
     $(tab).setAttribute('aria-expanded', 'false');
     $(body).hidden = true;
 } }
@@ -2231,6 +2288,10 @@ async function loadNationalLibrary(more = false) { if (natLibraryBusy && more)
     if (run !== natLibraryRun)
         return;
     natLibraryPage = d.page;
+    if (!decade && !demo && Number.isSafeInteger(d.total) && d.total >= 0) {
+        nationalTotals.set(country, d.total);
+        renderNational();
+    }
     natLibraryRows = [...new Map([...natLibraryRows, ...d.items].map(x => [L.identity(x), x])).values()];
     const grid = $('nationalPosters');
     grid.replaceChildren(...natLibraryRows.map(nationalCard));

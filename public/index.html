@@ -4,16 +4,16 @@
 <meta charset="utf-8"/>
 <meta content="width=device-width,initial-scale=1" name="viewport"/>
 <meta content="dark" name="color-scheme"/>
-<meta content="#19121c" name="theme-color"/><link href="/manifest.webmanifest" rel="manifest"/><link href="/icon-192.png" rel="apple-touch-icon"/><title>Shuffle — ¿Qué vemos hoy?</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;display=swap"/>
-<link href="style.css" rel="stylesheet"/>
+<meta content="#1b141b" name="theme-color"/><link rel="icon" href="/icon.svg" type="image/svg+xml"/><link href="/manifest.webmanifest" rel="manifest"/><link href="/icon-192.png" rel="apple-touch-icon"/><title>Shuffle — ¿Qué vemos hoy?</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap"/>
+<link href="style.css" rel="stylesheet"/><link href="editorial.css" rel="stylesheet"/>
 <script defer="" src="logic.js"></script>
 <script defer="" src="groups.js"></script>
 <script defer="" src="presentation.js"></script><script defer="" src="seasonal.js"></script><script defer="" src="cinema.js"></script><script defer="" src="app.js"></script>
 </head>
   <body>
     <header>
-      <a aria-label="Shuffle, inicio" class="brand" href="./"><span aria-hidden="true" class="brandmark dice-mark"><svg aria-hidden="true" fill="none" height="34" viewbox="0 0 36 36" width="34"><path d="M3 10Q3 7 6 7H30Q33 7 33 10V13A5 5 0 0 0 33 23V26Q33 29 30 29H6Q3 29 3 26V23A5 5 0 0 0 3 13Z" stroke="currentColor" stroke-width="2"></path><path d="M10 13H13L23 23H27M10 23H13L23 13H27M24 10L27 13L24 16M24 20L27 23L24 26" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"></path></svg></span><span class="brand-name">shuffle<span class="dot">.</span></span></a>
+      <a aria-label="Shuffle, inicio" class="brand" href="./"><span class="brand-name">shuffle<span class="dot">.</span></span></a>
       <nav aria-label="Navegación" class="topnav"><a data-view-link="roulette" href="#roulette">Sortear</a><a data-view-link="titleSearch" href="#titleSearch">Buscar</a><a data-view-link="collections" href="#collections">Explorar</a><a data-view-link="mySpace" href="#mySpace">Mi espacio</a><a data-view-link="together" href="#together">Club</a></nav>
       <div class="headright">
         <div class="account"><span class="status" id="mode"><i></i> Modo demo</span><a hidden="" id="profileLink" rel="noopener noreferrer" target="_blank"></a></div>
@@ -24,13 +24,13 @@
       <div class="notice" hidden="" id="notice" role="status"></div>
       <div class="sync-notice" hidden="" id="syncNotice" role="status"><span id="syncText"></span><button class="textbutton" id="retrySync">Reintentar</button></div>
       <section aria-label="Origen del sorteo" class="discover" data-view="roulette" id="roulette">
-        <div class="eyebrow">TU PRÓXIMA HISTORIA</div>
+        <div class="eyebrow">TU CLUB DE CINE</div>
         <div class="discover-copy">
 <h1 class="main-title">¿Qué vemos <em>hoy?</em></h1>
 <p class="lead">Menos buscar. Más mirar.</p>
 </div>
         <div class="discoverhead compact-head">
-<h2>Elegí cómo descubrir</h2>
+<h2>¿De dónde sorteamos?</h2>
 </div>
         <div class="mobile-source"><label for="mobileSource">Origen del sorteo</label><select id="mobileSource"><option value="popular">Explorar catálogo</option><option value="trending">Tendencias</option><option value="top">Mejor valoradas</option><option value="lists">Mis listas</option><option value="resume">Retomar una serie</option><option value="year">Películas del año</option><option value="oscars">Oscar 2026</option><option value="emmys">Emmy 2026</option><option value="forgotten">Pendientes olvidados</option><option value="recommended">Para vos</option></select></div>
         <div aria-label="Origen del sorteo" class="discovery-grid" role="group">
@@ -177,20 +177,22 @@
         <div class="national-hero">
           <div class="national-intro">
             <div class="national-identity" id="nationalIdentity"><span aria-hidden="true" id="nationalFlag"></span><span aria-label="Tres estrellas" id="nationalStars">★ ★ ★</span></div>
-            <span class="eyebrow">CINE SIN FRONTERAS</span><h2 id="nationalTitle">Orgullo argentino</h2><p class="national-tagline">Nuestras historias. Nuestro cine.</p>
-            <div class="national-controls">
-              <div><label for="nationalCountry">País</label><select id="nationalCountry"></select></div>
-            </div>
+            <span class="eyebrow">CINE SIN FRONTERAS</span>
+            <h2 id="nationalTitle">Orgullo argentino</h2>
+            <p class="national-tagline">Nuestras historias. Nuestro cine.</p>
+            <div class="national-actionbar"><button class="primary" id="nationalDraw">Descubrir una película <span aria-hidden="true">↗</span></button><label class="national-unseen"><input checked="" id="nationalUnseen" type="checkbox"/> No repetir vistas</label></div>
           </div>
           <div class="national-progress">
-            <div class="eyebrow">TU RECORRIDO</div>
-            <div class="national-count" id="nationalCount" role="status">Conectá Trakt para ver tu progreso.</div>
-            <progress aria-label="Progreso hasta el próximo hito" hidden="" id="nationalProgress" max="50" value="0"></progress><p class="small muted" id="nationalMilestone"></p><p class="small muted" hidden="" id="nationalHint">Películas distintas con país informado por Trakt.</p>
-            <details class="national-goal-options"><summary>Personalizar hitos</summary><label for="nationalGoal">Películas por hito</label><input id="nationalGoal" inputmode="numeric" max="10000" min="1" type="number" value="50"/></details>
+            <div class="national-progress-top"><span class="eyebrow">TU RECORRIDO</span><div class="national-controls"><label class="sr-only" for="nationalCountry">País</label><select id="nationalCountry"></select></div></div>
+            <div class="national-count" id="nationalCount" role="status">Cine por descubrir</div>
+            <p class="national-remaining-label" id="nationalRemainingLabel"></p>
+            <progress aria-label="Proporción estimada de películas vistas del catálogo" hidden="" id="nationalProgress" max="1" value="0"></progress>
+            <div class="national-progress-meta"><span id="nationalSeen"></span><span id="nationalTotal"></span></div>
+            <p class="small muted" id="nationalMilestone"></p>
+            <p class="small muted" id="nationalHint" hidden=""></p>
             <button class="textbutton" id="nationalRefresh">Actualizar progreso</button>
           </div>
         </div>
-        <div class="national-actionbar"><button class="primary" id="nationalDraw">Descubrir una película</button><label class="national-unseen"><input checked="" id="nationalUnseen" type="checkbox"/> No repetir vistas</label></div>
         <p class="small muted" id="nationalStatus" role="status"></p>
         <div class="national-result" hidden="" id="nationalResult"></div>
         <div class="national-preview" hidden="" id="nationalPreview">
@@ -391,7 +393,7 @@
         </div>
         <div class="appearance">
           <div><h3>Apariencia</h3><p class="small muted">Tu tema se guarda con tus preferencias. Cambialo cuando quieras.</p></div>
-          <label class="sr-only" for="themeSelect">Tema visual</label><select id="themeSelect"><option value="tinto">Tinto · borgoña y crema</option><option value="midnight-show">Trasnoche · tinta, rosa viejo y crema</option><option value="video-90">Video Club ’90 · carbón, ámbar y azul</option><option value="club">Club de cine · petróleo y rosa</option><option value="after-hours">After Hours · lima y carbón</option><option value="violet">Violeta original</option><option value="cinema-noir">Cinema Noir · crema y carbón</option></select>
+          <label class="sr-only" for="themeSelect">Tema visual</label><select id="themeSelect"><option value="tinto">Tinto · vino y marfil</option><option value="midnight-show">Trasnoche · tinta, rosa viejo y crema</option><option value="video-90">Video Club ’90 · carbón, ámbar y azul</option><option value="club">Club de cine · petróleo y rosa</option><option value="after-hours">After Hours · lima y carbón</option><option value="violet">Violeta · noche azul y lavanda</option><option value="cinema-noir">Cinema Noir · crema y carbón</option></select>
         </div>
         <div class="profile-shortcuts">
           <h3>Tu actividad</h3>

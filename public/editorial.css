@@ -1,0 +1,183 @@
+/* 1.5 — editorial skin. Separate from the legacy component rules so the palette
+   and visual hierarchy can be maintained without modifying business logic. */
+:root {
+  --shuffle-font: 'Manrope', 'Segoe UI', system-ui, sans-serif;
+  --radius: 16px;
+  --surface-raised: color-mix(in srgb, var(--panel) 92%, var(--fg));
+  --line: color-mix(in srgb, var(--border) 65%, transparent);
+}
+:root[data-theme="tinto"] {
+  --bg: #171217;
+  --panel: #241c24;
+  --border: #4b3945;
+  --fg: #fff3e9;
+  --muted: #c6b7c3;
+  --accent: #f2a5a7;
+  --accent2: #f4c9a6;
+  --tone-181e32: #241c24;
+  --tone-131b31: #241c24;
+}
+:root[data-theme="violet"] {
+  --bg: #10131e;
+  --panel: #1b2030;
+  --border: #373d55;
+  --fg: #f7f4ff;
+  --muted: #b4bdd1;
+  --accent: #b9abf6;
+  --accent2: #d0c6ff;
+}
+:root[data-theme="midnight-show"] {
+  --bg: #16151f;
+  --panel: #252331;
+  --border: #494357;
+  --fg: #fbf4ee;
+  --muted: #c3b9cb;
+  --accent: #f1bab5;
+  --accent2: #f4cfb8;
+}
+:root[data-theme="video-90"] { --bg:#17191d; --panel:#262932; --border:#414653; --fg:#f8f2e7; --muted:#c3c6d0; --accent:#edbd72; --accent2:#f5d8aa; }
+:root[data-theme="club"] { --bg:#122023; --panel:#1d3034; --border:#3b5155; --fg:#f8f3ec; --muted:#b8cbc8; --accent:#efbaa9; --accent2:#f6d5bc; }
+:root[data-theme="after-hours"] { --bg:#181720; --panel:#262631; --border:#464652; --fg:#f8f6ed; --muted:#bfc0c7; --accent:#cfdf9b; --accent2:#e2ebbc; }
+:root[data-theme="cinema-noir"] { --bg:#151514; --panel:#242321; --border:#44413b; --fg:#f9f3e8; --muted:#c8c0b4; --accent:#dfcda7; --accent2:#f1e0bd; }
+body { background:var(--bg)!important; color:var(--fg); font-family:var(--shuffle-font); font-size:14px; line-height:1.55; }
+header { background:color-mix(in srgb,var(--bg) 95%,transparent)!important; border-bottom:1px solid var(--line); }
+.brand { gap:0; font-size:29px; font-weight:800; letter-spacing:-.085em; }
+.brand-name { font-weight:800; letter-spacing:-.085em; }
+.brand .dot { color:var(--accent); }
+.topnav a { font-size:13px; font-weight:650; color:var(--muted); }
+.topnav a[aria-current=page] { color:var(--fg); border-bottom-color:var(--accent); }
+main#home { max-width:1320px; padding:32px clamp(18px,3vw,40px) 64px; }
+.discover-copy .main-title { font-size:clamp(34px,4vw,50px); font-weight:800; letter-spacing:-.06em; line-height:1.08; }
+.discover-copy .main-title em { color:var(--accent); font-style:normal; }
+.discover>.eyebrow,.shelf-heading .eyebrow { letter-spacing:.14em; font-weight:700; }
+.discover-copy .lead { font-size:14px; }
+.discover { margin-bottom:18px; gap:12px; }
+.discovery-grid { gap:8px; }
+.discovery,.discovery.active { border-radius:12px; padding:11px 12px; min-height:62px; background:var(--panel)!important; border:1px solid var(--line); }
+.discovery.active { background:color-mix(in srgb,var(--panel) 88%,var(--accent))!important; border-color:var(--accent); }
+.discovery .dicon { color:var(--accent); }
+.discovery small { font-size:11px; }
+.discovery strong { font-weight:700; }
+.quick-discovery { gap:10px; }
+.panel,.profile-section,.saga-discover { border-radius:16px; border-color:var(--line); }
+.primary { border-radius:10px; background:var(--accent)!important; color:var(--bg)!important; font-weight:750; box-shadow:none!important; }
+.secondary { border-radius:10px; background:var(--panel); border-color:var(--border); font-weight:650; }
+.secondary:hover:not(:disabled) { border-color:var(--accent); background:var(--surface-raised); }
+.textbutton { color:var(--accent2); font-weight:650; }
+.hero,.settings { border-radius:18px; }
+.heroart:not(.real) { background:radial-gradient(ellipse at 85% 40%,color-mix(in srgb,var(--accent) 18%,var(--panel)),transparent 65%),linear-gradient(125deg,var(--bg),var(--panel))!important; }
+.hero .result-empty .resultcopy h3 { max-width:13ch; font-size:clamp(29px,3.7vw,50px); letter-spacing:-.055em; }
+.cinema-montage { display:flex; align-items:center; justify-content:center; flex:0 1 43%; min-width:0; height:220px; padding:12px 6px; isolation:isolate; }
+.montage-cover { position:relative; flex:0 0 48%; aspect-ratio:2/3; max-width:126px; border-radius:7px; overflow:hidden; background:linear-gradient(135deg,color-mix(in srgb,var(--accent2) 23%,var(--panel)),var(--bg)); box-shadow:0 14px 32px #0007; border:1px solid #ffffff24; transform:rotate(-10deg) translateX(15%); }
+.montage-cover:nth-child(2) { transform:translateY(-10px); z-index:2; }
+.montage-cover:nth-child(3) { transform:rotate(10deg) translateX(-15%); }
+.montage-cover img { width:100%; height:100%; object-fit:cover; }
+.stats.stable-stats { background:var(--panel); border:1px solid var(--line); border-radius:14px; }
+.stats.stable-stats strong { font-variant-numeric:tabular-nums; }
+.settings { background:var(--panel); }
+.settings .eyebrow { font-weight:650; letter-spacing:.1em; }
+.shelf-heading h2,.poolhead h2,.profile-section h2 { font-size:clamp(21px,2.2vw,27px); letter-spacing:-.04em; }
+.shelf:not(.providers) .shelf-card,.title-search-card,.group-item,.tile { background:transparent!important; border-color:transparent; box-shadow:none; border-radius:11px; }
+.shelf:not(.providers) .shelf-art,.title-search-art,.tile img,.group-item img { border-radius:9px; }
+.shelf:not(.providers) .shelf-copy,.title-search-copy { padding:9px 3px; }
+.shelf:not(.providers) .shelf-card:hover,.title-search-card:hover,.group-item:hover { border-color:var(--accent); }
+.shelf:not(.providers) .shelf-card[aria-expanded=true] { border-color:var(--accent); }
+.shelf:not(.providers) .shelf-art { background:var(--panel); }
+.insight-card,.metric-card { background:var(--panel); border-color:var(--line); box-shadow:none; }
+.insight-card.metric-card { background:color-mix(in srgb,var(--panel) 92%,var(--accent)); }
+.source { border-radius:12px; border-color:var(--line); }
+.source:has(input:checked) { border-color:var(--accent); }
+#nationalCinema,#seasonCinema,#cinemaFeature { margin-top:32px; margin-bottom:32px; }
+/* National cinema: a single editorial surface, restrained national colors. */
+#nationalCinema { --country-accent:#a7def1; --country-second:#f7f2e9; --country-third:#eecb78; padding:clamp(20px,4vw,40px); color:#f6f4ed; background:#20252e!important; border:1px solid #435061!important; border-radius:20px; }
+#nationalCinema[data-country="AR"] { --country-accent:#a6d9f5!important; --country-second:#f7f2e9!important; --country-third:#eecb78!important; background:linear-gradient(110deg,#192735,#20252e 70%)!important; }
+#nationalCinema:not([data-country="AR"]) { background:linear-gradient(110deg,color-mix(in srgb,var(--country-accent) 12%,#20252e),#20252e 75%)!important; }
+#nationalCinema::before,#nationalCinema::after { content:none!important; }
+#nationalCinema .national-hero { grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:clamp(25px,5vw,72px); align-items:center; }
+#nationalCinema .national-identity { display:flex; align-items:center; gap:12px; margin-bottom:16px; }
+#nationalCinema .flag-icon { width:38px; height:25px; border-radius:4px; }
+#nationalCinema #nationalStars { color:#eecb78; font-size:16px; letter-spacing:.08em; }
+#nationalCinema .eyebrow { font-size:10px; color:#bbcad5; letter-spacing:.14em; font-weight:700; }
+#nationalCinema h2 { font-size:clamp(29px,4.6vw,51px); font-weight:800; line-height:1.07; letter-spacing:-.055em; margin:7px 0 9px; }
+#nationalCinema .national-tagline { font-size:15px; color:#c8d4df; margin-bottom:0; }
+#nationalCinema .national-progress { background:transparent; padding:0 0 0 clamp(18px,3vw,36px); border:0; border-left:1px solid #ffffff24; border-radius:0; }
+.national-progress-top { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:14px; }
+#nationalCinema .national-controls { width:min(175px,58%); min-width:0; margin:0; }
+#nationalCinema .national-controls select,#nationalCinema .national-controls .searchable-picker>summary { background:#17222d!important; border:1px solid #566475!important; color:#f6f4ed!important; min-height:40px; }
+#nationalCinema .national-count { color:#f6f4ed; font-size:clamp(31px,5vw,56px); font-weight:800; line-height:1.05; letter-spacing:-.065em; font-variant-numeric:tabular-nums; }
+#nationalCinema .national-remaining-label { font-size:15px; margin:7px 0 17px; color:#e0e6ec; }
+#nationalCinema .national-remaining-label:empty,#nationalCinema #nationalMilestone:empty,#nationalCinema .national-progress-meta:has(span:empty + span:empty) { display:none; }
+#nationalCinema progress { display:block; width:100%; height:8px; margin:10px 0 9px; background:#ffffff1f; border-radius:20px; }
+#nationalCinema progress::-webkit-progress-bar { background:#ffffff1f; }
+#nationalCinema progress::-webkit-progress-value { background:var(--country-accent); }
+#nationalCinema progress::-moz-progress-bar { background:var(--country-accent); }
+.national-progress-meta { display:flex; align-items:baseline; justify-content:space-between; gap:8px; font-size:12px; color:#c8d4df; }
+#nationalCinema #nationalHint { font-size:11px; color:#b7c4d0; margin:10px 0 0; line-height:1.5; }
+#nationalCinema #nationalMilestone { color:#d1dbe4; margin:8px 0 0; }
+#nationalCinema #nationalRefresh { color:#d2e0ea; padding:0; font-size:12px; min-height:44px; }
+#nationalCinema #nationalRefresh:disabled { display:none; }
+#nationalCinema .national-actionbar { margin-top:20px; gap:10px; align-items:center; }
+#nationalCinema .primary { background:var(--country-accent)!important; color:#101b25!important; border:0; padding:11px 16px; min-height:48px; }
+#nationalCinema .national-unseen { color:#c9d3dc; font-size:12px; display:inline-flex; min-height:44px; align-items:center; gap:7px; }
+#nationalCinema .national-unseen input { accent-color:var(--country-accent); }
+#nationalCinema .national-tabs { display:flex; flex-wrap:wrap; align-items:center; gap:6px 18px; padding-top:16px; border-top:1px solid #ffffff1c; margin-top:24px; }
+#nationalCinema .national-tabs button { border:0; border-radius:0; background:transparent!important; color:#d0dbe5; min-height:44px; padding:9px 2px; font-weight:650; border-bottom:2px solid transparent; }
+#nationalCinema .national-tabs button[aria-expanded="true"] { color:#fff; border-bottom-color:var(--country-accent); }
+#nationalCinema .national-preview { margin-top:30px; }
+#nationalCinema .national-preview-heading h3 { font-size:20px; letter-spacing:-.035em; }
+#nationalCinema .national-preview-row { gap:14px; grid-auto-columns:minmax(125px,calc((100% - 70px)/6)); }
+#nationalCinema .national-film { color:#f6f4ed; background:transparent!important; }
+#nationalCinema .national-film .title-search-copy { padding:8px 2px; }
+#nationalCinema .national-film .title-search-copy .muted { color:#b7c5d0; }
+#nationalCinema .national-era,#nationalCinema .national-director { background:#ffffff07; border-color:#ffffff1e; }
+#nationalCinema .national-era { border-left-color:var(--country-accent); }
+#seasonCinema { border-radius:20px; border-color:color-mix(in srgb,var(--season-accent) 24%,var(--season-dark)); background:linear-gradient(115deg,var(--season-bg),var(--season-dark) 90%); }
+#seasonCinema .primary { background:var(--season-accent)!important; color:#211e1c!important; }
+#cinemaFeature { border-radius:20px; background:linear-gradient(120deg,#30252a,#221e25 82%); border-color:#5a4240; }
+#cinemaFeature .national-film { background:transparent!important; }
+@media(max-width:760px) {
+  main#home { padding:19px 14px 84px; }
+  .brand { font-size:25px; }
+  .discover-copy .main-title { font-size:34px; }
+  .hero .result-empty .resultcopy h3 { font-size:28px; }
+  .cinema-montage { height:145px; flex-basis:42%; padding:0; }
+  .montage-cover { flex-basis:52%; }
+  #nationalCinema { padding:22px 18px; }
+  #nationalCinema .national-hero { grid-template-columns:minmax(0,1fr); gap:22px; }
+  #nationalCinema .national-progress { padding:20px 0 0; border-left:0; border-top:1px solid #ffffff24; }
+  #nationalCinema .national-actionbar .primary { flex:1 1 100%; }
+  #nationalCinema .national-tabs { gap:0 12px; }
+  #nationalCinema .national-tabs button { font-size:12px; }
+  #nationalCinema .national-preview-row { grid-auto-columns:minmax(106px,42%); gap:10px; }
+  #nationalCinema .national-count { font-size:43px; }
+  #nationalCinema,#seasonCinema,#cinemaFeature { margin-top:22px; margin-bottom:22px; }
+}
+@media(max-width:350px) { .brand {font-size:22px;} #nationalCinema .national-count {font-size:36px;} #nationalCinema .national-progress-top {gap:6px;} .cinema-montage {height:110px;} }
+/* Finishing details: an artwork-backed editorial feature, not a dashboard panel. */
+.brand .brand-name { font-size:clamp(25px,2.5vw,33px); font-weight:800; line-height:1; }
+.herofooter .primary { background:var(--accent)!important; }
+#nationalCinema { background:linear-gradient(110deg,#1a2129,#20252e 80%)!important; }
+#nationalCinema[data-country="AR"] { background:linear-gradient(110deg,#182633,#20252e 80%)!important; }
+#nationalCinema .national-intro { position:relative; isolation:isolate; }
+#nationalCinema .national-intro::before { content:""; position:absolute; z-index:-1; inset:-18px -20px; border-radius:18px; pointer-events:none; background-image:linear-gradient(90deg,#182633f0 0%,#18263380 70%,#182633f0),var(--national-art,none); background-size:cover; background-position:center; opacity:.76; }
+#nationalCinema:not([data-country="AR"]) .national-intro::before { background-image:linear-gradient(90deg,#20252ef0,#20252e80 70%,#20252ef0),var(--national-art,none); }
+#nationalCinema .national-progress { min-width:0; }
+#nationalCinema .national-count { overflow-wrap:anywhere; }
+#nationalCinema .national-tabs { margin-top:20px; padding-top:10px; }
+#nationalCinema .national-progress #nationalRefresh { min-height:36px; }
+#nationalCinema #nationalHint { display:inline-block; margin-right:10px; }
+#nationalCinema .national-actionbar { gap:10px; }
+.montage-cover .montage-fallback { position:absolute; inset:0; display:flex; align-items:flex-end; padding:10px; font-weight:750; font-size:clamp(10px,1.3vw,15px); color:var(--fg); line-height:1.2; background:linear-gradient(150deg,transparent 40%,#0006); }
+.montage-cover img { position:relative; z-index:1; }
+@media(max-width:760px) {
+  #nationalCinema .national-identity { margin-bottom:10px; }
+  #nationalCinema .national-hero { gap:14px; }
+  #nationalCinema .national-actionbar { margin-top:14px; gap:2px; }
+  #nationalCinema .national-progress { padding-top:14px; }
+  #nationalCinema .national-progress-top { margin-bottom:8px; }
+  #nationalCinema .national-remaining-label { margin:4px 0 10px; }
+  #nationalCinema .national-tabs { margin-top:12px; padding-top:6px; }
+  #nationalCinema .national-tabs button { min-height:44px; }
+  #nationalCinema .national-intro::before { inset:-8px -8px; }
+  .brand .brand-name { font-size:26px; }
+}

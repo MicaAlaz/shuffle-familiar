@@ -41,5 +41,11 @@
     function warningEligible(x, f) { const w = x.contentWarnings; if (f.avoidUnknown && (!w || w.status === 'unknown'))
         return false; return !(w?.labels || []).some(l => (f.warnings || []).includes(l)); }
     function nationalMilestone(count, step) { count = Math.max(0, Math.floor(Number(count) || 0)); step = Math.max(1, Math.floor(Number(step) || 50)); const completed = Math.floor(count / step); return { completed, next: (completed + 1) * step, progress: count - completed * step, step }; }
-    global.ShuffleLogic = { nationalMilestone, warningEligible, mergeSagaPool, pushPrevious, nationalPreferences, verifiedMetadata, sagaProgress, sagaCandidates, collectionCandidates, collectionPick, key, unique, candidates, resumeCandidates, nextUnseen, pick, hasSeen, identity };
+    // The two providers use different country definitions: this is an estimate, not a verified intersection.
+    function nationalCatalogueProgress(seen, total) {
+        const valid = n => Number.isSafeInteger(n) && n >= 0;
+        if (!valid(seen) || !valid(total)) return { remaining: null, fraction: null };
+        return { remaining: Math.max(0, total - seen), fraction: total === 0 ? null : Math.min(1, seen / total) };
+    }
+    global.ShuffleLogic = { nationalCatalogueProgress, nationalMilestone, warningEligible, mergeSagaPool, pushPrevious, nationalPreferences, verifiedMetadata, sagaProgress, sagaCandidates, collectionCandidates, collectionPick, key, unique, candidates, resumeCandidates, nextUnseen, pick, hasSeen, identity };
 })(typeof globalThis !== 'undefined' ? globalThis : this);
