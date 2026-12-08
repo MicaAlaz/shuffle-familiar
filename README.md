@@ -1,4 +1,4 @@
-# Shuffle Familiar 6.0 (0.6.0)
+# Shuffle Familiar 6.0 (0.6.1)
 Aplicación personal Node.js, sin dependencias npm. Trakt OAuth PKCE y TMDB. No reproduce contenido.
 
 ## Ejecutar
