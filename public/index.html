@@ -6,7 +6,7 @@
 <meta content="dark" name="color-scheme"/>
 <meta content="#1b141b" name="theme-color"/><link rel="icon" href="/icon.svg" type="image/svg+xml"/><link href="/manifest.webmanifest" rel="manifest"/><link href="/icon-192.png" rel="apple-touch-icon"/><title>Shuffle — ¿Qué vemos hoy?</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&amp;display=swap"/>
-<link href="style.css" rel="stylesheet"/><link href="editorial.css" rel="stylesheet"/>
+<link href="style.css" rel="stylesheet"/><link href="editorial.css" rel="stylesheet"/><link href="sections.css" rel="stylesheet"/>
 <script defer="" src="logic.js"></script>
 <script defer="" src="groups.js"></script>
 <script defer="" src="presentation.js"></script><script defer="" src="seasonal.js"></script><script defer="" src="cinema.js"></script><script defer="" src="app.js"></script>
@@ -270,9 +270,9 @@
           <div class="bingo-grid" id="bingoGrid"></div>
         </details>
       </section>
-      <section aria-labelledby="titleSearchHeading" class="panel title-search" data-view="titleSearch" id="titleSearch">
-        <div class="section-intro">
-          <div><span class="eyebrow">TU VIDEOTECA</span><h2 id="titleSearchHeading">Buscá una película o serie</h2><p class="small muted">Encontrá su ficha, disponibilidad y avisos de contenido sin cambiar tu sorteo.</p></div>
+      <section aria-labelledby="titleSearchHeading" class="title-search inner-page" data-view="titleSearch" id="titleSearch">
+        <div class="section-intro page-heading">
+          <div><span class="eyebrow">TU VIDEOTECA</span><h2 id="titleSearchHeading">Encontrá tu próxima <em>historia.</em></h2><p class="small muted">Películas y series, en un solo lugar.</p></div>
         </div>
         <form class="title-search-form" id="titleSearchForm" role="search">
           <div><label for="titleQuery">Título</label><input autocomplete="off" id="titleQuery" maxlength="100" minlength="2" placeholder="Ej. Interstellar, IT…" required="" type="search"/></div>
@@ -290,10 +290,10 @@
         </div>
         <div aria-live="polite" class="title-detail-body" id="titleDetailBody"></div>
       </dialog>
-      <section aria-label="Explorar colecciones" class="shelves" data-view="collections" id="collections">
-        <div class="explore-title">
+      <section aria-label="Explorar colecciones" class="shelves inner-page" data-view="collections" id="collections">
+        <div class="explore-title page-heading">
 <span class="eyebrow">TU VIDEOTECA</span>
-<h2>Más historias por descubrir</h2>
+<h2>Más historias por <em>descubrir.</em></h2>
 <p class="small muted" id="shelfStatus">Maratones, universos, directores y plataformas.</p>
 </div>
         <div class="panel explore-hub">
@@ -310,7 +310,7 @@
 <option value="director">Director</option>
 </select>
 <input id="groupQuery" maxlength="80" placeholder="Alien, Sofia Coppola…" required=""/>
-<button class="secondary">Buscar</button>
+<button class="primary">Buscar</button>
 </div>
             <div aria-live="polite" class="group-matches" id="groupMatches"></div>
           </form>
@@ -320,13 +320,13 @@
 <span class="eyebrow">PARA MARATONEAR</span>
 <h2>Sagas para descubrir</h2>
 </div>
-          <span class="muted tiny">Sagas y antologías</span>
+          
         </div>
         <section aria-labelledby="sagaDiscoverTitle" class="panel saga-discover">
           <div class="saga-intro"><span class="eyebrow">UNA HISTORIA NO ALCANZA</span><h3 id="sagaDiscoverTitle">Descubrí una colección</h3><p class="small muted" id="sagaDiscoverHint">Encontrá una saga para empezar o retomar.</p></div>
           <div class="saga-controls">
             <div><label for="sagaPreference">¿Qué tenés ganas de hacer?</label><select id="sagaPreference"><option value="any">Sorprendeme</option><option value="new">Empezar una saga nueva</option><option value="continue">Retomar una saga empezada</option><option value="universe">Universos de películas y series</option></select></div>
-            <button class="primary" id="discoverSaga">🎲 Descubrir colección</button>
+            <button class="primary" id="discoverSaga">Descubrir colección</button>
           </div>
           <p class="small muted" id="sagaDiscoverStatus" role="status"></p>
           <div class="saga-suggestion" hidden="" id="sagaSuggestion"></div>
@@ -342,7 +342,7 @@
 <span class="eyebrow">DETRÁS DE CÁMARA</span>
 <h2>Directores para descubrir</h2>
 </div>
-          <span class="muted tiny">Filmografías</span>
+          
         </div>
         <div class="shelf" id="directorShelf"></div>
         <div class="browse-actions"><button class="secondary" id="moreGroups">Cargar más sagas y directores</button></div>
@@ -356,7 +356,7 @@
         <div class="platform-scope panel"><label class="toggleline"><span><strong>Modo general</strong><small id="scopeHint">Todo el catálogo de la plataforma, independientemente de tus listas.</small></span><input checked="" id="generalPlatform" type="checkbox"/><span aria-hidden="true" class="switch"></span></label></div>
         <div class="provider-tools"><input aria-label="Filtrar plataformas" id="providerQuery" placeholder="Filtrar plataformas…" type="search"/><span class="tiny muted" id="providerCount"></span></div>
         <div class="shelf providers" id="platformShelf"></div>
-        <button class="textbutton" hidden="" id="moreProviders">Ver todas las plataformas</button>
+        <button class="secondary" hidden="" id="moreProviders">Ver todas las plataformas</button>
 <p class="tiny muted">Directorio regional de TMDB/JustWatch. Puede incluir servicios sin títulos por suscripción, gratis o con publicidad.</p>
         <section aria-labelledby="groupTitle" class="group-panel panel" hidden="" id="groupPanel">
           <div class="shelf-heading">
@@ -373,7 +373,7 @@
 <p class="small muted" id="groupEligibility" role="status"></p>
 </div>
             <div class="collection-buttons">
-<button class="primary" id="shuffleGroup">⚄ Sortear colección</button>
+<button class="primary" id="shuffleGroup">Sortear colección</button>
 <button class="secondary" id="nextGroup">Siguiente pendiente</button>
 </div>
           </div>
@@ -386,9 +386,9 @@
           </details>
         </section>
       </section>
-      <section class="panel space-panel" data-view="mySpace" id="mySpace">
-        <div class="section-intro">
-          <div><span class="eyebrow">TU PERFIL</span><h2>Mi espacio</h2><p class="small muted" id="prefAccount">Preferencias de este navegador.</p></div>
+      <section class="space-panel inner-page" data-view="mySpace" id="mySpace">
+        <div class="section-intro page-heading">
+          <div><span class="eyebrow">TU PERFIL</span><h2>Mi <em>espacio.</em></h2><p class="small muted" id="prefAccount">Preferencias de este navegador.</p></div>
           <button class="secondary" id="goLists">Ir a mis listas ↗</button>
         </div>
         <div class="appearance">
@@ -426,24 +426,28 @@
           <label class="compact-check"><input id="warningUnknown" type="checkbox"/> Omitir también fichas sin avisos verificables</label>
         </details>
       </section>
-      <section class="panel space-panel" data-view="together" id="together">
-        <span class="eyebrow">DOS HISTORIALES, UNA PELÍCULA</span><h2>Sorteos con amigos</h2><p class="small muted">Modo privado: compartí un código temporal con otra cuenta conectada. Solo se sortean títulos que ninguna haya visto. Al crear o unirte autorizás usar una copia temporal del historial para comparar candidatos, no para mostrarla a la otra persona. Las salas vencen a los 30 minutos.</p>
-        <div class="together-actions">
-          <button class="secondary" id="createRoom">Crear sala</button>
-          <div class="room-join"><label class="sr-only" for="roomCode">Código de sala</label><input aria-label="Código de sala" autocapitalize="characters" autocomplete="off" id="roomCode" maxlength="12" placeholder="Código de sala" spellcheck="false" type="text"/><button class="secondary" id="joinRoom">Unirme</button></div>
-          <button class="textbutton" hidden="" id="leaveRoom">Salir</button>
-        </div>
-        <p class="small" id="roomStatus" role="status">Conectá Trakt y sincronizá tu historial para comenzar.</p><button class="primary" disabled="" id="drawTogether">⚄ Sortear para el grupo de dos</button>
-        <div class="group-list" id="togetherResult"></div>
-        <section class="extras-section">
-          <h3>Match cinematográfico</h3><p class="small muted">En la misma sala, voten en privado los títulos. Cuando ambas personas voten, se muestran las coincidencias.</p><button class="secondary" id="matchStart">Abrir votación</button>
+      <section class="space-panel inner-page" data-view="together" id="together">
+        <div class="page-heading"><span class="eyebrow">TU CLUB DE CINE</span><h2>El cine se disfruta <em>en compañía.</em></h2><p class="small muted">Encontrá esa película que todavía les falta ver.</p></div>
+        <section class="club-feature panel" aria-labelledby="roomHeading">
+          <div class="club-feature-intro"><span class="eyebrow">DOS HISTORIALES, UNA ELECCIÓN</span><h3 id="roomHeading">¿Qué vemos juntos?</h3><p class="small muted">Una sala privada para dos cuentas de Trakt.</p></div>
+          <svg class="club-decoration" viewBox="0 0 160 100" fill="none" aria-hidden="true"><g transform="rotate(-13 62 46)" stroke="currentColor" stroke-width="2"><rect x="26" y="6" width="67" height="85" rx="9"/><path d="M38 18v61M81 18v61M26 28h12m-12 20h12m-12 20h12m43-40h12M81 48h12M81 68h12"/><path d="m53 35 20 13-20 13z" fill="currentColor" stroke="none"/></g><g transform="rotate(13 110 52)" stroke="currentColor" stroke-width="2"><rect x="85" y="20" width="52" height="68" rx="8"/><path d="M96 32v44m30-44v44M85 41h11m-11 19h11m30-19h11m-11 19h11"/></g></svg>
+          <div class="room-actions-grid">
+            <div class="room-action"><h4>Invitá a alguien</h4><p class="small muted">Creá un código para compartir.</p><button class="primary" id="createRoom">Crear sala</button></div>
+            <div class="room-action"><h4>¿Ya tenés un código?</h4><p class="small muted">Unite a una sala existente.</p><div class="room-join"><label class="sr-only" for="roomCode">Código de sala</label><input aria-label="Código de sala" autocapitalize="characters" autocomplete="off" id="roomCode" maxlength="12" placeholder="Código de sala" spellcheck="false" type="text"/><button class="secondary" id="joinRoom">Unirme</button></div></div>
+          </div>
+          <div class="room-state"><p class="small" id="roomStatus" role="status">Conectá Trakt y sincronizá tu historial para comenzar.</p><div class="room-buttons"><button class="primary" disabled="" id="drawTogether">Sortear para los dos</button><button class="secondary" hidden="" id="leaveRoom">Salir de la sala</button></div></div>
+          <details class="room-privacy"><summary>Privacidad de la sala</summary><p class="small muted">Solo se sortean títulos que ninguno haya visto. Al crear o unirte autorizás una copia temporal del historial para comparar candidatos, sin mostrarla a la otra persona. Las salas vencen a los 30 minutos.</p></details>
+          <div class="group-list" id="togetherResult"></div>
+        </section>
+        <section class="extras-section club-match panel">
+          <div class="section-intro"><div><span class="eyebrow">ENCONTRÁ EL MATCH</span><h3>Match cinematográfico</h3><p class="small muted">Voten en privado y descubran sus coincidencias en la misma sala.</p></div><button class="secondary" id="matchStart">Abrir votación</button></div>
           <div class="small muted" id="matchStatus" role="status"></div>
           <div class="match-list" id="matchList"></div>
           <button class="primary" hidden="" id="matchDraw">Sortear coincidencias</button>
         </section>
-        <details class="profile-section" id="permanentClub">
+        <details class="profile-section club-permanent panel" id="permanentClub">
           <summary>Club de cine · grupos permanentes</summary><p class="small muted">Creá grupos de hasta 12 personas. Propongan películas, voten una por semana y puntúenlas. Requiere Trakt y PostgreSQL.</p>
-          <div class="club-form"><input aria-label="Nombre del club" id="clubName" maxlength="60" placeholder="Nombre del club"/><button class="primary" id="clubCreate">Crear club</button><input aria-label="Código de invitación" id="clubCode" maxlength="32" placeholder="Código de invitación"/><button class="secondary" id="clubJoin">Unirme</button></div>
+          <div class="room-actions-grid club-create-grid"><div class="room-action"><label for="clubName">Nombre del club</label><div class="club-form"><input aria-label="Nombre del club" id="clubName" maxlength="60" placeholder="Ej. Cine de los viernes"/><button class="primary" id="clubCreate">Crear club</button></div></div><div class="room-action"><label for="clubCode">Código de invitación</label><div class="club-form"><input aria-label="Código de invitación" id="clubCode" maxlength="32" placeholder="Código de invitación"/><button class="secondary" id="clubJoin">Unirme</button></div></div></div>
           <button class="secondary" id="clubRefresh">Mis grupos</button><p class="small muted" id="clubStatus" role="status"></p>
           <div class="club-groups" id="clubGroups"></div>
           <div hidden="" id="clubDetail"></div>
