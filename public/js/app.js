@@ -65,7 +65,7 @@ function updateModeUI() { updatePreferenceControls(); const select = $('mobileSo
 else {
     $('genre').disabled = false;
     $('rating').disabled = false;
-} $('watchedLabel').textContent = resume ? 'SERIES PENDIENTES' : 'VISTOS EXCLUIDOS'; $('heroMode').textContent = modeLabels[discoveryMode].toUpperCase(); $('currentYear').textContent = new Date().getFullYear(); }
+} $('heroMode').textContent = modeLabels[discoveryMode].toUpperCase(); $('currentYear').textContent = new Date().getFullYear(); }
 async function chooseMode(mode, force = false) { if (externalModes.has(mode) && mode !== discoveryMode)
     force = true; if (busy || loadCount || (!force && mode === discoveryMode && (['lists', 'resume'].includes(mode) || collections[mode])))
     return; const changed = mode !== discoveryMode; if (changed)
@@ -168,15 +168,9 @@ function render() {
     f = filters();
     const p = pool();
     const remainingDraws = p.filter(x=>!mainDrawn.has(L.identity(x))).length;
-    $('eligible').textContent = broadMode() ? (p.length ? '¡Un montón!' : busy ? 'Buscando…' : 'Por descubrir') : String(p.length).padStart(2, '0');
-    $('eligible').classList.toggle('playful-count', !!broadMode());
-    $('eligible').title = broadMode() ? `${p.length} elegibles en la muestra actual; se renueva al sortear.` : '';
-    $('active').textContent = String(discoveryMode === 'lists' ? sources.filter(x => x.selected).length : 1).padStart(2, '0');
-    $('watched').textContent = demo || connected && historyReady ? String(discoveryMode === 'resume' ? p.length : f.unseen ? a.filter(x => L.hasSeen(x, watched)).length : 0).padStart(2, '0') : '—';
     $('excludedCount').textContent = `${excluded.size} descartado${excluded.size === 1 ? '' : 's'}`;
     $('poolCount').textContent = `(${p.length})`;
     const blocked = connected && !historyReady && $('unseen').checked && discoveryMode !== 'resume';
-    $('eligibleLabel').textContent = broadMode() ? 'UN UNIVERSO POR EXPLORAR' : (filters().runtime || excludedCountries.size && discoveryMode !== 'resume') ? 'CANDIDATOS POR VERIFICAR' : 'TÍTULOS ELEGIBLES';
     updateSagaDiscovery();
     $('draw').disabled = busy || loadCount > 0 || blocked || (!broadMode() && p.length === 0);
     $('skip').disabled = busy || loadCount > 0;
@@ -196,7 +190,6 @@ function render() {
     $('connect').disabled = busy || loadCount > 0;
     $('refresh').hidden = !connected;
     $('refresh').disabled = syncing;
-    $('activeLabel').textContent = discoveryMode === 'lists' ? 'LISTAS ACTIVAS' : 'FUENTE ACTIVA';
     $('syncNotice').hidden = !syncing && !syncError;
     $('syncText').textContent = syncing ? 'Sincronizando Trakt… Podés usar el catálogo público sin el filtro de vistos.' : syncError;
     $('retrySync').hidden = syncing || !connected;
@@ -230,6 +223,7 @@ function render() {
     MatineExperience.loading(busy || loadCount > 0);
     MatineExperience.member({profile,connected,demo,stats:nationalData});
     MatineVideoclub.refresh();
+    applyGuestUI();
 }
 function historyRender() { persistHistory(); const h = $('history'); h.replaceChildren(); if (!history.length)
     h.textContent = 'Todavía no hay sorteos.';
@@ -661,6 +655,7 @@ $('connect').addEventListener('click', async () => { if (busy || loadCount || $(
         catch { }
         initDemo();
         demo = false;
+        restoreGuestPrefs();
         sources = [];
         watched.clear();
         resumeItems = [];
@@ -1233,6 +1228,7 @@ function renderProviders() { if (activeGroup?.kind === 'platform')
     shelfCard(g, 'platformShelf', true); $('providerCount').textContent = matches.length + ' plataformas'; $('moreProviders').hidden = !!q || matches.length <= 12; $('moreProviders').textContent = providerExpanded ? 'Ver menos' : 'Ver todas (' + matches.length + ')'; }
 async function loadFeatured() { if (!tmdbConfigured) {
     $('browseStatus').textContent = 'Demo: selecciones de ejemplo.';
+    MatineOnboarding.ready();
     return;
 } $('platformShelf').replaceChildren(); $('shelfStatus').textContent = 'Descubrí nuevas historias.'; await Promise.all([browse(true), api('/api/providers').then(d => { providers = d.items; renderProviders(); renderSubscriptions(); if (d.warning)
         $('providerCount').textContent += ' · ' + d.warning; }).catch(e => { $('providerCount').textContent = 'No se pudo cargar el directorio: ' + e.message; })]); }
@@ -1319,10 +1315,11 @@ function persistHistory() { if (savedHistoryKey && connected && profile) {
 function savePrefs() { if (prefKey && connected && profile) {
     store(prefKey, preferenceData());
     queueCloud();
-} $('prefStatus').textContent = prefKey ? 'Preferencias guardadas para esta cuenta en este navegador.' : 'Preferencias temporales: conectá Trakt para guardarlas.'; }
+} else if (!connected && !demo) store('matine:guest-prefs', preferenceData());
+$('prefStatus').textContent = prefKey ? 'Preferencias guardadas para esta cuenta en este navegador.' : 'Preferencias guardadas en este navegador.'; }
 function updatePreferenceControls() { $('quickPreset').disabled = busy || loadCount > 0; const allowed = broadMode() && subscriptionIds.size > 0; $('subOnly').disabled = !allowed; $('subOnly').checked = allowed && onlyPreferred; $('subFilterHint').textContent = !subscriptionIds.size ? 'Elegí servicios en Mi espacio' : !broadMode() ? 'Disponible en Explorar (catálogo general)' : subscriptionIds.size + ' servicios seleccionados · Argentina'; updateRoomControls(); }
 function renderSubscriptions() { const box = $('subscriptionList'); if (!box)
-    return; box.replaceChildren(); $('prefAccount').textContent = profile ? 'Preferencias de @' + profile.username + ' en este navegador.' : 'Preferencias temporales hasta conectar Trakt.'; const list = typeof providers !== 'undefined' && providers.length ? providers : ShuffleGroups.filter(x => x.kind === 'platform').map(x => ({ ...x, id: String(x.provider) })); const q = searchText($('subscriptionQuery').value); const matches = list.filter(p => (!$('subscriptionSelected').checked || subscriptionIds.has(String(p.id))) && searchText(p.name).includes(q)); $('subscriptionCount').textContent = subscriptionIds.size + ' seleccionadas · ' + matches.length + ' resultados'; for (const p of matches) {
+    return; box.replaceChildren(); $('prefAccount').textContent = profile ? 'Preferencias de @' + profile.username + ' en este navegador.' : 'Preferencias de este navegador.'; const list = typeof providers !== 'undefined' && providers.length ? providers : ShuffleGroups.filter(x => x.kind === 'platform').map(x => ({ ...x, id: String(x.provider) })); const q = searchText($('subscriptionQuery').value); const matches = list.filter(p => (!$('subscriptionSelected').checked || subscriptionIds.has(String(p.id))) && searchText(p.name).includes(q)); $('subscriptionCount').textContent = subscriptionIds.size + ' seleccionadas · ' + matches.length + ' resultados'; for (const p of matches) {
     const label = elem('label', 'subscription-option');
     const c = elem('input');
     c.type = 'checkbox';
@@ -1734,19 +1731,24 @@ function renderNational() {
     const bar = $('nationalProgress');
     const hint = $('nationalHint');
     const hasComparison = progress.remaining !== null && $('nationalMode').value === 'national';
-    $('nationalCount').textContent = hasComparison ? '≈ ' + format(progress.remaining) : total !== null ? format(total) : count !== null ? format(count) : 'Cine por descubrir';
-    $('nationalRemainingLabel').textContent = hasComparison ? 'candidatos por descubrir (estimación)' : total !== null ? 'candidatos antes de verificar' : count !== null ? 'películas vistas' : '';
+    $('nationalProgressHeading').textContent = connected ? 'TU RECORRIDO' : 'EL CATÁLOGO';
+    $('nationalCount').textContent = total !== null ? format(total) : nationalCatalogueErrors.has(nationalCountry) ? 'No disponible' : 'Por descubrir';
+    $('nationalRemainingLabel').textContent = total !== null ? 'películas registradas en TMDB · estimación' : nationalCatalogueErrors.has(nationalCountry) ? 'No pudimos consultar el catálogo. Reintentá.' : tmdbConfigured ? 'Consultando el catálogo…' : 'Catálogo no disponible';
     bar.hidden = !hasComparison || total === 0;
     bar.max = total > 0 ? total : 1;
     bar.value = hasComparison ? Math.min(count, total) : 0;
     $('nationalSeen').textContent = count === null ? '' : format(count) + ' vistas';
-    $('nationalTotal').textContent = total === null ? '' : format(total) + ' candidatos TMDB';
+    $('nationalTotal').textContent = hasComparison ? '≈ ' + format(progress.remaining) + ' por descubrir' : '';
     $('nationalMilestone').textContent = localExample ? 'Demo · cifras ficticias' : !connected ? 'Conectá Trakt para conocer tu avance.' : count === null ? 'Tu historial todavía no está disponible.' : total === null ? (nationalCatalogueErrors.has(nationalCountry) ? 'No pudimos consultar el catálogo. Reintentá.' : 'Consultando el catálogo…') : progress.remaining === 0 ? 'El catálogo sigue creciendo.' : '';
     hint.hidden = !hasComparison;
     hint.textContent = 'Estimación · catálogo TMDB sin verificar + país de Trakt';
     hint.title = 'Los catálogos pueden diferir por coproducciones o datos faltantes.';
     $('nationalRefresh').disabled = nationalBusy || (!connected && !tmdbConfigured);
-    $('nationalRefresh').textContent = 'Actualizar';
+    $('openNationalActivity').hidden = !connected;
+    $('nationalUnseen').disabled = !connected && !demo;
+    $('nationalUnseen').title = !connected && !demo ? 'Conectá Trakt para excluir vistas' : '';
+    if (!connected && !demo) $('nationalUnseen').checked = false;
+    $('nationalRefresh').textContent = connected ? 'Actualizar progreso' : 'Actualizar catálogo';
     $('nationalDraw').textContent = nationalBusy ? 'Buscando…' : nationalLast ? 'Otra película' : 'Descubrir una película';
     renderNationalWatched();
     $('nationalDraw').disabled = nationalBusy || !demo && !tmdbConfigured;
@@ -1760,6 +1762,7 @@ for (const c of [...countryCodes].sort((a, b) => countryName(a).localeCompare(co
 setNationalPrefs({});
 enhanceSearchSelect('nationalCountry', 'Buscar país');
 $('activityCountry').onchange=()=>{ $('nationalCountry').value=$('activityCountry').value; $('nationalCountry').dispatchEvent(new Event('change')); loadNationalPreview(true); };
+$('activityNationalLink').onclick=()=>{goView('roulette');$('nationalCinema').scrollIntoView({block:'start'});};
 $('openNationalActivity').onclick=()=>{goView('mySpace');MatineGuide.selectProfile('activity');$('countryActivity').open=true;$('countryActivity').scrollIntoView({block:'start'});loadNationalPreview(true);};
 $('nationalMode').onchange = () => { nationalTotals.delete(nationalCountry); $('nationalCountry').dispatchEvent(new Event('change')); };
 $('nationalCountry').onchange = () => { nationalCountry = $('nationalCountry').value; nationalRun++; nationalBusy = false; nationalLast = null; nationalDrawn.clear(); $('nationalResult').hidden = true; $('nationalResult').replaceChildren(); $('nationalStatus').textContent = ''; savePrefs(); renderNational(); resetNationalLibrary(); };
@@ -2087,7 +2090,7 @@ for (const a of document.querySelectorAll('[data-view-link]'))
 MatineExperience.mount();
 MatineVideoclub.mount(()=>({connected,demo,account:prefKey,ready:listsReady,items:(sources.find(s=>s.kind==='watchlist'||s.id==='demo-w')?.items||[]),stats:nationalData,genres:genreNames,artAvailable:tmdbConfigured&&!demo}),openTitleDetail,goView,items=>api('/api/agenda-art',{method:'POST',body:JSON.stringify({items})}));
 MatineGuide.mountGuide(goView);
-MatineOnboarding.mount(goView);
+MatineOnboarding.mount({connect:()=> $('connect').click(), account:()=>({connected,configured,demo}), setOnly:v=>{onlyPreferred=v&&subscriptionIds.size>0;savePrefs();render();}, getOnly:()=>onlyPreferred, goView});
 window.addEventListener('hashchange', () => goView(location.hash.slice(1), { updateHash: false }));
 goView(location.hash.slice(1), { scroll: false, updateHash: false });
 const warningLabels = ['Muerte o daño a animales', 'Suicidio', 'Autolesiones', 'Violencia sexual', 'Violencia doméstica', 'Maltrato infantil', 'Muerte de un menor', 'Duelo o pérdida', 'Violencia gráfica o tortura', 'Trastornos de la conducta alimentaria', 'Consumo problemático de sustancias', 'Discriminación', 'Pérdida gestacional', 'Luces intermitentes'];
@@ -2255,7 +2258,7 @@ let natPreviewRun = 0, natPreviewCountry = "", natLibraryRun = 0, natLibraryPage
 const natPersons = new Map();
 function renderNationalWatched() {
     const box = $('nationalWatched'), row = $('nationalWatchedRow');
-    if (!box || !nationalData?.countryFilms) { if(box) {box.hidden=true; row.replaceChildren(); delete row.dataset.key;} return; }
+    if (!box || !connected || !nationalData?.countryFilms) { if(box) {box.hidden=true; row.replaceChildren(); delete row.dataset.key;} return; }
     const films = nationalData.countryFilms[nationalCountry] || [];
     const key = nationalCountry + ':' + JSON.stringify(films.map(x => x.id));
     box.hidden = false;
@@ -2433,6 +2436,7 @@ ShuffleCinema.init({ api, card: nationalCard, configured: () => tmdbConfigured, 
 (async () => { applyTheme(readStore('random-media-guest-theme', 'tinto')); initDemo(); renderBlocked(); sourceRender(); resultRender(); render(); if (location.protocol === 'file:' || document.documentElement.dataset.standalone === 'true') {
     await chooseMode('popular');
     $('browseStatus').textContent = 'Demo: selecciones de ejemplo.';
+    MatineOnboarding.ready();
     return;
 } try {
     const s = await api('/api/status');
@@ -2448,6 +2452,7 @@ ShuffleCinema.init({ api, card: nationalCard, configured: () => tmdbConfigured, 
         closeGroup();
         demo = false;
         connected = !!s.connected;
+        if (!connected) restoreGuestPrefs();
         historyReady = false;
         sources = [];
         watched.clear();
@@ -2485,7 +2490,11 @@ ShuffleCinema.init({ api, card: nationalCard, configured: () => tmdbConfigured, 
     }
     if (authError)
         notice(authError);
+    MatineOnboarding.ready();
 }
 catch (e) {
     notice('No se pudo consultar el servidor: ' + e.message + ' · Los datos de ejemplo no son tu cuenta.');
 } })();
+
+function restoreGuestPrefs(){const p=readStore('matine:guest-prefs',{}); subscriptionIds=new Set((Array.isArray(p.subs)?p.subs:[]).filter(x=>/^\d+$/.test(String(x))).map(String).slice(0,20)); onlyPreferred=!!p.only&&subscriptionIds.size>0; excludedCountries=new Set((Array.isArray(p.countries)?p.countries:[]).filter(c=>countryCodes.includes(c))); setWarningPrefs(p); blockedMedia=validBlocked(p.blocked); $('completeOnly').checked=!!p.complete; applyTheme(p.theme||readStore('random-media-guest-theme','tinto')); renderCountries();renderBlocked();renderSubscriptions();}
+function applyGuestUI(){const guest=!connected&&!demo; document.documentElement.classList.toggle('guest-mode',guest);for(const e of document.querySelectorAll('[data-trakt-only]'))e.hidden=guest;for(const id of ['guestActivity','guestClub','guestLibrary'])$(id).hidden=!guest;for(const e of document.querySelectorAll('[data-guest-connect]')){e.disabled=!configured||$('connect').disabled;e.title=!configured?'Conexión con Trakt no disponible':'';e.onclick=()=>$('connect').click();}for(const mode of ['lists','resume']){const b=document.querySelector('[data-mode="'+mode+'"]');if(b){b.disabled=guest||busy||loadCount>0;b.title=guest?'Conectá Trakt para usar esta opción':'';}const o=[...$('mobileSource').options].find(x=>x.value===mode);if(o)o.disabled=guest;}for(const v of ['forgotten','recommended']){const o=[...$('quickPreset').options].find(x=>x.value===v);if(o)o.disabled=guest;}for(const id of ['unseen','nationalUnseen','seasonUnseen','groupUnseen']){const e=$(id);if(guest){e.checked=false;e.disabled=true;}const label=e.closest('label');if(label){label.classList.toggle('requires-trakt',guest);label.title=guest?'Conectá Trakt para excluir títulos vistos':'';}}if(guest){$('nextGroup').hidden=true;$('historyStatus').textContent='';}if(typeof MatineOnboarding!=='undefined')MatineOnboarding.updateAccount();}

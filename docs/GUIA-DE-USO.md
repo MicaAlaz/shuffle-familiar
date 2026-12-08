@@ -61,3 +61,7 @@ La entrada simbólica no se superpone a la ficha: se conserva en el álbum de Mi
 - Mi actividad: carnet, marquesina, estadísticas, agenda y resumen anual.
 - Configuración: plataformas, contenido a evitar, apariencia, sincronización, respaldo y ayuda.
 Las portadas de Trakt se recuperan mediante la ruta interna de imágenes; si faltan, Matiné consulta TMDB para los títulos visibles con identificador disponible. Si no se puede recuperar la portada, se muestra un estado explícito.
+
+## Bienvenida y modo invitado (1.16.1)
+Al preparar Matiné, elegí plataformas, apariencia y preferencias directamente en el diálogo, sin navegar por las pantallas. Las modificaciones se aplican al momento; al terminar podés sortear o conectar Trakt. Volvé a abrirlo en Mi espacio → Configuración → Recorrido de bienvenida. Sin cuenta, las preferencias se guardan en este navegador.
+El catálogo por país muestra la cantidad estimada de películas registradas en TMDB sin iniciar sesión; con Trakt conectado también muestra el progreso aproximado. Los recuentos de TMDB son previos a la verificación individual de producciones y pueden incluir discrepancias con Trakt. El detalle de vistas queda en Mi actividad. Los controles que requieren historial o cuenta están deshabilitados u ocultos; el catálogo público y el álbum local siguen disponibles.
