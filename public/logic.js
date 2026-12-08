@@ -20,5 +20,8 @@ function collectionPick(items,previous,random=Math.random){
 }
 function sagaProgress(items,watched,verified){const rows=unique([{name:'saga',items}]);const seen=verified?rows.filter(x=>hasSeen(x,watched)).length:null;return {total:rows.length,seen,pending:verified?rows.length-seen:null,state:!verified?'unknown':seen===0?'new':seen===rows.length?'complete':'continue',next:verified?nextUnseen(rows,watched):null};}
 function sagaCandidates(groups,mode,watched,verified){if(!verified&&mode!=='any')return [];return groups.map(g=>({...g,progress:sagaProgress(g.items,watched,verified)})).filter(g=>g.progress.total>=2&&g.progress.state!=='complete'&&(mode==='any'||g.progress.state===mode));}
-global.ShuffleLogic={verifiedMetadata,sagaProgress,sagaCandidates,collectionCandidates,collectionPick,key,unique,candidates,resumeCandidates,nextUnseen,pick,hasSeen,identity};
+function mergeSagaPool(existing,incoming,max=300){const map=new Map(existing.map(g=>[String(g.id),g]));for(const g of incoming||[])if(g?.id&&Array.isArray(g.items)&&g.items.length>=2)map.set(String(g.id),g);return [...map.values()].slice(-max);}
+function pushPrevious(stack,item,max=20){return [...stack,item].slice(-max);}
+function nationalPreferences(p,codes){return {country:codes.includes(p.nationalCountry)?p.nationalCountry:'AR',goal:Number.isInteger(p.nationalGoal)&&p.nationalGoal>=1&&p.nationalGoal<=10000?p.nationalGoal:50};}
+global.ShuffleLogic={mergeSagaPool,pushPrevious,nationalPreferences,verifiedMetadata,sagaProgress,sagaCandidates,collectionCandidates,collectionPick,key,unique,candidates,resumeCandidates,nextUnseen,pick,hasSeen,identity};
 })(typeof globalThis!=='undefined'?globalThis:this);

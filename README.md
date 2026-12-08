@@ -1,6 +1,6 @@
-> **Shuffle 9.1:** ver [NUEVO-9.md](NUEVO-9.md) para los cambios, PostgreSQL opcional y límites vigentes. Esta guía conserva instrucciones de versiones anteriores.
+> **Shuffle 9.2:** ver [NUEVO-9.md](NUEVO-9.md) para los cambios, PostgreSQL opcional y límites vigentes. Esta guía conserva instrucciones de versiones anteriores.
 
-# Shuffle Familiar 8.0 (0.9.1)
+# Shuffle Familiar 8.0 (0.9.2)
 
 Aplicación familiar Node.js sin dependencias npm, con Trakt OAuth PKCE y TMDB. No reproduce contenido.
 

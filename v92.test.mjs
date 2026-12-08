@@ -1,0 +1,11 @@
+import {readFile} from 'node:fs/promises';
+import vm from 'node:vm';
+import test from 'node:test';
+import assert from 'node:assert/strict';
+const ctx=vm.createContext({});vm.runInContext(await readFile('public/logic.js','utf8'),ctx);const L=ctx.ShuffleLogic;
+const item=id=>({type:'movie',id,tmdb:id});const group=(id,ids)=>({id,items:ids.map(item)});
+test('accumulated saga pool survives empty response and deduplicates new entries',()=>{const first=L.mergeSagaPool([],[group(1,[1,2]),group(2,[3,4])]);const next=L.mergeSagaPool(first,[group('1',[1,2,5]),group(3,[5])]);assert.equal(next.length,2);assert.equal(next[0].items.length,3);assert.equal(L.mergeSagaPool(next,[]).length,2);});
+test('saga pool filters completed and distinguishes new vs started',()=>{const rows=[group(1,[1,2]),group(2,[3,4]),group(3,[5,6])];const seen=new Set(['movie:tmdb-1','movie:tmdb-3','movie:tmdb-4']);assert.deepEqual(Array.from(L.sagaCandidates(rows,'continue',seen,true),x=>x.id),[1]);assert.deepEqual(Array.from(L.sagaCandidates(rows,'new',seen,true),x=>x.id),[3]);});
+test('previous titles preserve full snapshot and cap memory',()=>{const a={...item(1),overview:'test'};const s=L.pushPrevious([],a);assert.equal(s[0].overview,'test');assert.equal(L.pushPrevious(s,item(2),1)[0].id,2);});
+test('national country and target validated with sane defaults',()=>{assert.equal(L.nationalPreferences({nationalCountry:'JP',nationalGoal:125},['AR','JP']).country,'JP');assert.equal(L.nationalPreferences({nationalCountry:'JP',nationalGoal:125},['AR','JP']).goal,125);assert.equal(L.nationalPreferences({nationalCountry:'XX',nationalGoal:0},['AR','JP']).goal,50);});
+test('national catalogue uses country of origin not streaming region',async()=>{const src=await readFile('server.mjs','utf8');const part=src.slice(src.indexOf('async function nationalCatalogue'),src.indexOf('async function discoverSagas'));const calls=[];const c=vm.createContext({tmdb:async(path,params)=>{calls.push(params);return {total_pages:3,results:[{id:1}]};},released:()=>true,tmdbRow:x=>x,fail:m=>Error(m)});vm.runInContext(part,c);const d=await c.nationalCatalogue(new URL('http://local/?country=AR'),()=>0.9);assert.equal(d.items.length,1);assert.equal(calls[0].with_origin_country,'AR');assert.equal(calls[1].page,'3');await assert.rejects(c.nationalCatalogue(new URL('http://local/?country=BAD')));});
