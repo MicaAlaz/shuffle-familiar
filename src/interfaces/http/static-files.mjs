@@ -4,6 +4,8 @@ const root = fileURLToPath(new URL('../../../public/', import.meta.url));
 const files = Object.assign(Object.create(null), {
   "/": "index.html",
   "/cinema-experience.js": "js/ui/cinema-experience.js",
+  "/onboarding.js": "js/ui/onboarding.js",
+  "/privacidad.html": "privacidad.html",
   "/videoclub.js": "js/ui/videoclub.js",
   "/videoclub.css": "styles/videoclub.css",
   "/cinema-experience.css": "styles/cinema-experience.css",

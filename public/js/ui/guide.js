@@ -16,16 +16,14 @@
   function markTheme(container,id) { for(const button of container.querySelectorAll('[data-theme-choice]')) { const active=button.dataset.themeChoice===id; button.setAttribute('aria-pressed',String(active)); button.querySelector('.theme-selected').hidden=!active; } }
   function selectProfile(id){for(const section of document.querySelectorAll('[data-profile-section]'))section.hidden=section.dataset.profileSection!==id;for(const b of document.querySelectorAll('[data-profile-tab]'))b.setAttribute('aria-pressed',String(b.dataset.profileTab===id));g.MatineVideoclub?.refresh();}
   function revealProfile(target){const section=target?.closest('[data-profile-section]');if(section)selectProfile(section.dataset.profileSection);for(let parent=target?.parentElement;parent;parent=parent.parentElement)if(parent.tagName==='DETAILS')parent.open=true;}
+  function openTarget(id){const target=document.getElementById(id||'');if(!target)return false;revealProfile(target);if(target.tagName==='DETAILS')target.open=true;
+    if(id==='guideFilters'){g.MatineRefinement?.reveal(id);const toggle=document.getElementById('toggleFilters');if(toggle&&toggle.getAttribute('aria-expanded')!=='true')toggle.click();}
+    if(id==='guideInstall'){const instructions=document.getElementById('installInstructions');if(instructions?.hidden)document.getElementById('installHelp')?.click();}
+    requestAnimationFrame(()=>{target.scrollIntoView({block:'start',behavior:'instant'});target.focus({preventScroll:true});});return true;
+  }
   function mountGuide(goView) {
     for(const b of document.querySelectorAll('[data-profile-tab]'))b.addEventListener('click',()=>selectProfile(b.dataset.profileTab));
-    for(const link of document.querySelectorAll('[data-guide-view]')) link.addEventListener('click',e=>{
-      e.preventDefault(); goView(link.dataset.guideView);
-      const target=document.getElementById(link.dataset.guideTarget||''); if(!target)return;
-      revealProfile(target);if(target.tagName==='DETAILS')target.open=true;
-      if(target.id==='guideFilters'){const toggle=document.getElementById('toggleFilters');if(toggle.getAttribute('aria-expanded')!=='true')toggle.click();}
-      if(target.id==='guideInstall'){const instructions=document.getElementById('installInstructions');if(instructions.hidden)document.getElementById('installHelp').click();}
-      requestAnimationFrame(()=>{target.scrollIntoView({block:'start',behavior:'instant'});target.focus({preventScroll:true});});
-    });
+    for(const link of document.querySelectorAll('[data-guide-view]'))link.addEventListener('click',e=>{e.preventDefault();goView(link.dataset.guideView);openTarget(link.dataset.guideTarget);});
   }
-  g.MatineGuide={mountThemes,markTheme,mountGuide,selectProfile,revealProfile};
+  g.MatineGuide={mountThemes,markTheme,mountGuide,selectProfile,revealProfile,openTarget};
 })(globalThis);

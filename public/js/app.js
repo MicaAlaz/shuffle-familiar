@@ -1693,7 +1693,7 @@ finally {
 } }
 $('cloudRetry').onclick = () => loadCloud(true);
 function clearExtras() { mainDrawn.clear(); $('nationalMode').value='national'; RandomSeasonal.resetAccount(); setWarningPrefs({}); clearNewAccount(); if (typeof clearTitleSearch === 'function')
-    clearTitleSearch(); $('passport').hidden = true; $('passportStamps').replaceChildren(); nationalAutoAccount = ''; nationalRun++; nationalBusy = false; nationalData = null; MatineExperience.member({profile:null,connected:false,demo:false,stats:null}); resetNationalLibrary(); nationalLast = null; nationalDrawn.clear(); setNationalPrefs({}); $('nationalStatus').textContent = ''; $('nationalResult').hidden = true; $('nationalResult').replaceChildren(); for (const id of ['insights', 'challengeList', 'agendaList', 'matchList'])
+    clearTitleSearch(); $('passport').hidden = true; $('passportStamps').replaceChildren(); nationalAutoAccount = ''; nationalRun++; nationalBusy = false; nationalData = null; $('activityCountryStatus').textContent=''; MatineExperience.member({profile:null,connected:false,demo:false,stats:null}); resetNationalLibrary(); nationalLast = null; nationalDrawn.clear(); setNationalPrefs({}); $('nationalStatus').textContent = ''; $('nationalResult').hidden = true; $('nationalResult').replaceChildren(); for (const id of ['insights', 'challengeList', 'agendaList', 'matchList'])
     $(id).replaceChildren(); for (const id of ['insightsStatus', 'agendaStatus', 'matchStatus'])
     $(id).textContent = ''; $('matchDraw').hidden = true; }
 function metric(box, label, value) { RandomPresentation.metric(box, label, value); }
@@ -1715,6 +1715,7 @@ function renderNational() {
         $('nationalUnseen').checked = connected;
     }
     const ar = nationalCountry === 'AR';
+    $('activityCountry').value = nationalCountry;
     const localExample = demo && location.protocol === 'file:' && nationalCountry === 'AR';
     const count = localExample ? 100 : connected && nationalData ? Number(nationalData.countries?.[nationalCountry] || 0) : null;
     const total = localExample ? 9100 : nationalTotals.get(nationalCountry) ?? null;
@@ -1755,26 +1756,28 @@ function renderNational() {
     }
 }
 for (const c of [...countryCodes].sort((a, b) => countryName(a).localeCompare(countryName(b), 'es')))
-    $('nationalCountry').append(new Option(countryName(c), c));
+    { $('nationalCountry').append(new Option(countryName(c), c)); $('activityCountry').append(new Option(countryName(c), c)); }
 setNationalPrefs({});
 enhanceSearchSelect('nationalCountry', 'Buscar país');
+$('activityCountry').onchange=()=>{ $('nationalCountry').value=$('activityCountry').value; $('nationalCountry').dispatchEvent(new Event('change')); loadNationalPreview(true); };
+$('openNationalActivity').onclick=()=>{goView('mySpace');MatineGuide.selectProfile('activity');$('countryActivity').open=true;$('countryActivity').scrollIntoView({block:'start'});loadNationalPreview(true);};
 $('nationalMode').onchange = () => { nationalTotals.delete(nationalCountry); $('nationalCountry').dispatchEvent(new Event('change')); };
 $('nationalCountry').onchange = () => { nationalCountry = $('nationalCountry').value; nationalRun++; nationalBusy = false; nationalLast = null; nationalDrawn.clear(); $('nationalResult').hidden = true; $('nationalResult').replaceChildren(); $('nationalStatus').textContent = ''; savePrefs(); renderNational(); resetNationalLibrary(); };
 $('nationalRefresh').onclick = async () => {
     if (nationalBusy) return;
     natPreviewCountry = '';
-    await loadNationalPreview();
-    if (!connected || nationalBusy) return; const run = ++nationalRun, key = prefKey; nationalBusy = true; renderNational(); $('nationalStatus').textContent = 'Consultando historial…'; try {
+    await loadNationalPreview(true);
+    if (!connected || nationalBusy) return; const run = ++nationalRun, key = prefKey; nationalBusy = true; renderNational(); $('activityCountryStatus').textContent = 'Consultando historial…'; try {
     const d = await api('/api/insights');
     if (run !== nationalRun || key !== prefKey || !connected)
         return;
     nationalData = d;
     MatineExperience.member({profile,connected,demo,stats:d}); MatineVideoclub.refresh();
-    $('nationalStatus').textContent = '';
+    $('activityCountryStatus').textContent = '';
 }
 catch (e) {
     if (run === nationalRun)
-        $('nationalStatus').textContent = e.message;
+        $('activityCountryStatus').textContent = e.message;
 }
 finally {
     if (run === nationalRun) {
@@ -2084,6 +2087,7 @@ for (const a of document.querySelectorAll('[data-view-link]'))
 MatineExperience.mount();
 MatineVideoclub.mount(()=>({connected,demo,account:prefKey,ready:listsReady,items:(sources.find(s=>s.kind==='watchlist'||s.id==='demo-w')?.items||[]),stats:nationalData,genres:genreNames,artAvailable:tmdbConfigured&&!demo}),openTitleDetail,goView,items=>api('/api/agenda-art',{method:'POST',body:JSON.stringify({items})}));
 MatineGuide.mountGuide(goView);
+MatineOnboarding.mount(goView);
 window.addEventListener('hashchange', () => goView(location.hash.slice(1), { updateHash: false }));
 goView(location.hash.slice(1), { scroll: false, updateHash: false });
 const warningLabels = ['Muerte o daño a animales', 'Suicidio', 'Autolesiones', 'Violencia sexual', 'Violencia doméstica', 'Maltrato infantil', 'Muerte de un menor', 'Duelo o pérdida', 'Violencia gráfica o tortura', 'Trastornos de la conducta alimentaria', 'Consumo problemático de sustancias', 'Discriminación', 'Pérdida gestacional', 'Luces intermitentes'];
@@ -2267,7 +2271,7 @@ function renderNationalWatched() {
     $('nationalWatchedMore').onclick = () => { limit += 12; paint(); }; paint();
 }
 function nationalCard(x) { const verified = connected && historyReady || demo; return MatineUI.mediaCard(x,{state:verified?(L.hasSeen(x,watched)?(x.type==='show'?'✓ Empezada / vista':'✓ Vista'):'Pendiente'):'',open:openTitleDetail}); }
-async function loadNationalPreview() { if (!tmdbConfigured || demo || $('nationalCinema').hidden || natPreviewCountry === nationalCountry)
+async function loadNationalPreview(force = false) { if (!tmdbConfigured || demo || (!force && $('nationalCinema').hidden) || natPreviewCountry === nationalCountry)
     return; const country = nationalCountry, run = ++natPreviewRun; natPreviewCountry = country; try {
     const d = await api('/api/national?' + new URLSearchParams({ country, mode:$('nationalMode').value, page: '1' }));
     if (run !== natPreviewRun || country !== nationalCountry)
