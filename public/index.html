@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <meta name="color-scheme" content="dark" />
-  <title>Shuffle — ¿Qué vemos hoy?</title>
+  <meta name="theme-color" content="#101525"/><link rel="manifest" href="/manifest.webmanifest"/><link rel="apple-touch-icon" href="/icon-192.png"/><title>Shuffle — ¿Qué vemos hoy?</title>
   <link rel="stylesheet" href="style.css" />
   <script defer src="logic.js"></script>
   <script defer src="groups.js"></script>
@@ -18,8 +18,8 @@
     </a>
     <nav class="topnav" aria-label="Navegación">
       <a href="#roulette">Shuffle</a>
-      <a href="#roulette" data-list-nav>Mis listas</a>
-      <a href="#collections">Explorar</a>
+      <a href="#mySpace">Mi espacio</a>
+      <a href="#collections">Explorar</a><a href="#together">Juntas</a>
     </nav>
     <div class="headright">
       <div class="account"><span class="status" id="mode"><i></i> Modo demo</span><a id="profileLink" hidden target="_blank" rel="noopener noreferrer"></a></div>
@@ -50,6 +50,7 @@
         <button class="discovery" data-mode="oscars" aria-pressed="false"><span class="dicon">🏆</span><strong>Oscar 2026</strong><small>Películas nominadas</small></button>
         <button class="discovery" data-mode="emmys" aria-pressed="false"><span class="dicon">✦</span><strong>Emmy 2026</strong><small>Series nominadas</small></button>
       </div>
+      <div class="quick-discovery"><label for="quickPreset">¿Qué tenés ganas de ver?</label><select id="quickPreset"><option value="">Elegí una idea (opcional)</option><option value="gems">Joyitas escondidas</option><option value="classics">Clásicos que te faltan</option><option value="nostalgia">Nostalgia · años 90 y 2000</option><option value="comedy">Quiero reírme</option><option value="drama">Quiero emocionarme</option><option value="horror">Quiero pasar miedo</option><option value="mystery">Quiero pensar · misterio</option><option value="family">Algo liviano · familiar</option><option value="short">Tengo poco tiempo · hasta 90 min</option><option value="forgotten">Pendientes olvidados · 6 meses</option><option value="recommended">Para vos · recomendaciones de Trakt</option></select><span id="presetNote" class="tiny muted" role="status"></span></div>
     </section>
 
     <div class="layout">
@@ -155,6 +156,8 @@
               </select>
             </div>
           </div>
+          <label class="toggleline"><span><strong>Solo fichas completas</strong><small>Con póster y sinopsis</small></span><input id="completeOnly" type="checkbox"/><span class="switch" aria-hidden="true"></span></label>
+          <label class="toggleline"><span><strong>Solo mis plataformas</strong><small id="subFilterHint">Configurá tus servicios en Mi espacio</small></span><input id="subOnly" type="checkbox"/><span class="switch" aria-hidden="true"></span></label>
           <div class="footfilter">
             <span id="excludedCount">0 descartados</span>
             <button class="textbutton" id="reset">Restablecer</button>
@@ -239,10 +242,12 @@
           </div>
         </div>
         <div id="groupList" class="group-list" aria-live="polite"></div>
-        <div class="group-actions"><button class="secondary" id="moreTitles" hidden>Cargar más títulos</button></div>
+        <div class="group-actions"><button class="secondary" id="moreTitles" hidden>Cargar más títulos</button><button class="secondary" id="pauseScan" hidden>Pausar búsqueda</button><button class="secondary" id="retryScan" hidden>Reintentar pendientes</button></div><p id="platformProgress" class="small muted" role="status" hidden></p><details id="marathonPlan" hidden><summary>Planificar maratón</summary><label for="marathonRate">Películas por día</label><select id="marathonRate"><option value="1">1</option><option value="2">2</option><option value="3">3</option></select><div id="marathonDays"></div></details>
       </section>
     </section>
 
+    <section id="mySpace" class="panel space-panel"><div class="section-intro"><div><span class="eyebrow">TU PERFIL</span><h2>Mi espacio</h2><p id="prefAccount" class="small muted">Preferencias de este navegador.</p></div><button id="goLists" class="secondary">Ir a mis listas ↗</button></div><h3>Mis plataformas</h3><p class="small muted">Marcá los servicios que usás. El filtro de Shuffle los combina (Argentina).</p><div id="subscriptionList" class="subscription-list"></div><p id="prefStatus" class="small muted" role="status"></p><div class="space-actions"><button id="installApp" class="secondary" hidden>Instalar Shuffle</button><button id="installHelp" class="textbutton">Cómo instalar en mi celular</button></div><p id="installInstructions" hidden class="small muted">Android: menú del navegador → Instalar aplicación o Agregar a pantalla principal. iPhone: Safari → Compartir → Agregar a pantalla de inicio. La aplicación necesita internet.</p></section>
+    <section id="together" class="panel space-panel"><span class="eyebrow">DOS HISTORIALES, UNA PELÍCULA</span><h2>¿Qué vemos juntas?</h2><p class="small muted">Modo privado: compartí un código temporal con otra cuenta conectada. Solo se sortean títulos que ninguna haya visto. Al crear o unirte autorizás usar una copia temporal del historial para comparar candidatos, no para mostrarla a la otra persona. Las salas vencen a los 30 minutos.</p><div class="together-actions"><button id="createRoom" class="secondary">Crear sala</button><input id="roomCode" aria-label="Código de sala" placeholder="Código de sala" maxlength="16" autocomplete="off"/><button id="joinRoom" class="secondary">Unirme</button><button id="leaveRoom" class="textbutton" hidden>Salir</button></div><p id="roomStatus" class="small" role="status">Conectá Trakt y sincronizá tu historial para comenzar.</p><button id="drawTogether" class="primary" disabled>⚄ Sortear para las dos</button><div id="togetherResult" class="group-list"></div></section>
     <section class="candidate-section" id="candidates">
       <div class="poolhead">
         <div>
@@ -280,8 +285,8 @@
 
   <nav class="mobile-nav" aria-label="Navegación móvil">
     <a href="#roulette"><span aria-hidden="true">🎲</span>Shuffle</a>
-    <a href="#roulette" data-list-nav><span aria-hidden="true">▤</span>Listas</a>
-    <a href="#collections"><span aria-hidden="true">▦</span>Explorar</a>
+    <a href="#mySpace"><span aria-hidden="true">▤</span>Mi espacio</a>
+    <a href="#collections"><span aria-hidden="true">▦</span>Explorar</a><a href="#together"><span aria-hidden="true">♡</span>Juntas</a>
   </nav>
 </body>
 </html>

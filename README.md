@@ -1,4 +1,4 @@
-# Shuffle Familiar 7.0 (0.7.2)
+# Shuffle Familiar 8.0 (0.8.0)
 
 Aplicación familiar Node.js sin dependencias npm, con Trakt OAuth PKCE y TMDB. No reproduce contenido.
 
@@ -24,3 +24,12 @@ Cada colección mantiene su propia selección y filtro de vistos. El botón Sigu
 
 ## Novedades 7.2
 Explorar toma hasta tres páginas por tipo (máximo teórico 120 antes de filtros, deduplicación y páginas incompletas), con fechas y páginas variables. No es un muestreo uniforme del catálogo. El contador lúdico no es un total; el detalle En el bombo mantiene el número real. Descubrir colección usa hasta 16 películas vistas elegidas como semillas y una muestra pública, consulta sagas TMDB y distingue nuevas, pendientes y completadas según los IDs disponibles. Sin historial verificado permite sugerencias generales, sin atribuir progreso. Las recomendaciones son acotadas, no exhaustivas.
+
+## Novedades 8.0
+- Plataformas personales: revisión progresiva de guardados en tandas de 8; se muestra cada coincidencia sin esperar a terminar. Se consulta la ficha TMDB con disponibilidad AR e imágenes en una sola solicitud por título. Caché de una hora (máximo 1800 fichas) y reutilización de solicitudes simultáneas. Pausa, continuación y reintento de tandas fallidas. Los títulos sin ID TMDB no pueden verificarse.
+- Plataformas generales: páginas de películas y series independientes; conservar resultados ya cargados, permitir reintentos parciales y no solicitar páginas inexistentes. El total informado por TMDB puede incluir títulos excluidos por fecha; la disponibilidad es orientativa.
+- Ideas de descubrimiento: joyitas, clásicos, nostalgia, estados de ánimo (aproximados por género), películas de hasta 90 minutos, pendientes con fecha de guardado conocida de hace 180 días y recomendaciones de Trakt. El filtro de duración de Explorar se aplica en TMDB a películas; no garantiza duración de episodios de series.
+- Mi espacio: servicios seleccionados, filtro de plataformas en Explorar, ficha completa opcional, preferencias e historial de los últimos 50 sorteos en almacenamiento local del navegador, separados por usuario Trakt; no se sincronizan entre dispositivos. PWA instalable en navegadores compatibles, requiere internet.
+- Acciones en resultados: servicios disponibles según TMDB/JustWatch, tráiler si está informado y agregado a watchlist con confirmación de Trakt. Plan de maratón por cantidad de títulos por día.
+- Juntas (experimental): salas privadas de dos cuentas, código temporal, copia de los IDs de historial al ingresar, vencimiento de 30 minutos. No muestra el historial de la otra persona. Cada participante puede solicitar un sorteo cruzado; no hay transmisión en vivo del resultado. Se pierde al reiniciar Render. Los IDs ausentes impiden verificar todos los vistos.
+- No incluye estadísticas personales ni base de datos persistente en servidor. Las imágenes dependen de la disponibilidad del CDN externo.
