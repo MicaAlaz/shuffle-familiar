@@ -11,7 +11,7 @@
   function restore(){for(const {panel,marker,open} of moved){marker.replaceWith(panel);panel.open=open;}moved=[];}
   function close(){if(d.open)d.close();restore();}
   function finish(){config.setOnly($('welcomeOnly').checked);mark();close();}
-  function launch(){if(d.open)return;g.MatineExperience?.leave();for(const id of PANELS){const panel=$(id),marker=document.createComment('welcome:'+id);panel.before(marker);moved.push({panel,marker,open:panel.open});$('welcomeSettings').append(panel);panel.open=id==='subscriptionsPanel';}$('welcomeOnly').checked=config.getOnly();refresh();d.showModal();$('welcomeNext').focus();}
+  function launch(){if(d.open)return;g.MatineExperience?.leave();for(const id of PANELS){const panel=$(id),marker=document.createComment('welcome:'+id);panel.before(marker);moved.push({panel,marker,open:panel.open});$('welcomeSettings').append(panel);panel.open=id==='subscriptionsPanel'||id==='appearance';}$('welcomeOnly').checked=config.getOnly();refresh();d.showModal();$('welcomeNext').focus();}
   refresh=()=>{const a=config.account();$('welcomeAction').hidden=a.connected||a.demo||!a.configured;$('welcomeAccountNote').textContent=a.connected?'Trakt conectado.':a.configured?'Trakt es opcional: conectalo para usar tus listas e historial.':'Podés explorar sin cuenta.';};
   ready=()=>{if(started)return;started=true;refresh();banner();};
   $('welcomeStart').onclick=launch;$('welcomeReplay').onclick=launch;$('welcomeSkip').onclick=mark;

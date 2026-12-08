@@ -282,8 +282,8 @@
         </section>
         <div class="panel explore-hub">
           <div class="browse-toolbar">
-            <div><h3>Encontrá algo distinto</h3></div>
-            <div class="browse-controls"><select aria-label="Género de colecciones" id="browseGenre"><option value="">Todos los géneros</option><option value="28">Acción</option><option value="12">Aventura</option><option value="16">Animación</option><option value="35">Comedia</option><option value="18">Drama</option><option value="14">Fantasía</option><option value="27">Terror</option><option value="878">Ciencia ficción</option><option value="53">Suspenso</option></select><select aria-label="Orden" id="browseSort"><option value="popular">Populares</option><option value="top">Mejor valoradas</option></select></div>
+            <div><h3>Encontrá algo distinto</h3><p class="small muted discovery-source">Elegí género y orden de las películas de referencia de TMDB para descubrir sus sagas y directores. Los universos editoriales y el directorio de plataformas no usan estos filtros.</p></div>
+            <div class="browse-controls"><select aria-label="Género de colecciones" id="browseGenre"><option value="">Todos los géneros</option><option value="28">Acción</option><option value="12">Aventura</option><option value="16">Animación</option><option value="35">Comedia</option><option value="18">Drama</option><option value="14">Fantasía</option><option value="27">Terror</option><option value="878">Ciencia ficción</option><option value="53">Suspenso</option></select><select aria-label="Orden" id="browseSort"><option value="popular">A partir de películas populares</option><option value="top">A partir de películas mejor valoradas</option></select></div>
           </div>
           <p aria-live="polite" class="small muted" id="browseStatus">Buscando colecciones y directores…</p>
           <form class="group-search" id="groupSearch">
@@ -302,24 +302,24 @@
         <div class="shelf-heading">
           <div>
 <span class="eyebrow">PARA MARATONEAR</span>
-<h2>Sagas para descubrir</h2>
+<h2>Sagas para descubrir</h2><p class="small muted discovery-source" id="sagaShelfSource">Colecciones de ejemplo · selección editorial de Matiné.</p>
 </div>
           
         </div>
-        <div class="shelf" id="sagaShelf"></div>
+        <div class="shelf" id="sagaShelf"></div><div class="shelf-actions"><button class="secondary" id="moreSagaGroups" type="button" hidden>Descubrir más sagas</button></div>
         <div class="shelf-heading">
-          <div><h2>Universos de cine y series</h2><p class="small muted">Historias relacionadas · selecciones editoriales, orden de estreno</p></div>
+          <div><h2>Universos de cine y series</h2><p class="small muted">Selecciones editoriales de Matiné · historias relacionadas, orden de estreno. No son rankings ni listas dinámicas de terceros.</p></div>
         </div>
         <div class="shelf" id="universeShelf"></div>
         <div class="shelf-heading">
           <div>
 <span class="eyebrow">DETRÁS DE CÁMARA</span>
-<h2>Directores para descubrir</h2>
+<h2>Directores para descubrir</h2><p class="small muted discovery-source" id="directorShelfSource">Directores de ejemplo · selección editorial de Matiné.</p>
 </div>
           
         </div>
         <div class="shelf" id="directorShelf"></div>
-        <div class="browse-actions"><button class="secondary" id="moreGroups">Cargar más sagas y directores</button></div>
+        <div class="browse-actions"><button class="secondary" id="moreGroups">Descubrir más directores y sagas</button></div>
         <div class="shelf-heading">
           <div>
 <span class="eyebrow">DÓNDE MIRAR</span>
@@ -331,7 +331,7 @@
         <div class="provider-tools"><input aria-label="Filtrar plataformas" id="providerQuery" placeholder="Filtrar plataformas…" type="search"/><span class="tiny muted" id="providerCount"></span></div>
         <div class="shelf providers" id="platformShelf"></div>
         <button class="secondary" hidden="" id="moreProviders">Ver todas las plataformas</button>
-<p class="tiny muted">Directorio regional de TMDB/JustWatch. Puede incluir servicios sin títulos por suscripción, gratis o con publicidad.</p>
+<p class="tiny muted">Directorio regional de TMDB/JustWatch, no un ranking ni una recomendación de las plataformas. Abrí una plataforma para descubrir su catálogo disponible según TMDB. Puede incluir servicios sin títulos por suscripción, gratis o con publicidad.</p>
         <section aria-labelledby="groupTitle" class="group-panel panel" hidden="" id="groupPanel">
           <div class="shelf-heading">
             <div>

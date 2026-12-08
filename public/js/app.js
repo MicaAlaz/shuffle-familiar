@@ -1179,6 +1179,8 @@ if ('IntersectionObserver' in window) {
 $('sagaPreference').onchange = () => { sagaShown.clear(); sagaPrevious = null; if (groupTrigger && $('sagaSuggestion').contains(groupTrigger))
     closeGroup(); $('sagaSuggestion').hidden = true; $('sagaSuggestion').replaceChildren(); $('sagaDiscoverStatus').textContent = ''; updateSagaDiscovery(); };
 let browsePage = 0, browseGen = 0, providers = [], providerExpanded = false;
+function setBrowseActions({busy=false,more=false}={}) { for(const id of ['moreGroups','moreSagaGroups']) { const b=$(id); b.disabled=busy; b.hidden=!more; } }
+function browseShelfEmpty(id,message) { const el=$(id); if(!el.querySelector('[data-group-id]')) el.replaceChildren(elem('p','small shelf-empty',message)); }
 function buildShelves() { for (const [kind, id] of [['saga', 'sagaShelf'], ['director', 'directorShelf'], ['platform', 'platformShelf']]) {
     for (const g of ShuffleGroups.filter(x => x.kind === kind)) {
         if (kind === 'saga' && g.items.some(x => x.type === 'show'))
@@ -1188,51 +1190,49 @@ function buildShelves() { for (const [kind, id] of [['saga', 'sagaShelf'], ['dir
     }
 } }
 async function browse(reset = false) { if (!tmdbConfigured) {
-    $('browseStatus').textContent = 'Colecciones de ejemplo. Configurá TMDB para explorar el catálogo.';
-    return;
+    $('browseStatus').textContent = 'Selecciones de ejemplo; el catálogo dinámico requiere TMDB.';
+    setBrowseActions(); return;
 } const gen = ++browseGen; if (reset) {
     if (activeGroup?.kind !== 'platform')
         closeGroup();
     browsePage = 0;
-} const page = browsePage + 1; $('moreGroups').disabled = true; $('browseStatus').textContent = 'Buscando sugerencias de TMDB…'; try {
+} const page = browsePage + 1; setBrowseActions({busy:true,more:true}); $('browseStatus').textContent = 'Buscando sugerencias de TMDB…'; try {
     const d = await api('/api/browse-groups?page=' + page + '&genre=' + $('browseGenre').value + '&sort=' + $('browseSort').value);
     if (gen !== browseGen)
         return;
-    if (reset) {
-        for (const [key, id] of [['sagas', 'sagaShelf'], ['directors', 'directorShelf']])
-            if (d[key]?.length)
-                $(id).replaceChildren();
-            else if ($('browseGenre').value)
-                $(id).replaceChildren();
+    const source = $('browseSort').value === 'top' ? 'películas mejor valoradas (mínimo 300 votos)' : 'películas populares (mínimo 30 votos)';
+    for (const [key,id,label,sourceId] of [['sagas','sagaShelf','sagas','sagaShelfSource'],['directors','directorShelf','directores','directorShelfSource']]) {
+        const shelf=$(id);
+        if(reset) { shelf.replaceChildren(); shelf.scrollLeft=0; }
+        shelf.querySelector('.shelf-empty')?.remove();
+        for(const g of d[key]||[]) if(!Array.from(shelf.children).some(x=>x.dataset.groupId===String(g.id))) shelfCard(g,id,true);
+        $(sourceId).textContent = `Sugerencias de TMDB a partir de ${source}. No es un ranking de ${label}.`;
+        browseShelfEmpty(id, `No encontramos ${label} en las películas consultadas. ${d.more?'Probá descubrir más o cambiar el género.':'Probá otro género u orden.'}`);
     }
-    for (const [key, id] of [['sagas', 'sagaShelf'], ['directors', 'directorShelf']])
-        for (const g of d[key] || [])
-            if (!Array.from($(id).children).some(x => x.dataset.groupId === String(g.id)))
-                shelfCard(g, id, true);
     browsePage = page;
-    $('moreGroups').hidden = !d.more;
-    $('browseStatus').textContent = ''; 
-    if (!$('sagaShelf').children.length)
-        $('browseStatus').textContent += ' No hay sagas en esta tanda; cargá más o cambiá el género.';
+    setBrowseActions({more:!!d.more});
+    $('browseStatus').textContent = `TMDB · ${$('sagaShelf').querySelectorAll('[data-group-id]').length} sagas y ${$('directorShelf').querySelectorAll('[data-group-id]').length} directores · ${browsePage} ${browsePage===1?'página consultada':'páginas consultadas'}.`;
+
 }
 catch (e) {
-    if (gen === browseGen)
-        $('browseStatus').textContent = e.message;
+    if (gen === browseGen) {
+        $('browseStatus').textContent = 'No se pudo actualizar la selección. Se conservan los resultados anteriores. ' + e.message;
+        setBrowseActions({more:true});
+    }
 }
 finally {
-    if (gen === browseGen)
-        $('moreGroups').disabled = false;
+    if (gen === browseGen) { $('moreGroups').disabled = false; $('moreSagaGroups').disabled = false; }
 } }
 function renderProviders() { if (activeGroup?.kind === 'platform')
     closeGroup(); const q = $('providerQuery').value.toLocaleLowerCase().trim(), matches = providers.filter(x => x.name.toLocaleLowerCase().includes(q)); $('platformShelf').replaceChildren(); for (const g of matches.slice(0, providerExpanded || q ? matches.length : 12))
     shelfCard(g, 'platformShelf', true); $('providerCount').textContent = matches.length + ' plataformas'; $('moreProviders').hidden = !!q || matches.length <= 12; $('moreProviders').textContent = providerExpanded ? 'Ver menos' : 'Ver todas (' + matches.length + ')'; }
 async function loadFeatured() { if (!tmdbConfigured) {
-    $('browseStatus').textContent = 'Demo: selecciones de ejemplo.';
+    $('browseStatus').textContent = 'Modo demo · selecciones de ejemplo de Matiné, no recomendaciones en vivo.'; setBrowseActions();
     MatineOnboarding.ready();
     return;
 } $('platformShelf').replaceChildren(); $('shelfStatus').textContent = 'Descubrí nuevas historias.'; await Promise.all([browse(true), api('/api/providers').then(d => { providers = d.items; renderProviders(); renderSubscriptions(); if (d.warning)
         $('providerCount').textContent += ' · ' + d.warning; }).catch(e => { $('providerCount').textContent = 'No se pudo cargar el directorio: ' + e.message; })]); }
-$('moreGroups').onclick = () => browse();
+$('moreGroups').onclick = $('moreSagaGroups').onclick = () => browse(browsePage===0);
 $('browseGenre').onchange = () => browse(true);
 $('browseSort').onchange = () => browse(true);
 $('providerQuery').oninput = renderProviders;
@@ -2435,7 +2435,7 @@ RandomSeasonal.init({ api, card: nationalCard, open: openTitleDetail, detailOpen
 ShuffleCinema.init({ api, card: nationalCard, configured: () => tmdbConfigured, isDemo: () => demo, identity: L.identity });
 (async () => { applyTheme(readStore('random-media-guest-theme', 'tinto')); initDemo(); renderBlocked(); sourceRender(); resultRender(); render(); if (location.protocol === 'file:' || document.documentElement.dataset.standalone === 'true') {
     await chooseMode('popular');
-    $('browseStatus').textContent = 'Demo: selecciones de ejemplo.';
+    $('browseStatus').textContent = 'Modo demo · selecciones de ejemplo de Matiné, no recomendaciones en vivo.'; setBrowseActions();
     MatineOnboarding.ready();
     return;
 } try {

@@ -19,4 +19,25 @@ select:not([multiple]):not([size]),#nationalCinema .national-controls select:not
 .requires-trakt{opacity:.55;cursor:not-allowed}.guest-mode [data-mode]:disabled{opacity:.48;cursor:not-allowed}
 #nationalCinema .national-progress{position:relative;z-index:1;min-width:0;align-self:center}#nationalCinema .national-progress .textbutton{margin-right:12px}#nationalCinema .national-progress-meta{flex-wrap:wrap}#nationalCinema .national-count{overflow-wrap:anywhere}
 #nationalCinema .national-hero{isolation:isolate}#nationalCinema .national-intro::before{inset:0;border-radius:12px}
-#welcomeSettings{display:grid;gap:8px;margin:14px 0}#welcomeSettings .profile-section{margin:0;padding:12px;min-width:0}#welcomeSettings .subscription-list{max-height:220px;overflow:auto}#welcomeSettings .theme-choices{max-height:220px;overflow:auto}#welcomeSettings .profile-section>summary{cursor:pointer}#welcomeDialog .retro-actions{display:flex;flex-wrap:wrap}#welcomeDialog #welcomeAction{flex:0 1 auto}#welcomeDialog #welcomeNext{flex:1}#welcomeDialog[open]{max-height:calc(100dvh - 24px);overflow:auto}#welcomeDialog p{overflow-wrap:anywhere}
+#welcomeSettings{display:grid;gap:8px;margin:14px 0}#welcomeSettings .profile-section{margin:0;padding:12px;min-width:0}#welcomeSettings .subscription-list{max-height:220px;overflow:auto}#welcomeSettings .theme-choices{max-height:none;overflow:visible}#welcomeSettings .profile-section>summary{cursor:pointer}#welcomeDialog .retro-actions{display:flex;flex-wrap:wrap}#welcomeDialog #welcomeAction{flex:0 1 auto}#welcomeDialog #welcomeNext{flex:1}#welcomeDialog[open]{max-height:calc(100dvh - 24px);overflow:auto}#welcomeDialog p{overflow-wrap:anywhere}
+
+/* Welcome: shared controls, compact presentation specific to the dialogue. */
+#welcomeSettings #appearance{display:block;min-width:0;width:100%;overflow:visible}
+#welcomeSettings #appearance>summary{display:list-item;width:100%;margin:0 0 8px}
+#welcomeSettings #appearance:not([open])>:not(summary){display:none!important}
+#welcomeSettings #appearance .theme-heading{display:block;margin:0}
+#welcomeSettings #appearance .theme-heading select,#welcomeSettings #appearance .theme-heading label{display:none}
+#welcomeSettings #appearance .theme-choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px;max-height:none;overflow:visible;padding:2px}
+#welcomeSettings #appearance .theme-choice{padding:8px;gap:5px;min-height:0;box-shadow:none;transform:none;font-size:12px}
+#welcomeSettings #appearance .theme-swatches{height:20px}
+#welcomeSettings #appearance .theme-choice-description{display:none}
+#welcomeSettings #appearance .theme-choice-name{display:block;line-height:1.3;overflow-wrap:anywhere}
+#welcomeSettings #appearance .theme-selected{display:block;margin-top:2px}
+#welcomeSettings #appearance .theme-selected[hidden]{display:none}
+@media(max-width:540px){#welcomeSettings #appearance .theme-choices{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* Keep discovery shelves browsable without an obscured horizontal tail. */
+#collections .discovery-source{margin:4px 0 0;max-width:75ch}
+#collections .shelf-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin:6px 0 16px}
+#collections .shelf-actions button[hidden]{display:none!important}
+#collections .shelf-empty{grid-column:1/-1;min-width:0;color:var(--muted);padding:10px;line-height:1.4}
+#collections .browse-controls{align-items:center}
