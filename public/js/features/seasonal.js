@@ -66,7 +66,7 @@
     } if (!candidates.length) {
         $('seasonStatus').textContent = 'No hay otro título compatible en las páginas cargadas.';
         return;
-    } const x = candidates[Math.floor(Math.random() * candidates.length)]; last = deps.identity(x); drawn.add(last); renderResult(x); $('seasonStatus').textContent = ''; if (inDetail && deps.detailOpen()) deps.open(x, $('seasonDraw'), true); } finally { if (version === run) { drawing = false; update(); if (inDetail) $('seasonDetailStatus').textContent = $('seasonStatus').textContent; } } }
+    } const x = candidates[Math.floor(Math.random() * candidates.length)]; last = deps.identity(x); drawn.add(last); deps.onDraw?.(x); renderResult(x); $('seasonStatus').textContent = ''; if (inDetail && deps.detailOpen()) deps.open(x, $('seasonDraw'), true); } finally { if (version === run) { drawing = false; update(); if (inDetail) $('seasonDetailStatus').textContent = $('seasonStatus').textContent; } } }
     function renderResult(x) { MatineUI.discoveryCard($('seasonResult'),x,{card:deps.card,open:(item,trigger)=>deps.open(item,trigger,true)}); }
     function resetAccount() { last = null; auth = null; if (deps) {
         reset(); $('seasonUnseen').checked = false;

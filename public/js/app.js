@@ -229,6 +229,7 @@ function render() {
     historyRender();
     MatineExperience.loading(busy || loadCount > 0);
     MatineExperience.member({profile,connected,demo,stats:nationalData});
+    MatineVideoclub.refresh();
 }
 function historyRender() { persistHistory(); const h = $('history'); h.replaceChildren(); if (!history.length)
     h.textContent = 'Todavía no hay sorteos.';
@@ -282,7 +283,7 @@ else {
         copy.append(elem('p', 'tiny', 'Consultá el siguiente episodio en Trakt.'));
 } if (x.sources?.length)
     copy.append(elem('p', 'tiny', 'En ' + x.sources.join(' · '))); if (!demo && x.id) {
-    const a = elem('a', '', x.tmdbOnly ? 'Ver en TMDB ↗' : 'Ver en Trakt ↗');
+    const a = elem('a', 'result-external', x.tmdbOnly ? 'Ver en TMDB ↗' : 'Ver en Trakt ↗');
     a.href = x.tmdbOnly ? `https://www.themoviedb.org/${x.type === 'movie' ? 'movie' : 'tv'}/${x.tmdb}` : `https://app.trakt.tv/${x.type === 'movie' ? 'movies' : 'shows'}/${encodeURIComponent(x.slug || x.id)}`;
     a.target = '_blank';
     a.rel = 'noopener noreferrer';
@@ -453,7 +454,7 @@ async function drawFromPool(forced = null) { if (busy || loadCount)
 else {
     x = forced && p.some(v => L.key(v) === L.key(forced)) ? forced : L.pick(p);
 } if (current)
-    previousMain = L.pushPrevious(previousMain, current); current = x; mainDrawn.add(L.identity(x)); blindRevealed = false; history.unshift(x); const version = ++drawVersion; resultRender(); render(); if (!demo) {
+    previousMain = L.pushPrevious(previousMain, current); current = x; if(demo) MatineVideoclub.record(x,'Sorteo principal'); mainDrawn.add(L.identity(x)); blindRevealed = false; history.unshift(x); const version = ++drawVersion; resultRender(); render(); if (!demo) {
     busy = true;
     render();
     try {
@@ -484,6 +485,7 @@ else {
         notice('El sorteo funciona, pero no se pudo cargar la ficha: ' + e.message);
     }
     finally {
+        if(version === drawVersion && current) MatineVideoclub.record(current,'Sorteo principal');
         busy = false;
         render();
     }
@@ -983,7 +985,7 @@ async function useGroup(next = false, again = false) {
         }
         if (collectionResult)
             previousModal = L.pushPrevious(previousModal, collectionResult);
-        collectionResult = x; collectionDrawn.add(L.identity(x));
+        collectionResult = x; if (!next) MatineVideoclub.record(x,'Colecciones'); collectionDrawn.add(L.identity(x));
         history.unshift(x);
         historyRender();
         renderCollectionResult(x);
@@ -1115,8 +1117,7 @@ function updateSagaDiscovery() {
     $('sagaDiscoverHint').textContent = demo ? 'Probá con el historial de ejemplo.' : verified ? 'Empezá o retomá una saga.' : 'Conectá y sincronizá Trakt para distinguir sagas nuevas y pendientes.';
     $('discoverSaga').disabled = sagaBusy || busy || loadCount > 0 || !demo && !tmdbConfigured;
     $('discoverSaga').textContent = sagaBusy ? 'Buscando una saga…' : sagaPrevious ? 'Otra colección' : 'Descubrir colección';
-    $('continueSagas').disabled = sagaBusy || !verified; select.disabled = sagaBusy; const again = $('sagaSuggestion').querySelector('.saga-local-actions .primary'); if (again) again.disabled = $('discoverSaga').disabled;
-    $('refreshSagaPool').disabled = sagaBusy || !demo && !tmdbConfigured; $('refreshSagaPool').hidden = !sagaPrevious || eligibleSagas(select.value).length > 0;
+    select.disabled = sagaBusy; const again = $('sagaSuggestion').querySelector('.saga-local-actions .primary'); if (again) again.disabled = $('discoverSaga').disabled;
 }
 function showSagaSuggestion(g) { const box = $('sagaSuggestion'); box.replaceChildren(); box.hidden = false; const art = elem('div', 'saga-preview-art', '🎬'); if (g.image) {
     const img = elem('img');
@@ -1133,16 +1134,16 @@ function showSagaSuggestion(g) { const box = $('sagaSuggestion'); box.replaceChi
     if (p.next)
         text.append(elem('p', 'small', `Siguiente: ${p.next.title}`));
 } const btn = elem('button', 'secondary', 'Ver títulos de la colección'); btn.type = 'button'; btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-controls', 'groupPanel'); btn.onclick = () => openGroup(g, btn); const actions = elem('div', 'saga-local-actions'); actions.append(btn); text.append(actions); box.append(art, text); }
-async function selectSaga(force = false) { if (sagaBusy || busy || loadCount)
+async function selectSaga() { if (sagaBusy || busy || loadCount)
     return; const mode = $('sagaPreference').value, account = syncGeneration, run = sagaRun, valid = () => account === syncGeneration && run === sagaRun; const status = $('sagaDiscoverStatus'); sagaBusy = true; updateSagaDiscovery(); try {
     let candidates = eligibleSagas(mode);
     if (mode === 'universe' && !candidates.length) {
         sagaShown.clear();
         candidates = eligibleSagas(mode);
     }
-    if (mode !== 'universe' && (force || !candidates.length)) {
+    if (mode !== 'universe' && !candidates.length) {
         status.textContent = 'Ampliando las colecciones disponibles…';
-        for (let i = 0; i < (force ? 1 : 3); i++) {
+        for (let i = 0; i < 3; i++) {
             await refillSagas(mode);
             if (!valid())
                 return;
@@ -1155,7 +1156,7 @@ async function selectSaga(force = false) { if (sagaBusy || busy || loadCount)
         return;
     const g = L.pick(candidates);
     if (!g) {
-        status.textContent = 'No hay más coincidencias en las colecciones consultadas. Podés ampliar la búsqueda o cambiar el modo.' + (sagaWarning ? ' ' + sagaWarning : '');
+        status.textContent = 'No encontramos más colecciones nuevas por ahora. Probá otro modo o volvé más tarde.' + (sagaWarning ? ' ' + sagaWarning : '');
         return;
     }
     if (groupTrigger && $('sagaSuggestion').contains(groupTrigger))
@@ -1167,7 +1168,7 @@ async function selectSaga(force = false) { if (sagaBusy || busy || loadCount)
 }
 catch (e) {
     if (valid())
-        status.textContent = 'No se pudo ampliar la búsqueda: ' + e.message + ' Las colecciones anteriores se conservan.';
+        status.textContent = 'No se pudieron cargar más colecciones: ' + e.message + ' Las colecciones anteriores se conservan.';
 }
 finally {
     if (valid()) {
@@ -1176,8 +1177,6 @@ finally {
     }
 } }
 $('discoverSaga').onclick = () => selectSaga();
-$('continueSagas').onclick = () => { if ($('sagaPreference').querySelector('[value=continue]').disabled) return; if ($('sagaPreference').value !== 'continue') { $('sagaPreference').value = 'continue'; $('sagaPreference').dispatchEvent(new Event('change')); } selectSaga(); }; 
-$('refreshSagaPool').onclick = () => { sagaShown.clear(); if (sagaPrevious) sagaShown.add(String(sagaPrevious)); selectSaga(true); };
 if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => { if (entries.some(e => e.isIntersecting))
         warmSagas(); }, { rootMargin: '400px' });
@@ -1699,7 +1698,7 @@ function clearExtras() { mainDrawn.clear(); $('nationalMode').value='national'; 
     $(id).replaceChildren(); for (const id of ['insightsStatus', 'agendaStatus', 'matchStatus'])
     $(id).textContent = ''; $('matchDraw').hidden = true; }
 function metric(box, label, value) { RandomPresentation.metric(box, label, value); }
-function renderInsights(d) { renderPassport(d); nationalData = d; MatineExperience.member({profile,connected,demo,stats:d}); renderNational(); RandomPresentation.insights($('insights'), $('challengeList'), d, genreNames, countryName); }
+function renderInsights(d) { renderPassport(d); nationalData = d; MatineExperience.member({profile,connected,demo,stats:d}); MatineVideoclub.refresh(); renderNational(); RandomPresentation.insights($('insights'), $('challengeList'), d, genreNames, countryName); }
 function setNationalPrefs(p) { const n = L.nationalPreferences(p, countryCodes), changed = nationalCountry !== n.country; nationalCountry = n.country; if (changed) {
     resetNationalLibrary();
     nationalRun++;
@@ -1771,7 +1770,7 @@ $('nationalRefresh').onclick = async () => {
     if (run !== nationalRun || key !== prefKey || !connected)
         return;
     nationalData = d;
-    MatineExperience.member({profile,connected,demo,stats:d});
+    MatineExperience.member({profile,connected,demo,stats:d}); MatineVideoclub.refresh();
     $('nationalStatus').textContent = '';
 }
 catch (e) {
@@ -1806,7 +1805,7 @@ $('nationalDraw').onclick = async () => { if (nationalBusy)
         $('nationalStatus').textContent = 'No encontramos otro título verificado en estas páginas. Probá otra vez o cambiá el tipo de producción.';
         return;
     }
-    nationalLast = L.identity(x); nationalDrawn.add(nationalLast);
+    nationalLast = L.identity(x); nationalDrawn.add(nationalLast); MatineVideoclub.record(x,'Cine por país');
     MatineUI.discoveryCard($('nationalResult'),x,{card:nationalCard,open:(item,trigger)=>openTitleDetail(item,trigger),after:appendContentWarnings});
     history.unshift(x);
     historyRender();
@@ -2074,7 +2073,7 @@ function goView(view, { scroll = true, updateHash = true } = {}) { if (!viewIds.
 } if (updateHash && location.hash !== '#' + view)
     historyReplace(view); if (scroll)
     window.scrollTo({ top: 0, behavior: 'instant' }); if (view === 'collections')
-    ensureExploreArt(); if (view === 'roulette')
+    ensureExploreArt(); if(view==='mySpace') MatineVideoclub.refresh(); if (view === 'roulette')
     queueMicrotask(() => { if ($('nationalCinema').getBoundingClientRect().top < innerHeight + 150)
         loadNationalPreview(); }); }
 function historyReplace(view) { try {
@@ -2084,6 +2083,7 @@ catch { } }
 for (const a of document.querySelectorAll('[data-view-link]'))
     a.onclick = e => { e.preventDefault(); goView(a.dataset.viewLink); };
 MatineExperience.mount();
+MatineVideoclub.mount(()=>({connected,demo,account:prefKey,ready:listsReady,items:(sources.find(s=>s.kind==='watchlist'||s.id==='demo-w')?.items||[]),stats:nationalData,genres:genreNames}),openTitleDetail,goView);
 MatineGuide.mountGuide(goView);
 window.addEventListener('hashchange', () => goView(location.hash.slice(1), { updateHash: false }));
 goView(location.hash.slice(1), { scroll: false, updateHash: false });
@@ -2425,7 +2425,7 @@ for (const id of ['loadInsights', 'loadAgenda', 'loadAnnual']) {
 }
 for (const button of document.querySelectorAll('[data-dashboard]'))
     button.addEventListener('click', () => { goView('roulette'); const panel = $('dashboard-' + button.dataset.dashboard); panel.open = true; panel.scrollIntoView({ block: 'start' }); });
-RandomSeasonal.init({ api, card: nationalCard, open: openTitleDetail, detailOpen: () => titleDialog.open, isDemo: () => demo, configured: () => tmdbConfigured, account: () => ({ connected, historyReady, watched, epoch: syncGeneration }), seen: L.hasSeen, blocked: isBlocked, identity: L.identity });
+RandomSeasonal.init({ api, card: nationalCard, open: openTitleDetail, detailOpen: () => titleDialog.open, isDemo: () => demo, configured: () => tmdbConfigured, account: () => ({ connected, historyReady, watched, epoch: syncGeneration }), seen: L.hasSeen, blocked: isBlocked, identity: L.identity, onDraw: x=>MatineVideoclub.record(x,'Temporadas') });
 ShuffleCinema.init({ api, card: nationalCard, configured: () => tmdbConfigured, isDemo: () => demo, identity: L.identity });
 (async () => { applyTheme(readStore('random-media-guest-theme', 'tinto')); initDemo(); renderBlocked(); sourceRender(); resultRender(); render(); if (location.protocol === 'file:' || document.documentElement.dataset.standalone === 'true') {
     await chooseMode('popular');

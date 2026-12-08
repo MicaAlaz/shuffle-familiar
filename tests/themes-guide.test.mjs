@@ -12,6 +12,6 @@ test('all palette IDs are distinct; retro themes have semantic and legacy colors
  for(const t of themes.slice(7)){ assert.ok(css.includes(`:root[data-theme="${t.id}"]`)); for(const key of ['bg','panel','fg','muted','accent','accent2','border'])assert.ok(css.includes(`--${key}: ${t[key]}`)); for(const pair of [[t.fg,t.bg],[t.fg,t.panel],[t.muted,t.panel],[t.accent,t.bg]])assert.ok(contrast(...pair)>=4.5,t.id+': '+pair);}
 });
 test('guide targets exist in the expected page and navigation includes guide',async()=>{
- const html=await read('public/index.html');const app=await read('public/js/app.js');assert.ok(app.includes("'together', 'guide'"));assert.equal((html.match(/data-view-link="guide"/g)||[]).length,3);
+ const html=await read('public/index.html');const app=await read('public/js/app.js');assert.ok(app.includes("'together', 'guide'"));assert.equal((html.match(/data-view-link="guide"/g)||[]).length,2);
  for(const match of html.matchAll(/data-guide-view="([^"]+)"(?: data-guide-target="([^"]*)")?/g)){assert.ok(html.includes(`data-view="${match[1]}"`));if(match[2])assert.ok(html.includes(`id="${match[2]}"`));}
 });

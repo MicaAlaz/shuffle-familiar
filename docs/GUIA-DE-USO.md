@@ -49,3 +49,6 @@ La guía está disponible desde la navegación principal y móvil, sin cuenta. L
 
 ## Modo función y carnet de cinéfilo
 En Sortear, configurá los filtros y pulsá **Modo función** para ver únicamente el sorteo. Podés salir con el botón o Escape sin perder el resultado. Las entradas que genera Matiné son simbólicas y no sirven para ingresar a cines. En Mi espacio, el carnet muestra estadísticas de tu cuenta Trakt cuando están disponibles; actualizalo con su botón. Las horas son aproximadas y no incluyen series.
+
+## Mi videoclub, álbum y ayuda
+En Mi espacio encontrarás el videoclub (watchlist de Trakt), tu marquesina y un álbum local de hasta 100 entradas simbólicas de sorteos. El álbum puede borrarse desde su sección y no se sincroniza entre dispositivos. En computadoras compartidas no es almacenamiento privado frente a otras personas con acceso al navegador. La guía de uso y el recorrido de bienvenida están disponibles desde Mi espacio; la guía también está en el pie de página.

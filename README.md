@@ -1,4 +1,4 @@
-# Matiné 1.12.0
+# Matiné 1.13.0
 
 Aplicación de descubrimiento de películas y series.
 
