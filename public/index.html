@@ -111,7 +111,7 @@
             <select id="catalogYear"><option value="">Todos los años</option></select>
             <p class="tiny muted auto-note">Se actualiza automáticamente al cambiar el año.</p>
           </div>
-          <p id="runtimeHint" class="tiny muted" hidden>El filtro de duración está disponible para listas de Trakt, no para el catálogo TMDB.</p>
+          <p id="runtimeHint" class="tiny muted" hidden>Duración máxima: solo películas. Verificamos la duración antes de elegir.</p>
           <div id="collectionInfo" class="collection-info" hidden></div>
           <div id="resumeFilter" hidden>
             <label for="days">Sin mirar hace al menos</label>
@@ -134,7 +134,7 @@
             <input id="unseen" type="checkbox" checked />
             <span class="switch" aria-hidden="true"></span>
           </label>
-          <label for="genre">Género</label>
+          <label for="genre">Género</label><input type="search" id="genreQuery" placeholder="Buscar género…" aria-label="Buscar género" autocomplete="off"/>
           <select id="genre"><option value="">Cualquiera</option></select>
           <div class="filtergrid">
             <div>
@@ -158,7 +158,7 @@
           </div>
           <label class="toggleline"><span><strong>Solo fichas completas</strong><small>Con póster y sinopsis</small></span><input id="completeOnly" type="checkbox"/><span class="switch" aria-hidden="true"></span></label>
           <label class="toggleline"><span><strong>Solo mis plataformas</strong><small id="subFilterHint">Configurá tus servicios en Mi espacio</small></span><input id="subOnly" type="checkbox"/><span class="switch" aria-hidden="true"></span></label>
-          <div class="footfilter">
+          <details class="country-filter"><summary>Excluir países de producción <span id="countryCount"></span></summary><p class="tiny muted">Se aplica al shuffle principal. Excluye también coproducciones y títulos cuyo país no pueda verificarse.</p><label for="countryQuery">Buscar país</label><input id="countryQuery" type="search" placeholder="Ej. India" autocomplete="off"/><div class="country-add"><select id="countrySelect" aria-label="País a excluir"></select><button id="countryAdd" type="button" class="secondary">Excluir</button></div><div id="countryChips" class="country-chips" aria-live="polite"></div></details><div class="footfilter">
             <span id="excludedCount">0 descartados</span>
             <button class="textbutton" id="reset">Restablecer</button>
           </div>
@@ -201,7 +201,7 @@
  <div class="saga-intro"><span class="eyebrow">UNA HISTORIA NO ALCANZA</span><h3 id="sagaDiscoverTitle">Descubrí una colección</h3><p class="small muted" id="sagaDiscoverHint">Encontrá una saga para empezar o retomar.</p></div>
  <div class="saga-controls"><div><label for="sagaPreference">¿Qué tenés ganas de hacer?</label><select id="sagaPreference"><option value="any">Sorprendeme</option><option value="new">Empezar una saga nueva</option><option value="continue">Retomar una saga empezada</option></select></div><button class="primary" id="discoverSaga">🎲 Descubrir colección</button></div>
  <p id="sagaDiscoverStatus" class="small muted" role="status"></p><div class="saga-suggestion" id="sagaSuggestion" hidden></div>
-</section><div class="shelf" id="sagaShelf"></div><div class="shelf-heading"><h2>Antologías especiales</h2><span class="tiny muted">Selección editorial</span></div><div class="shelf" id="editorialShelf"></div>
+</section><div class="shelf" id="sagaShelf"></div>
 
       <div class="shelf-heading">
         <div>
