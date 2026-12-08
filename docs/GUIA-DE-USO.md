@@ -6,7 +6,7 @@ Usá Conectar Trakt en el encabezado y autorizá el acceso. Así Matiné puede c
 Ruta: roulette → Ir a la cuenta
 
 ## Elegí tus plataformas
-En Mi espacio → Mis plataformas, marcá los servicios que usás. Luego activá Solo mis plataformas en el sorteo de catálogo general. La disponibilidad corresponde a Argentina.
+En Mi espacio → Configuración → Mis plataformas, marcá los servicios que usás. Luego activá Solo mis plataformas en el sorteo de catálogo general. La disponibilidad corresponde a Argentina.
 
 Ruta: mySpace → Configurar plataformas
 
@@ -21,7 +21,7 @@ En Explorar podés descubrir colecciones, buscar por saga o director y continuar
 Ruta: collections
 
 ## Elegí el look de Matiné
-En Mi espacio → Apariencia, elegí entre las paletas y mirá sus colores. El tema se aplica inmediatamente y se guarda en tus preferencias.
+En Mi espacio → Configuración → Apariencia, elegí entre las paletas y mirá sus colores. El tema se aplica inmediatamente y se guarda en tus preferencias.
 
 Ruta: mySpace → Cambiar apariencia
 
@@ -55,3 +55,9 @@ En Mi espacio encontrarás el videoclub (watchlist de Trakt), tu marquesina y un
 
 ## Una pantalla de sorteo más simple
 La entrada simbólica no se superpone a la ficha: se conserva en el álbum de Mi espacio. La muestra de títulos elegibles está oculta por defecto; podés activarla en Personalizar esta pantalla. El historial de sorteos sigue disponible. En las colecciones, Anterior está a la izquierda y Siguiente a la derecha.
+
+## Organización de Mi espacio (1.15)
+- Mi videoteca: watchlist completa, buscador por título, filtro película/serie, páginas de 12 y álbum local.
+- Mi actividad: carnet, marquesina, estadísticas, agenda y resumen anual.
+- Configuración: plataformas, contenido a evitar, apariencia, sincronización, respaldo y ayuda.
+Las portadas de Trakt se recuperan mediante la ruta interna de imágenes; si faltan, Matiné consulta TMDB para los títulos visibles con identificador disponible. Si no se puede recuperar la portada, se muestra un estado explícito.

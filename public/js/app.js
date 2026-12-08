@@ -1632,7 +1632,7 @@ async function flushCloud() { if (cloudBusy || !cloudDirty || cloudConflict || !
         return;
     cloudRevision = d.revision;
     cloudLast = JSON.stringify(data);
-    $('cloudStatus').textContent = 'Preferencias sincronizadas con PostgreSQL.';
+    $('cloudStatus').textContent = 'Preferencias sincronizadas entre dispositivos.';
 }
 catch (e) {
     if (account === prefKey) {
@@ -1679,7 +1679,7 @@ async function loadCloud(manual = false) { if (!cloudConfigured || !connected ||
     cloudConflict = false;
     cloudDirty = false;
     cloudLast = d.data ? JSON.stringify(cloudData()) : '';
-    $('cloudStatus').textContent = d.data ? 'Preferencias recuperadas de PostgreSQL.' : 'Primera sincronización: se copiarán las preferencias de este navegador.';
+    $('cloudStatus').textContent = d.data ? 'Preferencias recuperadas de tu cuenta.' : 'Primera sincronización: se copiarán las preferencias de este navegador.';
     render();
 }
 catch (e) {
@@ -2082,7 +2082,7 @@ catch { } }
 for (const a of document.querySelectorAll('[data-view-link]'))
     a.onclick = e => { e.preventDefault(); goView(a.dataset.viewLink); };
 MatineExperience.mount();
-MatineVideoclub.mount(()=>({connected,demo,account:prefKey,ready:listsReady,items:(sources.find(s=>s.kind==='watchlist'||s.id==='demo-w')?.items||[]),stats:nationalData,genres:genreNames}),openTitleDetail,goView);
+MatineVideoclub.mount(()=>({connected,demo,account:prefKey,ready:listsReady,items:(sources.find(s=>s.kind==='watchlist'||s.id==='demo-w')?.items||[]),stats:nationalData,genres:genreNames,artAvailable:tmdbConfigured&&!demo}),openTitleDetail,goView,items=>api('/api/agenda-art',{method:'POST',body:JSON.stringify({items})}));
 MatineGuide.mountGuide(goView);
 window.addEventListener('hashchange', () => goView(location.hash.slice(1), { updateHash: false }));
 goView(location.hash.slice(1), { scroll: false, updateHash: false });
@@ -2423,7 +2423,7 @@ for (const id of ['loadInsights', 'loadAgenda', 'loadAnnual']) {
     } });
 }
 for (const button of document.querySelectorAll('[data-dashboard]'))
-    button.addEventListener('click', () => { goView('roulette'); const panel = $('dashboard-' + button.dataset.dashboard); panel.open = true; panel.scrollIntoView({ block: 'start' }); });
+    button.addEventListener('click', () => { goView('mySpace'); MatineGuide.selectProfile('activity'); const panel = $('dashboard-' + button.dataset.dashboard); panel.open = true; panel.scrollIntoView({ block: 'start' }); });
 RandomSeasonal.init({ api, card: nationalCard, open: openTitleDetail, detailOpen: () => titleDialog.open, isDemo: () => demo, configured: () => tmdbConfigured, account: () => ({ connected, historyReady, watched, epoch: syncGeneration }), seen: L.hasSeen, blocked: isBlocked, identity: L.identity, onDraw: x=>MatineVideoclub.record(x,'Temporadas') });
 ShuffleCinema.init({ api, card: nationalCard, configured: () => tmdbConfigured, isDemo: () => demo, identity: L.identity });
 (async () => { applyTheme(readStore('random-media-guest-theme', 'tinto')); initDemo(); renderBlocked(); sourceRender(); resultRender(); render(); if (location.protocol === 'file:' || document.documentElement.dataset.standalone === 'true') {

@@ -1,5 +1,5 @@
 (function(){
- const items={eligiblePool:'Mostrar muestra de títulos elegibles',guideFilters:'Filtros del sorteo',quickPreset:'Selector de ánimo',nationalResult:'Resultado de cine por país',seasonResult:'Resultado de temporada',nationalCinema:'Cine por país',seasonCinema:'Temporadas',cinemaFeature:'Cartelera',homeDashboard:'Mi actividad',sagaSuggestion:'Resultado de colección',groupPanel:'Detalle de colección'};
+ const items={eligiblePool:'Mostrar muestra de títulos elegibles',guideFilters:'Filtros del sorteo',quickPreset:'Selector de ánimo',nationalResult:'Resultado de cine por país',seasonResult:'Resultado de temporada',nationalCinema:'Cine por país',seasonCinema:'Temporadas',cinemaFeature:'Cartelera',sagaSuggestion:'Resultado de colección',groupPanel:'Detalle de colección'};
  const key='matine:visible-sections:v1'; let prefs={}; try{prefs=JSON.parse(localStorage.getItem(key)||'{}')||{};}catch{}
  function apply(id,on){ const node=document.getElementById(id),el=id==='quickPreset'?node?.closest('.quick-discovery'):node;if(el)el.dataset.userCollapsed=String(!on); }
  // Approved assets may be registered here after checking each brand's usage rules.
